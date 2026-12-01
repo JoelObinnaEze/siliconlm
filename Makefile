@@ -8,6 +8,8 @@ CHECKPOINT ?= checkpoints/$(PROFILE)/binary.pt
 TRAIN_ARGS ?=
 EVAL_ARGS ?=
 SIM_CHECKPOINT ?=
+BINARY_LANES ?= 8
+DENSE_LANES ?= 1
 CLOCK_MHZ ?= 27
 TOOLCHAIN ?= oss
 MODEL_DIR ?=
@@ -22,7 +24,8 @@ BENCH_ARGS ?=
 PROGRAMMER ?= openFPGALoader
 GOWIN ?= gw_sh
 FPGA_CONFIG = --build "$(BUILD_DIR)" --profile $(PROFILE) --backend $(BACKEND) --clock $(CLOCK_MHZ) --seed $(SEED) --toolchain $(TOOLCHAIN) --gowin "$(GOWIN)"
-FPGA_ARGS = $(FPGA_CONFIG) $(if $(MODEL_DIR),--model-dir "$(MODEL_DIR)",$(if $(wildcard $(CHECKPOINT)),--checkpoint "$(CHECKPOINT)"))
+LANE_ARGS = --binary-lanes $(BINARY_LANES) --dense-lanes $(DENSE_LANES)
+FPGA_ARGS = $(FPGA_CONFIG) $(if $(MODEL_DIR),--model-dir "$(MODEL_DIR)",$(LANE_ARGS) $(if $(wildcard $(CHECKPOINT)),--checkpoint "$(CHECKPOINT)"))
 SHELL := /bin/bash
 export PYTHONPATH := src
 
@@ -70,17 +73,26 @@ eval:
 	$(PYTHON) -m siliconlm.evaluate --profile $(PROFILE) --checkpoints checkpoints/$(PROFILE) --output results/quality-$(PROFILE).json $(EVAL_ARGS)
 
 export:
-	$(PYTHON) -m siliconlm.compiler --profile $(PROFILE) --backend $(BACKEND) --checkpoint "$(CHECKPOINT)" --output "$(BUILD_DIR)/generated"
+	$(PYTHON) -m siliconlm.compiler --profile $(PROFILE) --backend $(BACKEND) --checkpoint "$(CHECKPOINT)" --output "$(BUILD_DIR)/generated" $(LANE_ARGS)
 
 sim:
-	$(PYTHON) scripts/verify_rtl.py core --build "$(BUILD_DIR)" --seed $(SEED) --profile $(PROFILE) --backend $(BACKEND) --full $(if $(MODEL_DIR),--model-dir "$(MODEL_DIR)",$(if $(SIM_CHECKPOINT),--checkpoint "$(SIM_CHECKPOINT)"))
+	$(PYTHON) scripts/verify_rtl.py core --build "$(BUILD_DIR)" --seed $(SEED) --profile $(PROFILE) --backend $(BACKEND) --full $(if $(MODEL_DIR),--model-dir "$(MODEL_DIR)",$(LANE_ARGS) $(if $(SIM_CHECKPOINT),--checkpoint "$(SIM_CHECKPOINT)"))
 
 compare:
-	$(PYTHON) scripts/verify_rtl.py compare --build "$(BUILD_DIR)" --seed $(SEED) --profile $(PROFILE) $(if $(MODEL_DIR),--model-dir "$(MODEL_DIR)",$(if $(SIM_CHECKPOINT),--checkpoint "$(SIM_CHECKPOINT)"))
+	$(PYTHON) scripts/verify_rtl.py compare --build "$(BUILD_DIR)" --seed $(SEED) --profile $(PROFILE) $(if $(MODEL_DIR),--model-dir "$(MODEL_DIR)",$(LANE_ARGS) $(if $(SIM_CHECKPOINT),--checkpoint "$(SIM_CHECKPOINT)"))
 
 .PHONY: lint synth pnr bitstream flash sanity
 lint:
-	$(PYTHON) scripts/build_fpga.py lint $(FPGA_CONFIG) $(if $(MODEL_DIR),--model-dir "$(MODEL_DIR)")
+	$(PYTHON) scripts/build_fpga.py lint $(FPGA_CONFIG) $(if $(MODEL_DIR),--model-dir "$(MODEL_DIR)",$(LANE_ARGS))
+
+.PHONY: test-lanes
+test-lanes:
+	$(PYTHON) scripts/verify_rtl.py core --build "$(BUILD_DIR)" --seed $(SEED) --binary-lanes 1 --dense-lanes 1
+	$(PYTHON) scripts/verify_rtl.py core --build "$(BUILD_DIR)" --seed $(SEED) --binary-lanes 2 --dense-lanes 2 --backend external
+	$(PYTHON) scripts/verify_rtl.py core --build "$(BUILD_DIR)" --seed $(SEED) --binary-lanes 4 --dense-lanes 4 --backend hybrid
+	$(PYTHON) scripts/verify_rtl.py core --build "$(BUILD_DIR)" --seed $(SEED) --binary-lanes 8 --dense-lanes 8
+	$(PYTHON) scripts/verify_rtl.py compare --build "$(BUILD_DIR)" --seed $(SEED) --binary-lanes 16 --dense-lanes 8
+	$(PYTHON) scripts/verify_rtl.py core --build "$(BUILD_DIR)" --seed $(SEED) --binary-lanes 16 --dense-lanes 8 --profile nano64 --full
 
 synth pnr bitstream:
 	$(PYTHON) scripts/build_fpga.py $@ $(FPGA_ARGS)

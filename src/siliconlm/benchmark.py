@@ -73,6 +73,23 @@ def write_results(path, rows, metadata):
             })
 
 
+def validate_traffic(manifest, counters):
+    backend = manifest["backend"]
+    steps = counters["transformer_steps"]
+    signs = manifest["counts"]["binary"]
+    word_bits = manifest["memories"]["signs.mem"]["word_bits"]
+    expected = (
+        (signs - manifest["specialized_signs"]) // word_bits * steps if backend != "external" else 0,
+        len(manifest["specialized_rows"]) * steps,
+        signs // 128 * steps if backend == "external" else 0,
+        signs // 8 * steps if backend == "external" else 0,
+        0, 0,
+    )
+    for field, value in zip(COUNTERS[6:], expected, strict=True):
+        if counters[field] != value:
+            raise ProtocolError(f"{field} was {counters[field]}, expected {value}")
+
+
 def measure(args, device, info):
     manifest, tensors = load_artifacts(args.model_dir)
     engine = IntegerModel(PROFILES[info.profile], tensors)
@@ -91,6 +108,7 @@ def measure(args, device, info):
         "clock_hz": info.clock_hz, "workloads": len(workloads),
         "repetitions": args.repetitions if benchmarking else 1,
         "warmups": args.warmups if benchmarking else 0, "provisioning_wall_time_s": None,
+        "hardware": manifest.get("hardware", {"binary_lanes": 8, "dense_lanes": 1}),
         "started_utc": datetime.now(UTC).isoformat(),
     }
     if info.backend == "external" and (not info.provisioning_ready or benchmarking):
@@ -124,6 +142,7 @@ def measure(args, device, info):
             try:
                 result = device.generate(prompt, generated, info)
                 stats = result["counters"]
+                validate_traffic(manifest, stats)
                 wall = result["wall_time_s"]
                 actual = result["output_hex"]
                 match = actual == expected

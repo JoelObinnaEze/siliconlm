@@ -1,4 +1,5 @@
 `include "model_params.svh"
+`include "lane_params.svh"
 
 module token_step #(
     parameter integer BACKEND = `MODEL_BACKEND,
@@ -23,7 +24,7 @@ module token_step #(
     output wire [SAW-1:0] sign_address,
     input wire sign_valid,
     output wire sign_accept,
-    input wire [7:0] sign_data,
+    input wire [`MODEL_SIGN_WIDTH-1:0] sign_data,
     output wire fixed_row
 );
     `include "numerics.svh"
@@ -36,6 +37,12 @@ module token_step #(
     localparam integer KW = $clog2(L*C*D);
     localparam integer VW = $clog2(C*D);
     localparam integer EW = $clog2(`MODEL_VOCAB*D);
+    localparam integer BINARY_LANES = `MODEL_BINARY_LANES;
+    localparam integer DENSE_LANES = `MODEL_DENSE_LANES;
+    localparam integer WORD_BYTES = `MODEL_SIGN_WIDTH/8;
+    localparam integer GROUPS = `MODEL_SIGN_WIDTH/BINARY_LANES;
+    localparam integer GW = GROUPS > 1 ? $clog2(GROUPS) : 1;
+    localparam integer EAW = EW-$clog2(DENSE_LANES);
 
     typedef enum logic [4:0] {
         IDLE, EMBED_READ, EMBED_WRITE,
@@ -57,6 +64,7 @@ module token_step #(
     logic [FW-1:0] row;
     logic [SW-1:0] scale_row;
     logic [WW-1:0] word_index;
+    logic [GW-1:0] sign_group;
     logic [SAW-1:0] sign_base;
     logic signed [7:0] x [0:D-1];
     logic signed [7:0] z [0:D-1];
@@ -71,8 +79,10 @@ module token_step #(
     logic [7:0] winner;
 
     wire [7:0] embed_data, pos_data;
+    wire [8*DENSE_LANES-1:0] embed_word;
     wire [15:0] gain_data, scale_data;
     wire [EW-1:0] embed_address = {state == EMBED_READ ? token : candidate, channel};
+    assign embed_data = embed_word[8*(channel & DW'(DENSE_LANES-1))+:8];
     wire [NW-1:0] gain_address = (norm_phase == FINAL_NORM ? NW'(2*L*D) :
         (NW'(layer) << (DW+1)) + (norm_phase == PRE_FFN ? NW'(D) : NW'(0))) + NW'(channel);
     wire signed [8:0] embed_sum = $signed({embed_data[7], embed_data}) +
@@ -88,16 +98,20 @@ module token_step #(
     wire signed [31:0] math_result;
     wire signed [7:0] norm_value = sat8(math_result);
     wire [7:0] best_token = logit > best ? candidate : winner;
-    wire signed [15:0] head_product = z[channel] * $signed(embed_data);
+    wire signed [31:0] head_sum;
+    wire [8*DENSE_LANES-1:0] head_vector, q_vector;
 
-    wire [63:0] issue_vector;
+    wire [8*BINARY_LANES-1:0] issue_vector;
+    wire [BINARY_LANES-1:0] issue_signs;
+    wire last_group = sign_group == GW'(GROUPS-1);
     wire signed [31:0] binary_sum, fixed_sum;
     wire fixed_hit;
     wire [SAW-1:0] mapped_base;
     wire [DW-1:0] attn_channel;
     wire [PW-1:0] attn_pos;
     wire attn_read, attn_value, attn_valid, attn_done;
-    wire signed [7:0] attn_out, cache_data;
+    wire signed [7:0] attn_out;
+    wire [8*DENSE_LANES-1:0] cache_data;
     wire cache_valid;
     wire cache_write = state == LINEAR_WRITE && (matrix == K || matrix == V);
     wire [KW-1:0] cache_address = (KW'(layer) << VW) |
@@ -106,13 +120,13 @@ module token_step #(
     assign busy = state != IDLE;
     assign done = state == FINISH;
     assign sign_request = state == LINEAR_READ;
-    assign sign_accept = state == LINEAR_ACCUM;
+    assign sign_accept = state == LINEAR_ACCUM && last_group;
     assign sign_address = mapped_base + SAW'(word_index);
     assign fixed_row = state == LINEAR_ROUTE && fixed_hit;
 
-    model_rom #(.DEPTH(`MODEL_VOCAB*D), .FILE("embedding.mem")) embedding (
+    model_rom #(.DEPTH(`MODEL_VOCAB*D/DENSE_LANES), .WIDTH(8*DENSE_LANES), .FILE("embedding.mem")) embedding (
         .clk(clk), .enable(state == EMBED_READ || state == HEAD_READ),
-        .address(embed_address), .data(embed_data)
+        .address(embed_address[EW-1:EW-EAW]), .data(embed_word)
     );
     model_rom #(.DEPTH(C*D), .FILE("position.mem")) positions (
         .clk(clk), .enable(state == EMBED_READ), .address({pos, channel}), .data(pos_data)
@@ -145,17 +159,27 @@ module token_step #(
         assign fixed_hit = 0;
         assign fixed_sum = 0;
     end
-    for (genvar i = 0; i < 8; i = i+1) begin : g_binary_lane
-        wire [FW-1:0] index = {word_index, 3'(i)};
+    for (genvar i = 0; i < BINARY_LANES; i = i+1) begin : g_binary_lane
+        wire [FW-1:0] index = {word_index, 3'b0} + FW'(sign_group)*FW'(BINARY_LANES) + FW'(i);
         assign issue_vector[i*8+:8] = matrix == DOWN ? h[index] : z[index[DW-1:0]];
+        assign issue_signs[i] = sign_data[int'(sign_group)*BINARY_LANES+i];
     end
-    binary_dot dot (.activations(issue_vector), .signs(sign_data), .mask(8'hff), .sum(binary_sum));
+    binary_dot #(.LANES(BINARY_LANES)) dot (
+        .activations(issue_vector), .signs(issue_signs), .mask({BINARY_LANES{1'b1}}), .sum(binary_sum)
+    );
+    for (genvar i = 0; i < DENSE_LANES; i = i+1) begin : g_dense_lane
+        assign head_vector[i*8+:8] = z[channel + DW'(i)];
+        assign q_vector[i*8+:8] = q[attn_channel + DW'(i)];
+    end
+    dense_terms #(.LANES(DENSE_LANES)) head_terms (
+        .a(head_vector), .b(embed_word), .mask({DENSE_LANES{1'b1}}), .sum(head_sum)
+    );
 
     math_unit norm_math (.clk(clk), .rst(rst), .start(state == NORM_SQRT || state == NORM_DIV),
         .sqrt_op(state == NORM_SQRT), .numerator(state == NORM_SQRT ? $signed(radicand) :
             $signed({{4{norm_product[23]}}, norm_product, 4'b0})), .denominator(norm_root),
         .busy(math_busy), .done(math_done), .result(math_result));
-    kv_cache #(.DEPTH(L*C*D)) cache (.clk(clk), .rst(rst), .read(attn_read), .write(cache_write),
+    kv_cache #(.DEPTH(L*C*D), .LANES(DENSE_LANES)) cache (.clk(clk), .rst(rst), .read(attn_read), .write(cache_write),
         .address(cache_address), .value_bank(cache_write ? matrix == V : attn_value),
         .data_in(y), .data_out(cache_data), .response_valid(cache_valid));
 
@@ -188,7 +212,7 @@ module token_step #(
     end
 `endif
     attention attn (.clk(clk), .rst(rst), .start(state == ATTENTION_START), .position(pos),
-        .q_channel(attn_channel), .q_data(q[attn_channel]), .cache_read(attn_read), .cache_value(attn_value),
+        .q_channel(attn_channel), .q_data(q_vector), .cache_read(attn_read), .cache_value(attn_value),
         .cache_pos(attn_pos), .cache_valid(cache_valid), .cache_data(cache_data),
         .channel_data(attn_out), .output_valid(attn_valid), .done(attn_done)
 `ifdef SIM_TRACE
@@ -255,6 +279,7 @@ module token_step #(
             LINEAR_ROW: begin
                 binary_acc <= 0;
                 word_index <= 0;
+                sign_group <= 0;
                 state <= LINEAR_ROUTE;
             end
             LINEAR_ROUTE: if (fixed_hit) begin
@@ -264,10 +289,13 @@ module token_step #(
             LINEAR_READ: if (sign_ready) state <= LINEAR_ACCUM;
             LINEAR_ACCUM: if (sign_valid) begin
                 binary_acc <= binary_acc + 16'(binary_sum);
-                word_index <= word_index + 1'b1;
-                if (word_index == (matrix == DOWN ? WW'(F/8-1) : WW'(D/8-1)))
-                    state <= LINEAR_SCALE;
-                else state <= LINEAR_READ;
+                if (last_group) begin
+                    sign_group <= 0;
+                    word_index <= word_index + WW'(WORD_BYTES);
+                    if (word_index == (matrix == DOWN ? WW'(F/8-WORD_BYTES) : WW'(D/8-WORD_BYTES)))
+                        state <= LINEAR_SCALE;
+                    else state <= LINEAR_READ;
+                end else sign_group <= sign_group + 1'b1;
             end
             LINEAR_SCALE: begin
                 y <= scale_dot({{16{binary_acc[15]}}, binary_acc}, scale_data);
@@ -312,9 +340,9 @@ module token_step #(
             end
             HEAD_READ: state <= HEAD_ACCUM;
             HEAD_ACCUM: begin
-                logit <= logit + {{16{head_product[15]}}, head_product};
-                channel <= channel + 1'b1;
-                state <= (&channel) ? HEAD_COMPARE : HEAD_READ;
+                logit <= logit + head_sum;
+                channel <= channel + DW'(DENSE_LANES);
+                state <= channel == DW'(D-DENSE_LANES) ? HEAD_COMPARE : HEAD_READ;
             end
             HEAD_COMPARE: begin
                 if (logit > best) begin

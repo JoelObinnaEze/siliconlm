@@ -1,4 +1,5 @@
 `include "model_params.svh"
+`include "lane_params.svh"
 
 module external_protocol #(
     parameter integer CLOCK_HZ = 27000000,
@@ -25,7 +26,7 @@ module external_protocol #(
     localparam integer SAW = $clog2(`MODEL_SIGN_BYTES);
     wire external_request, external_ready, external_valid, external_accept, external_cancel;
     wire [SAW-1:0] external_address;
-    wire [7:0] external_data;
+    wire [`MODEL_SIGN_WIDTH-1:0] external_data;
     wire provisioned, provision_start, provision_verify, provision_done, verify_failed;
     wire [31:0] provision_arg;
     wire [31:0] readback_crc;
@@ -48,7 +49,7 @@ module external_protocol #(
         .external_data(external_data), .external_read_command(read_command && inference_read),
         .external_read_bytes(read_beat && inference_read ? 4'd4 : 4'd0)
     );
-    sign_store signs (
+    sign_store #(.WIDTH(`MODEL_SIGN_WIDTH)) signs (
         .clk(clk), .rst(rst), .sign_request(external_request), .sign_ready(external_ready),
         .sign_address(external_address), .sign_valid(external_valid), .sign_accept(external_accept),
         .sign_data(external_data), .cancel_read(external_cancel), .provision_start(provision_start),

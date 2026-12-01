@@ -2,7 +2,8 @@ import json
 
 import pytest
 
-from siliconlm.benchmark import percentile, route_metrics, summarize
+from siliconlm.benchmark import percentile, route_metrics, summarize, validate_traffic
+from siliconlm.host.protocol import COUNTERS, ProtocolError
 
 
 def test_route_report_requires_matching_clock_and_reports_physical_cells(tmp_path):
@@ -26,3 +27,12 @@ def test_percentile_and_failures_are_kept():
     assert result[0]["samples"] == 2
     assert result[0]["matches"] == 1
     assert result[0]["median_core_tokens_per_s"] is None
+
+
+def test_sign_traffic_counts_physical_words_at_selected_width():
+    manifest = dict(backend="resident", counts={"binary": 2048}, specialized_signs=0,
+                    specialized_rows=[], memories={"signs.mem": {"word_bits": 16}})
+    counters = dict.fromkeys(COUNTERS, 0) | {"transformer_steps": 3, "sign_rom_reads": 384}
+    validate_traffic(manifest, counters)
+    with pytest.raises(ProtocolError, match="sign_rom_reads"):
+        validate_traffic(manifest, counters | {"sign_rom_reads": 768})

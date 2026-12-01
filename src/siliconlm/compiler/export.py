@@ -46,9 +46,15 @@ def load_checkpoint(path, profile):
     return result
 
 
-def compile_model(profile, tensors, backend, root, rows=None, provenance=None):
+def compile_model(profile, tensors, backend, root, rows=None, provenance=None, *,
+                  binary_lanes=8, dense_lanes=1):
     if backend not in BACKENDS:
         raise ValueError("unknown backend")
+    if binary_lanes not in (1, 2, 4, 8, 16) or dense_lanes not in (1, 2, 4, 8):
+        raise ValueError("unsupported binary or dense lane count")
+    hardware = {} if (binary_lanes, dense_lanes) == (8, 1) else {
+        "hardware": dict(binary_lanes=binary_lanes, dense_lanes=dense_lanes),
+    }
     if backend != "hybrid" and rows is not None:
         raise ValueError("specialization requires the hybrid backend")
     selection = [(0, "q", r) for r in range(4)] if backend == "hybrid" and rows is None else list(rows or [])
@@ -82,9 +88,9 @@ def compile_model(profile, tensors, backend, root, rows=None, provenance=None):
     model_id = digest(canonical_json(identity), *canonical)
     build_id = digest(bytes.fromhex(model_id), canonical_json({
         "backend": backend, "rows": selection, "schema_version": SCHEMA_VERSION,
-    }))
+    } | hardware))
     target = Path(root) / profile.name / model_id / backend
-    if backend == "hybrid" and selection != [(0, "q", r) for r in range(4)]:
+    if hardware or (backend == "hybrid" and selection != [(0, "q", r) for r in range(4)]):
         target /= build_id
 
     fixed_rows, selected, compact, row_map = {}, [], bytearray(), []
@@ -103,10 +109,12 @@ def compile_model(profile, tensors, backend, root, rows=None, provenance=None):
                     row_map.append(len(compact))
                     compact.extend(images["signs"][offset + row * stride:offset + (row + 1) * stride])
 
+    rom_signs = compact if backend == "hybrid" else images["signs"]
+    sign_bytes = 2 if binary_lanes == 16 and backend != "external" else 1
     memory = {
-        "signs.mem": (np.frombuffer(compact if backend == "hybrid" else images["signs"], dtype="u1"), 8),
+        "signs.mem": (np.frombuffer(rom_signs, dtype=f"<u{sign_bytes}"), 8 * sign_bytes),
         "scales.mem": (np.frombuffer(images["scales"], dtype="<u2"), 16),
-        "embedding.mem": (np.frombuffer(images["embedding"], dtype="i1"), 8),
+        "embedding.mem": (np.frombuffer(images["embedding"], dtype=f"<u{dense_lanes}"), 8 * dense_lanes),
         "position.mem": (np.frombuffer(images["position"], dtype="i1"), 8),
         "norm.mem": (np.frombuffer(images["norm"], dtype="<i2"), 16),
         "exp_lut.mem": (exp_lut(), 13),
@@ -122,10 +130,12 @@ def compile_model(profile, tensors, backend, root, rows=None, provenance=None):
         "MODEL_HEAD_DIM": profile.head_dim, "MODEL_HIDDEN": profile.hidden,
         "MODEL_CONTEXT": profile.context, "MODEL_VOCAB": profile.vocab,
         "MODEL_ROWS": profile.counts()["scale"], "MODEL_SIGN_BYTES": len(images["signs"]),
-        "MODEL_ROM_BYTES": len(memory["signs.mem"][0]), "MODEL_ATTN_MUL": attention_multiplier(profile.head_dim),
+        "MODEL_ROM_BYTES": len(rom_signs), "MODEL_ATTN_MUL": attention_multiplier(profile.head_dim),
         "MODEL_FIXED_ROWS": len(selected), "MODEL_MAP": int("row_map.mem" in memory),
         "MODEL_ARITHMETIC": ARITHMETIC_VERSION,
     }
+    if hardware:
+        constants.update(MODEL_BINARY_LANES=binary_lanes, MODEL_DENSE_LANES=dense_lanes)
     header = "".join(f"`define {name} {value}\n" for name, value in constants.items())
     header += (f"`define MODEL_ID 64'h{model_id[:16]}\n"
                f"`define MODEL_BUILD_ID 64'h{build_id[:16]}\n"
@@ -145,7 +155,7 @@ def compile_model(profile, tensors, backend, root, rows=None, provenance=None):
     for name in ("embedding", "position", "norm", "scales"):
         payloads[f"{name}.bin"] = bytes(images[name])
     coverage = sum(row["coefficients"] for row in selected)
-    manifest = identity | {
+    manifest = identity | hardware | {
         "schema_version": SCHEMA_VERSION, "model_id": model_id, "build_id": build_id,
         "backend": backend, "provenance": provenance or {"kind": "test-fixture"},
         "counts": profile.counts(), "tensors": entries, "sign_crc32": crc32,

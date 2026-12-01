@@ -157,7 +157,8 @@ def check_traces(path, expected, profile, model_id):
             raise AssertionError(f"missing trace entries or cases: {path}")
 
 
-def core(build, seed, profile, backend, checkpoint, full=False, artifact=None, edge=False):
+def core(build, seed, profile, backend, checkpoint, full=False, artifact=None, edge=False,
+         binary_lanes=8, dense_lanes=1):
     provenance = {"kind": "test-fixture", "seed": seed}
     tensors = fixture(profile, seed) if checkpoint is None else load_checkpoint(checkpoint, profile)
     if edge:
@@ -173,7 +174,8 @@ def core(build, seed, profile, backend, checkpoint, full=False, artifact=None, e
 
         provenance = {"kind": "trained", "checkpoint_sha256": sha256(checkpoint.read_bytes()).hexdigest()}
     cwd = artifact.resolve() if artifact is not None else compile_model(
-        profile, tensors, backend, build / "generated", provenance=provenance
+        profile, tensors, backend, build / "generated", provenance=provenance,
+        binary_lanes=binary_lanes, dense_lanes=dense_lanes,
     )
     manifest, tensors = load_artifacts(cwd)
     if manifest["backend"] != backend or manifest["architecture"]["name"] != profile.name:
@@ -205,7 +207,9 @@ def core(build, seed, profile, backend, checkpoint, full=False, artifact=None, e
         _, total, first, decode, stall, steps, projections, reads, fixed, transactions, ext_bytes, wr, wb = row
         assert total == first + decode and stall == 3 * count
         assert steps == len(prompt) + count - 1 and projections == count
-        assert reads == (profile.counts()["binary"] - manifest["specialized_signs"]) // 8 * steps * (backend != "external")
+        sign_word_bits = manifest["memories"]["signs.mem"]["word_bits"]
+        assert reads == ((profile.counts()["binary"] - manifest["specialized_signs"]) //
+                         sign_word_bits * steps * (backend != "external"))
         assert fixed == len(manifest["specialized_rows"]) * steps
         assert transactions == (profile.counts()["binary"] // 128) * steps * (backend == "external")
         assert ext_bytes == 16 * transactions and not wr and not wb
@@ -225,6 +229,8 @@ def main():
     parser.add_argument("--model-dir", type=Path)
     parser.add_argument("--full", action="store_true")
     parser.add_argument("--edge", action="store_true")
+    parser.add_argument("--binary-lanes", type=int, choices=(1, 2, 4, 8, 16), default=8)
+    parser.add_argument("--dense-lanes", type=int, choices=(1, 2, 4, 8), default=1)
     args = parser.parse_args()
     if args.edge and (args.checkpoint or args.model_dir):
         parser.error("edge numerics use a generated fixture")
@@ -238,7 +244,8 @@ def main():
             artifact = args.model_dir
             if artifact and args.test == "compare":
                 artifact = artifact / backend
-            core(build, args.seed, PROFILES[args.profile], backend, args.checkpoint, args.full, artifact, args.edge)
+            core(build, args.seed, PROFILES[args.profile], backend, args.checkpoint, args.full,
+                 artifact, args.edge, args.binary_lanes, args.dense_lanes)
 
 
 if __name__ == "__main__":

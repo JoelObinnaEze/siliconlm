@@ -1,4 +1,5 @@
 `include "model_params.svh"
+`include "lane_params.svh"
 
 module protocol_engine #(
     parameter integer CLOCK_HZ = 27000000,
@@ -31,7 +32,7 @@ module protocol_engine #(
     input wire external_valid,
     output wire external_accept,
     output wire external_cancel,
-    input wire [7:0] external_data,
+    input wire [`MODEL_SIGN_WIDTH-1:0] external_data,
     input wire external_read_command,
     input wire [3:0] external_read_bytes
 );
