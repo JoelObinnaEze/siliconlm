@@ -137,10 +137,3 @@ model values. The measured benchmark excludes the provisioning transfer from
 inference time. `make report` regenerates the table and plot from the
 benchmark JSON. [Benchmark commands and limitations](docs/benchmarks.md)
 · [Live terminal recording](results/tuned-resident-demo.cast)
-
-The original [engineering specification](creation.md) is retained verbatim.
-The sequence corpus and RTL were generated for this project. The project
-owner has yet to select a source license. [Architecture](docs/architecture.md)
-· [Arithmetic](docs/numerics.md) · [Interfaces](docs/interfaces.md)
-· [Verification](docs/verification.md) · [Model card](docs/model_card.md)
-· [Engineering decisions](docs/decisions.md)
