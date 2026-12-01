@@ -1,0 +1,36 @@
+import argparse
+from hashlib import sha256
+from pathlib import Path
+
+from ..config import PROFILES
+from .export import BACKENDS, compile_model, fixture, load_checkpoint
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Compile a trained checkpoint or CI fixture")
+    parser.add_argument("--profile", choices=PROFILES, required=True)
+    parser.add_argument("--backend", choices=BACKENDS, required=True)
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument("--checkpoint", type=Path)
+    source.add_argument("--fixture-seed", type=int)
+    parser.add_argument("--output", type=Path, default=Path("build/generated"))
+    parser.add_argument("--specialize", action="append", metavar="LAYER:MATRIX:ROW")
+    args = parser.parse_args()
+    profile = PROFILES[args.profile]
+    try:
+        rows = None
+        if args.specialize is not None:
+            rows = [(int(l), m, int(r)) for l, m, r in (v.split(":") for v in args.specialize)]
+        if args.checkpoint is None:
+            tensors = fixture(profile, args.fixture_seed)
+            origin = {"kind": "test-fixture", "seed": args.fixture_seed}
+        else:
+            tensors = load_checkpoint(args.checkpoint, profile)
+            origin = {"kind": "trained", "checkpoint_sha256": sha256(args.checkpoint.read_bytes()).hexdigest()}
+        print(compile_model(profile, tensors, args.backend, args.output, rows, origin).as_posix())
+    except (OSError, ValueError) as error:
+        parser.error(str(error))
+
+
+if __name__ == "__main__":
+    main()
