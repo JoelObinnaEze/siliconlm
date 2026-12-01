@@ -1,0 +1,36 @@
+{
+  "counters": {
+    "core_cycles": 704058,
+    "decode_cycles": 377000,
+    "external_read_bytes": 0,
+    "external_read_transactions": 0,
+    "external_write_bytes": 0,
+    "external_write_transactions": 0,
+    "first_token_cycles": 327058,
+    "output_projections": 6,
+    "sign_rom_reads": 106496,
+    "specialized_rows": 0,
+    "transformer_steps": 13,
+    "uart_stall_cycles": 0
+  },
+  "generated_count": 6,
+  "info": {
+    "backend": "resident",
+    "build_id_prefix": "844fa8ff332b5c43",
+    "clock_hz": 27000000,
+    "context": 64,
+    "dim": 64,
+    "heads": 4,
+    "layers": 2,
+    "model_id_prefix": "2027317f57450dad",
+    "profile": "nano64",
+    "provisioning_ready": true,
+    "vocab": 256
+  },
+  "measurement_kind": "board",
+  "output_hex": "383930313132",
+  "port_alias": "tangnano20k",
+  "prompt_hex": "55503a333435363e",
+  "timestamp": "2026-11-30T18:51:56.567678-06:00",
+  "wall_time_s": 0.05091689998516813
+}

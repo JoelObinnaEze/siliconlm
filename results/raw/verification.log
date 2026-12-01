@@ -1,0 +1,89 @@
+Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39 Python 3.12.3
+Verilator 5.055 devel rev v5.054-449-g0697660a6 (mod)
+Yosys 0.71+140 (git sha1 0aea618d4, Release, Clang /usr/bin/clang++ 21.1.8)
+============================== 18 passed in 1.51s ==============================
+MICRO_CYCLES 2 48
+MICRO_CYCLES 3 64
+MICRO_CYCLES 1 96
+MICRO_CYCLES 0 152
+Verified 32 vectors across three RTL micro-kernel backends and matched 8-lane fixed compute
+- S i m u l a t i o n   R e p o r t: Verilator 5.055 devel
+COUNTERS 0 42067 17779 24288 9 5 3 1280 0 0 0 0 0
+COUNTERS 1 11893 11893 0 3 1 1 256 0 0 0 0 0
+COUNTERS 2 42067 17779 24288 9 5 3 1280 0 0 0 0 0
+Verified 3 transformer requests
+- S i m u l a t i o n   R e p o r t: Verilator 5.055 devel
+Exact every-stage, logit, and byte parity: micro16/resident 08feb4a72b096b3f14eb15cb315639fe95d54878c566c9c083705e10c97f7a6c
+RTL framing passed INFO, generation, backpressure, malformed packets, timeout, busy and resync
+UART loopback verified every byte and reset
+- S i m u l a t i o n   R e p o r t: Verilator 5.055 devel
+COUNTERS 0 44370 19170 25200 9 5 3 0 0 80 1280 0 0
+COUNTERS 1 12342 12342 0 3 1 1 0 0 16 256 0 0
+COUNTERS 2 44350 19160 25190 9 5 3 0 0 80 1280 0 0
+COUNTERS 3 145020 145020 0 3 31 1 0 0 496 7936 0 0
+COUNTERS 4 416212 12348 403864 93 31 31 0 0 496 7936 0 0
+COUNTERS 5 172180 128874 43306 12 31 4 0 0 496 7936 0 0
+COUNTERS 6 44370 19170 25200 9 5 3 0 0 80 1280 0 0
+Verified 7 transformer requests
+- S i m u l a t i o n   R e p o r t: Verilator 5.055 devel
+Exact every-stage, logit, and byte parity: micro16/external 08feb4a72b096b3f14eb15cb315639fe95d54878c566c9c083705e10c97f7a6c
+COUNTERS 0 42067 17779 24288 9 5 3 1280 0 0 0 0 0
+COUNTERS 1 11893 11893 0 3 1 1 256 0 0 0 0 0
+COUNTERS 2 42067 17779 24288 9 5 3 1280 0 0 0 0 0
+COUNTERS 3 130423 130423 0 3 31 1 7936 0 0 0 0 0
+COUNTERS 4 402133 11893 390240 93 31 31 7936 0 0 0 0 0
+COUNTERS 5 157594 115654 41940 12 31 4 7936 0 0 0 0 0
+COUNTERS 6 42067 17779 24288 9 5 3 1280 0 0 0 0 0
+Verified 7 transformer requests
+- S i m u l a t i o n   R e p o r t: Verilator 5.055 devel
+Exact every-stage, logit, and byte parity: micro16/resident 08feb4a72b096b3f14eb15cb315639fe95d54878c566c9c083705e10c97f7a6c
+COUNTERS 0 41987 17731 24256 9 5 3 1240 20 0 0 0 0
+COUNTERS 1 11877 11877 0 3 1 1 248 4 0 0 0 0
+COUNTERS 2 41987 17731 24256 9 5 3 1240 20 0 0 0 0
+COUNTERS 3 129927 129927 0 3 31 1 7688 124 0 0 0 0
+COUNTERS 4 401637 11877 389760 93 31 31 7688 124 0 0 0 0
+COUNTERS 5 157098 115206 41892 12 31 4 7688 124 0 0 0 0
+COUNTERS 6 41987 17731 24256 9 5 3 1240 20 0 0 0 0
+Verified 7 transformer requests
+- S i m u l a t i o n   R e p o r t: Verilator 5.055 devel
+Exact every-stage, logit, and byte parity: micro16/hybrid 08feb4a72b096b3f14eb15cb315639fe95d54878c566c9c083705e10c97f7a6c
+COUNTERS 0 356214 183774 172440 9 5 3 0 0 2560 40960 0 0
+COUNTERS 1 84322 84322 0 3 1 1 0 0 512 8192 0 0
+COUNTERS 2 356216 183776 172440 9 5 3 0 0 2560 40960 0 0
+COUNTERS 3 4180360 4180360 0 3 63 1 0 0 32256 516096 0 0
+COUNTERS 4 6373962 84322 6289640 189 63 63 0 0 32256 516096 0 0
+COUNTERS 5 4286508 3934024 352484 12 63 4 0 0 32256 516096 0 0
+COUNTERS 6 356226 183786 172440 9 5 3 0 0 2560 40960 0 0
+Verified 7 transformer requests
+- S i m u l a t i o n   R e p o r t: Verilator 5.055 devel
+Exact every-stage, logit, and byte parity: nano64/external 3daf65e167c717ee420ca7b502ebc593491977a35e1b8021a57560b617284d1a
+COUNTERS 0 284423 140695 143728 9 5 3 40960 0 0 0 0 0
+COUNTERS 1 69961 69961 0 3 1 1 8192 0 0 0 0 0
+COUNTERS 2 284423 140695 143728 9 5 3 40960 0 0 0 0 0
+COUNTERS 3 3274555 3274555 0 3 63 1 516096 0 0 0 0 0
+COUNTERS 4 5469913 69961 5399952 189 63 63 516096 0 0 0 0 0
+COUNTERS 5 3380782 3071350 309432 12 63 4 516096 0 0 0 0 0
+COUNTERS 6 284423 140695 143728 9 5 3 40960 0 0 0 0 0
+Verified 7 transformer requests
+- S i m u l a t i o n   R e p o r t: Verilator 5.055 devel
+Exact every-stage, logit, and byte parity: nano64/resident 3daf65e167c717ee420ca7b502ebc593491977a35e1b8021a57560b617284d1a
+COUNTERS 0 284103 140503 143600 9 5 3 40800 20 0 0 0 0
+COUNTERS 1 69897 69897 0 3 1 1 8160 4 0 0 0 0
+COUNTERS 2 284103 140503 143600 9 5 3 40800 20 0 0 0 0
+COUNTERS 3 3270523 3270523 0 3 63 1 514080 252 0 0 0 0
+COUNTERS 4 5465881 69897 5395984 189 63 63 514080 252 0 0 0 0
+COUNTERS 5 3376750 3067510 309240 12 63 4 514080 252 0 0 0 0
+COUNTERS 6 284103 140503 143600 9 5 3 40800 20 0 0 0 0
+Verified 7 transformer requests
+- S i m u l a t i o n   R e p o r t: Verilator 5.055 devel
+Exact every-stage, logit, and byte parity: nano64/hybrid 3daf65e167c717ee420ca7b502ebc593491977a35e1b8021a57560b617284d1a
+COUNTERS 0 42067 17779 24288 9 5 3 1280 0 0 0 0 0
+COUNTERS 1 11893 11893 0 3 1 1 256 0 0 0 0 0
+COUNTERS 2 42067 17779 24288 9 5 3 1280 0 0 0 0 0
+Verified 3 transformer requests
+- S i m u l a t i o n   R e p o r t: Verilator 5.055 devel
+Exact every-stage, logit, and byte parity: micro16/resident 2c2e8eed9b3f281c241bd0915db19688872630a779fb46fd453522fc416bef04
+External RTL verified SDRAM initialization, burst timing, refresh, CRC readback, traffic and generation
+       20   SP
+        1   SPX9
+Yosys 0.71+140 (git sha1 0aea618d4, Release, Clang /usr/bin/clang++ 21.1.8)

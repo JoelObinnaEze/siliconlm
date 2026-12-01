@@ -9,3 +9,25 @@ All model backends share the transformer schedule. The resident variant
 reads on-chip signs. Hybrid replaces selected complete rows with generated
 add/subtract circuits. The external experiment moves the packed sign data
 to a separately provisioned backend.
+
+`token_step` owns embedding, normalization, linear projection, residuals
+and the tied logits scan. Its state machine shares those stages across
+layers. The separate `attention` module streams K/V bytes, stores scores and
+weights for one head and performs rounded value sums. Binary dot consumes
+eight activations per sign byte. Attention and the output projection consume
+one byte per memory read. Norm and attention use separate iterative math
+instances, which both run only during their owning stage.
+
+The main hybrid replaces layer 0 Q rows 0–3. It reads the same activation
+and scale values as resident. The compiler removes those four packed rows
+and translates later sign addresses. The fixed tile has activation and row
+selection only, and the netlist maps its adder trees to logic.
+
+The external controller uses four 32-bit beats per transaction and holds
+one 16-byte sign line. Reuse requires sequential byte access within that
+line. The token boundary returns to address zero and forces a new fetch.
+Refresh and provisioning run independently from the inference counters.
+Together the three designs isolate the benefit of removing off-fabric
+traffic from the separate area cost of compiling signs into logic. In an
+ASIC, a different cell library, interconnect and physical memory layout
+would change this trade-off. This device is reconfigured through SRAM.

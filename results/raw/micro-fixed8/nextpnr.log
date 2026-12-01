@@ -1,0 +1,526 @@
+Info: Using uarch 'gowin' for device 'GW2AR-LV18QN88C8/I7'
+Info: constraining clock net 'clk' to 27.00 MHz
+
+Info: Cell O_sdram_clk not found
+Info: Cell O_sdram_cke not found
+Info: Cell O_sdram_cs_n not found
+Info: Cell O_sdram_cas_n not found
+Info: Cell O_sdram_ras_n not found
+Info: Cell O_sdram_wen_n not found
+Info: Cell O_sdram_dqm[0] not found
+Info: Cell O_sdram_dqm[1] not found
+Info: Cell O_sdram_dqm[2] not found
+Info: Cell O_sdram_dqm[3] not found
+Info: Cell O_sdram_addr[0] not found
+Info: Cell O_sdram_addr[1] not found
+Info: Cell O_sdram_addr[2] not found
+Info: Cell O_sdram_addr[3] not found
+Info: Cell O_sdram_addr[4] not found
+Info: Cell O_sdram_addr[5] not found
+Info: Cell O_sdram_addr[6] not found
+Info: Cell O_sdram_addr[7] not found
+Info: Cell O_sdram_addr[8] not found
+Info: Cell O_sdram_addr[9] not found
+Info: Cell O_sdram_addr[10] not found
+Info: Cell O_sdram_ba[0] not found
+Info: Cell O_sdram_ba[1] not found
+Info: Cell IO_sdram_dq[0] not found
+Info: Cell IO_sdram_dq[1] not found
+Info: Cell IO_sdram_dq[2] not found
+Info: Cell IO_sdram_dq[3] not found
+Info: Cell IO_sdram_dq[4] not found
+Info: Cell IO_sdram_dq[5] not found
+Info: Cell IO_sdram_dq[6] not found
+Info: Cell IO_sdram_dq[7] not found
+Info: Cell IO_sdram_dq[8] not found
+Info: Cell IO_sdram_dq[9] not found
+Info: Cell IO_sdram_dq[10] not found
+Info: Cell IO_sdram_dq[11] not found
+Info: Cell IO_sdram_dq[12] not found
+Info: Cell IO_sdram_dq[13] not found
+Info: Cell IO_sdram_dq[14] not found
+Info: Cell IO_sdram_dq[15] not found
+Info: Cell IO_sdram_dq[16] not found
+Info: Cell IO_sdram_dq[17] not found
+Info: Cell IO_sdram_dq[18] not found
+Info: Cell IO_sdram_dq[19] not found
+Info: Cell IO_sdram_dq[20] not found
+Info: Cell IO_sdram_dq[21] not found
+Info: Cell IO_sdram_dq[22] not found
+Info: Cell IO_sdram_dq[23] not found
+Info: Cell IO_sdram_dq[24] not found
+Info: Cell IO_sdram_dq[25] not found
+Info: Cell IO_sdram_dq[26] not found
+Info: Cell IO_sdram_dq[27] not found
+Info: Cell IO_sdram_dq[28] not found
+Info: Cell IO_sdram_dq[29] not found
+Info: Cell IO_sdram_dq[30] not found
+Info: Cell IO_sdram_dq[31] not found
+Info: Reading constraints...
+Info: Create constant nets...
+Info: Modify LUTs...
+Info: Pack IOBs...
+Info: Pack I3C IOs...
+Info: Pack MIPI IOs...
+Info: Pack diff IOBs...
+Info: Pack FFs into IO cells...
+Info: Pack IODELAY...
+Info: Pack Input Edge Monitors...
+Info: Pack IO logic...
+Info: Pack DESER16 logic...
+Info: Pack GSR...
+Info: Pack HCLK cells...
+Info: Pack DLLDLYs...
+Info: Pack wide LUTs...
+Info: Packed MUX2_LUT8:5, MUX2_LU7:5, MUX2_LUT6:33, MUX2_LUT5:38
+Info: Pack ALUs...
+Info: Pack SSRAMs...
+Info: Constrained 83 LUTFF pairs.
+Info: Pack PLL...
+Info: Pack ADC...
+Info: Pack GW JTAG...
+Info: Pack BSRAMs...
+Info: Pack DSP...
+Info: Pack INV...
+Info: Pack buffered nets...
+Info: Pack EMCU and UserFlash cells...
+Info: Pack UserFlash cells...
+Info: Pack DQCE cells...
+Info: Pack DCS cells...
+Info: Checksum: 0x5678195c
+
+Info: Device utilisation:
+Info: 	                 VCC:       1/      1   100%
+Info: 	                 IOB:       5/     66     7%
+Info: 	                LUT4:    2140/  20736    10%
+Info: 	            IOLOGICI:       0/    384     0%
+Info: 	            IOLOGICO:       0/    384     0%
+Info: 	           MUX2_LUT5:     164/  10368     1%
+Info: 	           MUX2_LUT6:      63/   5184     1%
+Info: 	           MUX2_LUT7:      15/   2592     0%
+Info: 	           MUX2_LUT8:       5/   2592     0%
+Info: 	                 ALU:    1160/  15552     7%
+Info: 	                 GND:       1/      1   100%
+Info: 	                 DFF:     372/  15552     2%
+Info: 	           RAM16SDP4:       0/    648     0%
+Info: 	               BSRAM:       0/     46     0%
+Info: 	              ALU54D:       0/     24     0%
+Info: 	     MULTADDALU18X18:       0/     24     0%
+Info: 	        MULTALU18X18:       0/     24     0%
+Info: 	        MULTALU36X18:       0/     24     0%
+Info: 	           MULT36X36:       0/     12     0%
+Info: 	           MULT18X18:       2/     48     4%
+Info: 	             MULT9X9:       0/     96     0%
+Info: 	              PADD18:       0/     48     0%
+Info: 	               PADD9:       0/     96     0%
+Info: 	                 GSR:       1/      1   100%
+Info: 	                 OSC:       0/      1     0%
+Info: 	                rPLL:       0/      2     0%
+Info: 	             GW_JTAG:       0/      1     0%
+Info: 	                BUFG:       1/     24     4%
+Info: 	                DQCE:       0/     24     0%
+Info: 	                 DCS:       0/      8     0%
+Info: 	               DHCEN:       0/     24     0%
+Info: 	              CLKDIV:       0/      8     0%
+Info: 	             CLKDIV2:       0/     16     0%
+
+Info: Running custom HCLK placer...
+Info: Placed 0 cells based on constraints.
+Info: Creating initial analytic placement for 1115 cells, random placement wirelen = 97296.
+Info:     at initial placer iter 0, wirelen = 921
+Info:     at initial placer iter 1, wirelen = 766
+Info:     at initial placer iter 2, wirelen = 762
+Info:     at initial placer iter 3, wirelen = 752
+Info: Running main analytical placer, max placement attempts per cell = 1938480.
+Info:     at iteration #1, type ALL: wirelen solved = 723, spread = 19165, legal = 28012; time = 0.12s
+Info:     at iteration #2, type ALL: wirelen solved = 927, spread = 16353, legal = 24709; time = 0.06s
+Info:     at iteration #3, type ALL: wirelen solved = 1213, spread = 16619, legal = 23065; time = 0.09s
+Info:     at iteration #4, type ALL: wirelen solved = 1419, spread = 16777, legal = 23330; time = 0.12s
+Info:     at iteration #5, type ALL: wirelen solved = 1500, spread = 16240, legal = 23432; time = 0.07s
+Info:     at iteration #6, type ALL: wirelen solved = 2098, spread = 15579, legal = 23744; time = 0.09s
+Info:     at iteration #7, type ALL: wirelen solved = 2332, spread = 14737, legal = 23190; time = 0.11s
+Info:     at iteration #8, type ALL: wirelen solved = 2313, spread = 15662, legal = 22486; time = 0.07s
+Info:     at iteration #9, type ALL: wirelen solved = 2476, spread = 15334, legal = 21635; time = 0.06s
+Info:     at iteration #10, type ALL: wirelen solved = 2724, spread = 15544, legal = 24029; time = 0.07s
+Info:     at iteration #11, type ALL: wirelen solved = 3150, spread = 14902, legal = 22767; time = 0.06s
+Info:     at iteration #12, type ALL: wirelen solved = 3136, spread = 14712, legal = 21968; time = 0.06s
+Info:     at iteration #13, type ALL: wirelen solved = 3467, spread = 15989, legal = 22690; time = 0.06s
+Info:     at iteration #14, type ALL: wirelen solved = 3376, spread = 15265, legal = 21927; time = 0.05s
+Info: HeAP Placer Time: 1.35s
+Info:   of which solving equations: 0.24s
+Info:   of which spreading cells: 0.05s
+Info:   of which strict legalisation: 0.83s
+
+Info: Running simulated annealing placer for refinement.
+Info:   at iteration #1: temp = 0.000000, timing cost = 788, wirelen = 21635
+Info:   at iteration #5: temp = 0.000000, timing cost = 594, wirelen = 15580
+Info:   at iteration #10: temp = 0.000000, timing cost = 550, wirelen = 14198
+Info:   at iteration #15: temp = 0.000000, timing cost = 523, wirelen = 13776
+Info:   at iteration #20: temp = 0.000000, timing cost = 538, wirelen = 13497
+Info:   at iteration #25: temp = 0.000000, timing cost = 430, wirelen = 13371
+Info:   at iteration #25: temp = 0.000000, timing cost = 429, wirelen = 13375
+Info: SA placement time 2.48s
+
+Info: Max frequency for clock 'controller.clk': 66.81 MHz (PASS at 27.00 MHz)
+
+Info: Slack histogram:
+Info:  legend: times are in ps
+Info:          * represents 2 endpoint(s)
+Info:          + represents [1,2) endpoint(s)
+Info: [ 22069,  22805) |**********+
+Info: [ 22805,  23541) |+
+Info: [ 23541,  24277) |*+
+Info: [ 24277,  25013) |+
+Info: [ 25013,  25749) |
+Info: [ 25749,  26485) |+
+Info: [ 26485,  27221) |+
+Info: [ 27221,  27957) |
+Info: [ 27957,  28693) |**+
+Info: [ 28693,  29429) |********************+
+Info: [ 29429,  30165) |**********************************************+
+Info: [ 30165,  30901) |******************************************************+
+Info: [ 30901,  31637) |*******************************+
+Info: [ 31637,  32373) |*************************+
+Info: [ 32373,  33109) |***************************+
+Info: [ 33109,  33845) |***************************+
+Info: [ 33845,  34581) |******************************
+Info: [ 34581,  35317) |***************************+
+Info: [ 35317,  36053) |********************+
+Info: [ 36053,  36789) |************************************************************
+Info: Checksum: 0xfcfec2fd
+Info: Routing globals...
+Info:     'controller.clk' net was routed.
+Info:     'controller.address[1]' is routed using segments.
+Info:     'controller.kernel.accumulator_DFFRE_Q_21_D_ALU_SUM_I1_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I1_LUT2_F_I1_ALU_SUM_CIN_ALU_COUT_SUM_ALU_SUM_1_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_SUM[0]' is routed using segments.
+Info:     'controller.kernel.accumulator_DFFRE_Q_21_D_ALU_SUM_I1_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I1_LUT2_F_I1_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_I0_ALU_SUM_I1_ALU_SUM_I1_ALU_I0_I1_ALU_I1_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_COUT_ALU_CIN_SUM_ALU_SUM_CIN_ALU_COUT_SUM[0]' is routed using segments.
+Info:     'controller.kernel.accumulator_DFFRE_Q_21_D_ALU_SUM_I1_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I1_LUT2_F_I1_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_SUM[1]' is routed using segments.
+Info:     'controller.receiver.valid_LUT4_I0_I3_LUT2_I0_I1[0]' is routed using segments.
+Info:     'controller.receiver.state_DFF_Q_3_D_LUT4_F_I3[0]' is routed using segments.
+Info:     'controller.address[2]' is routed using segments.
+Info:     'controller.reset_unit.reset_pipe_LUT1_I0_F' is routed using segments.
+Info:     'controller.receiver.valid_LUT4_I0_I3_LUT2_I0_I1_LUT3_F_I2_LUT3_I2_1_F[1]' is routed using segments.
+
+Info: Routing..
+Info: Setting up routing queue.
+Info: Routing 8761 arcs.
+Info:            |   (re-)routed arcs  |   delta    | remaining|       time spent     |
+Info:    IterCnt |  w/ripup   wo/ripup |  w/r  wo/r |      arcs| batch(sec) total(sec)|
+Info:       1000 |      207        792 |  207   792 |      8010|       0.47       0.47|
+Info:       2000 |      430       1569 |  223   777 |      7321|       0.49       0.96|
+Info:       3000 |      718       2281 |  288   712 |      6688|       0.51       1.48|
+Info:       4000 |     1100       2899 |  382   618 |      6201|       0.51       1.98|
+Info:       5000 |     1578       3421 |  478   522 |      5807|       0.64       2.63|
+Info:       6000 |     2027       3972 |  449   551 |      5420|       0.48       3.11|
+Info:       7000 |     2190       4308 |  163   336 |      4655|       0.24       3.35|
+Info:       8000 |     2264       4705 |   74   397 |      3760|       0.18       3.53|
+Info:       9000 |     2299       5620 |   35   915 |      2803|       0.21       3.74|
+Info:      10000 |     2299       6468 |    0   848 |      1803|       0.17       3.91|
+Info:      11000 |     2301       7297 |    2   829 |       805|       0.19       4.10|
+Info:      11850 |     2335       7983 |   34   686 |         0|       0.21       4.31|
+Info: Routing complete.
+Info: Router1 time 4.31s
+Info: Checksum: 0x1f02404e
+
+Info: Critical path report for clock 'controller.clk' (posedge -> posedge):
+Info:       type curr  total name
+Info:   clk-to-q  0.23  0.23 Source controller.kernel.word_index_DFFRE_Q.Q
+Info:    routing  0.98  1.21 Net controller.address[0] (35,10) -> (32,7)
+Info:                          Sink controller.kernel.accumulator_DFFRE_Q_21_D_ALU_SUM_I1_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I1_LUT2_F_I1_ALU_SUM_CIN_ALU_COUT_SUM_ALU_SUM_1_CIN_ALU_COUT_SUM_ALU_SUM_I1_ALU_SUM_I1_ALU_SUM_CIN_ALU_COUT_I0_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_I1_LUT3_F.I2
+Info:                          Defined in:
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/cells_map.v:130.20-130.21
+Info:      logic  0.46  1.67 Source controller.kernel.accumulator_DFFRE_Q_21_D_ALU_SUM_I1_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I1_LUT2_F_I1_ALU_SUM_CIN_ALU_COUT_SUM_ALU_SUM_1_CIN_ALU_COUT_SUM_ALU_SUM_I1_ALU_SUM_I1_ALU_SUM_CIN_ALU_COUT_I0_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_I1_LUT3_F.F
+Info:    routing  0.67  2.34 Net controller.kernel.accumulator_DFFRE_Q_21_D_ALU_SUM_I1_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I1_LUT2_F_I1_ALU_SUM_CIN_ALU_COUT_SUM_ALU_SUM_1_CIN_ALU_COUT_SUM_ALU_SUM_I1_ALU_SUM_I1_ALU_SUM_CIN_ALU_COUT_I0_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_I1 (32,7) -> (33,3)
+Info:                          Sink controller.kernel.accumulator_DFFRE_Q_21_D_ALU_SUM_I1_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I1_LUT2_F_I1_ALU_SUM_CIN_ALU_COUT_SUM_ALU_SUM_1_CIN_ALU_COUT_SUM_ALU_SUM_I1_ALU_SUM_I1_ALU_SUM_CIN_ALU_COUT_I0_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.I1
+Info:      logic  0.57  2.91 Source controller.kernel.accumulator_DFFRE_Q_21_D_ALU_SUM_I1_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I1_LUT2_F_I1_ALU_SUM_CIN_ALU_COUT_SUM_ALU_SUM_1_CIN_ALU_COUT_SUM_ALU_SUM_I1_ALU_SUM_I1_ALU_SUM_CIN_ALU_COUT_I0_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.COUT
+Info:    routing  0.00  2.91 Net controller.kernel.accumulator_DFFRE_Q_21_D_ALU_SUM_I1_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I1_LUT2_F_I1_ALU_SUM_CIN_ALU_COUT_SUM_ALU_SUM_1_CIN_ALU_COUT_SUM_ALU_SUM_I1_ALU_SUM_I1_ALU_SUM_CIN_ALU_COUT_I0_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN (33,3) -> (33,3)
+Info:                          Sink controller.kernel.accumulator_DFFRE_Q_21_D_ALU_SUM_I1_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I1_LUT2_F_I1_ALU_SUM_CIN_ALU_COUT_SUM_ALU_SUM_1_CIN_ALU_COUT_SUM_ALU_SUM_I1_ALU_SUM_I1_ALU_SUM_CIN_ALU_COUT_I0_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.CIN
+Info:                          Defined in:
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/cells_sim.v:1103.25-1103.29
+Info:      logic  0.04  2.94 Source controller.kernel.accumulator_DFFRE_Q_21_D_ALU_SUM_I1_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I1_LUT2_F_I1_ALU_SUM_CIN_ALU_COUT_SUM_ALU_SUM_1_CIN_ALU_COUT_SUM_ALU_SUM_I1_ALU_SUM_I1_ALU_SUM_CIN_ALU_COUT_I0_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.COUT
+Info:    routing  0.00  2.94 Net controller.kernel.accumulator_DFFRE_Q_21_D_ALU_SUM_I1_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I1_LUT2_F_I1_ALU_SUM_CIN_ALU_COUT_SUM_ALU_SUM_1_CIN_ALU_COUT_SUM_ALU_SUM_I1_ALU_SUM_I1_ALU_SUM_CIN_ALU_COUT_I0_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN (33,3) -> (33,3)
+Info:                          Sink controller.kernel.accumulator_DFFRE_Q_21_D_ALU_SUM_I1_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I1_LUT2_F_I1_ALU_SUM_CIN_ALU_COUT_SUM_ALU_SUM_1_CIN_ALU_COUT_SUM_ALU_SUM_I1_ALU_SUM_I1_ALU_SUM_CIN_ALU_COUT_I0_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.CIN
+Info:                          Defined in:
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/cells_sim.v:1103.25-1103.29
+Info:      logic  0.04  2.98 Source controller.kernel.accumulator_DFFRE_Q_21_D_ALU_SUM_I1_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I1_LUT2_F_I1_ALU_SUM_CIN_ALU_COUT_SUM_ALU_SUM_1_CIN_ALU_COUT_SUM_ALU_SUM_I1_ALU_SUM_I1_ALU_SUM_CIN_ALU_COUT_I0_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.COUT
+Info:    routing  0.00  2.98 Net controller.kernel.accumulator_DFFRE_Q_21_D_ALU_SUM_I1_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I1_LUT2_F_I1_ALU_SUM_CIN_ALU_COUT_SUM_ALU_SUM_1_CIN_ALU_COUT_SUM_ALU_SUM_I1_ALU_SUM_I1_ALU_SUM_CIN_ALU_COUT_I0_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN (33,3) -> (33,3)
+Info:                          Sink controller.kernel.accumulator_DFFRE_Q_21_D_ALU_SUM_I1_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I1_LUT2_F_I1_ALU_SUM_CIN_ALU_COUT_SUM_ALU_SUM_1_CIN_ALU_COUT_SUM_ALU_SUM_I1_ALU_SUM_I1_ALU_SUM_CIN_ALU_COUT_I0_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.CIN
+Info:                          Defined in:
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/cells_sim.v:1103.25-1103.29
+Info:      logic  0.04  3.01 Source controller.kernel.accumulator_DFFRE_Q_21_D_ALU_SUM_I1_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I1_LUT2_F_I1_ALU_SUM_CIN_ALU_COUT_SUM_ALU_SUM_1_CIN_ALU_COUT_SUM_ALU_SUM_I1_ALU_SUM_I1_ALU_SUM_CIN_ALU_COUT_I0_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.COUT
+Info:    routing  0.00  3.01 Net controller.kernel.accumulator_DFFRE_Q_21_D_ALU_SUM_I1_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I1_LUT2_F_I1_ALU_SUM_CIN_ALU_COUT_SUM_ALU_SUM_1_CIN_ALU_COUT_SUM_ALU_SUM_I1_ALU_SUM_I1_ALU_SUM_CIN_ALU_COUT_I0_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN (33,3) -> (33,3)
+Info:                          Sink controller.kernel.accumulator_DFFRE_Q_21_D_ALU_SUM_I1_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I1_LUT2_F_I1_ALU_SUM_CIN_ALU_COUT_SUM_ALU_SUM_1_CIN_ALU_COUT_SUM_ALU_SUM_I1_ALU_SUM_I1_ALU_SUM_CIN_ALU_COUT_I0_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.CIN
+Info:                          Defined in:
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/cells_sim.v:1103.25-1103.29
+Info:      logic  0.47  3.48 Source controller.kernel.accumulator_DFFRE_Q_21_D_ALU_SUM_I1_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I1_LUT2_F_I1_ALU_SUM_CIN_ALU_COUT_SUM_ALU_SUM_1_CIN_ALU_COUT_SUM_ALU_SUM_I1_ALU_SUM_I1_ALU_SUM_CIN_ALU_COUT_I0_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.SUM
+Info:    routing  0.82  4.30 Net controller.kernel.accumulator_DFFRE_Q_21_D_ALU_SUM_I1_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I1_LUT2_F_I1_ALU_SUM_CIN_ALU_COUT_SUM_ALU_SUM_1_CIN_ALU_COUT_SUM_ALU_SUM_I1_ALU_SUM_I1_ALU_SUM_CIN_ALU_COUT_I0_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_SUM (33,3) -> (38,3)
+Info:                          Sink controller.kernel.accumulator_DFFRE_Q_21_D_ALU_SUM_I1_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I1_LUT2_F_I1_ALU_SUM_CIN_ALU_COUT_SUM_ALU_SUM_1_CIN_ALU_COUT_SUM_ALU_SUM_I1_ALU_SUM_I1_ALU_SUM_CIN_ALU_COUT_I0_ALU_I1_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.I1
+Info:      logic  0.57  4.87 Source controller.kernel.accumulator_DFFRE_Q_21_D_ALU_SUM_I1_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I1_LUT2_F_I1_ALU_SUM_CIN_ALU_COUT_SUM_ALU_SUM_1_CIN_ALU_COUT_SUM_ALU_SUM_I1_ALU_SUM_I1_ALU_SUM_CIN_ALU_COUT_I0_ALU_I1_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.COUT
+Info:    routing  0.00  4.87 Net controller.kernel.accumulator_DFFRE_Q_21_D_ALU_SUM_I1_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I1_LUT2_F_I1_ALU_SUM_CIN_ALU_COUT_SUM_ALU_SUM_1_CIN_ALU_COUT_SUM_ALU_SUM_I1_ALU_SUM_I1_ALU_SUM_CIN_ALU_COUT_I0_ALU_I1_CIN_ALU_COUT_CIN_ALU_COUT_CIN (38,3) -> (39,3)
+Info:                          Sink controller.kernel.accumulator_DFFRE_Q_21_D_ALU_SUM_I1_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I1_LUT2_F_I1_ALU_SUM_CIN_ALU_COUT_SUM_ALU_SUM_1_CIN_ALU_COUT_SUM_ALU_SUM_I1_ALU_SUM_I1_ALU_SUM_CIN_ALU_COUT_I0_ALU_I1_CIN_ALU_COUT_CIN_ALU_COUT.CIN
+Info:                          Defined in:
+Info:                               ../../../../micro-kernel/micro_fixed_8.sv:228.34-228.101
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/cells_sim.v:1103.25-1103.29
+Info:      logic  0.47  5.34 Source controller.kernel.accumulator_DFFRE_Q_21_D_ALU_SUM_I1_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I1_LUT2_F_I1_ALU_SUM_CIN_ALU_COUT_SUM_ALU_SUM_1_CIN_ALU_COUT_SUM_ALU_SUM_I1_ALU_SUM_I1_ALU_SUM_CIN_ALU_COUT_I0_ALU_I1_CIN_ALU_COUT_CIN_ALU_COUT.SUM
+Info:    routing  0.50  5.83 Net controller.kernel.accumulator_DFFRE_Q_21_D_ALU_SUM_I1_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I1_LUT2_F_I1_ALU_SUM_CIN_ALU_COUT_SUM_ALU_SUM_1_CIN_ALU_COUT_SUM_ALU_SUM_I1_ALU_SUM_I1_ALU_SUM_CIN_ALU_COUT_I0_ALU_I1_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_SUM[0] (39,3) -> (39,6)
+Info:                          Sink controller.kernel.accumulator_DFFRE_Q_21_D_ALU_SUM_I1_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I1_LUT2_F_I1_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_I0_ALU_SUM_I1_ALU_SUM_I0_ALU_I1_SUM_ALU_SUM_1.I1
+Info:                          Defined in:
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/cells_map.v:130.20-130.21
+Info:      logic  0.57  6.40 Source controller.kernel.accumulator_DFFRE_Q_21_D_ALU_SUM_I1_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I1_LUT2_F_I1_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_I0_ALU_SUM_I1_ALU_SUM_I0_ALU_I1_SUM_ALU_SUM_1.COUT
+Info:    routing  0.00  6.40 Net controller.kernel.accumulator_DFFRE_Q_21_D_ALU_SUM_I1_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I1_LUT2_F_I1_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_I0_ALU_SUM_I1_ALU_SUM_I0_ALU_I1_SUM_ALU_SUM_1_COUT (39,6) -> (39,6)
+Info:                          Sink controller.kernel.accumulator_DFFRE_Q_21_D_ALU_SUM_I1_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I1_LUT2_F_I1_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_I0_ALU_SUM_I1_ALU_SUM_I0_ALU_I1_COUT_ALU_CIN_SUM_ALU_SUM_1.CIN
+Info:                          Defined in:
+Info:                               ../../../../micro-kernel/micro_fixed_8.sv:230.35-230.102
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/cells_sim.v:1103.25-1103.29
+Info:      logic  0.47  6.87 Source controller.kernel.accumulator_DFFRE_Q_21_D_ALU_SUM_I1_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I1_LUT2_F_I1_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_I0_ALU_SUM_I1_ALU_SUM_I0_ALU_I1_COUT_ALU_CIN_SUM_ALU_SUM_1.SUM
+Info:    routing  0.83  7.70 Net controller.kernel.accumulator_DFFRE_Q_21_D_ALU_SUM_I1_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I1_LUT2_F_I1_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_I0_ALU_SUM_I1_ALU_SUM_I0_ALU_I1_COUT_ALU_CIN_SUM[2] (39,6) -> (42,8)
+Info:                          Sink controller.kernel.accumulator_DFFRE_Q_21_D_ALU_SUM_I1_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I1_LUT2_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT2_I1_F_LUT2_F_I1_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM.I0
+Info:                          Defined in:
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/cells_map.v:130.20-130.21
+Info:      logic  0.55  8.25 Source controller.kernel.accumulator_DFFRE_Q_21_D_ALU_SUM_I1_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I1_LUT2_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT2_I1_F_LUT2_F_I1_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM.COUT
+Info:    routing  0.00  8.25 Net controller.kernel.accumulator_DFFRE_Q_21_D_ALU_SUM_I1_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I1_LUT2_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT2_I1_F_LUT2_F_I1_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_COUT (42,8) -> (42,8)
+Info:                          Sink controller.kernel.accumulator_DFFRE_Q_21_D_ALU_SUM_I1_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I1_LUT2_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT2_I1_F_LUT2_F_I1_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_SUM_ALU_SUM.CIN
+Info:                          Defined in:
+Info:                               ../../../../micro-kernel/micro_fixed_8.sv:396.35-396.104
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/cells_sim.v:1103.25-1103.29
+Info:      logic  0.47  8.72 Source controller.kernel.accumulator_DFFRE_Q_21_D_ALU_SUM_I1_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I1_LUT2_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT2_I1_F_LUT2_F_I1_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_SUM_ALU_SUM.SUM
+Info:    routing  1.18  9.91 Net controller.kernel.accumulator_DFFRE_Q_21_D_ALU_SUM_I1_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I1_LUT2_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT2_I1_F_LUT2_F_I1_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_SUM[4] (42,8) -> (48,13)
+Info:                          Sink controller.kernel.accumulator_DFFRE_Q_21_D_ALU_SUM_I1_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I1_LUT2_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT2_I1_F_LUT2_F_I1_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_SUM_MUX2_LUT6_O_I0_MUX2_LUT5_O.S0
+Info:                          Defined in:
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/cells_map.v:130.20-130.21
+Info:      logic  0.27  10.18 Source controller.kernel.accumulator_DFFRE_Q_21_D_ALU_SUM_I1_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I1_LUT2_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT2_I1_F_LUT2_F_I1_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_SUM_MUX2_LUT6_O_I0_MUX2_LUT5_O.O
+Info:    routing  0.00  10.18 Net controller.kernel.accumulator_DFFRE_Q_21_D_ALU_SUM_I1_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I1_LUT2_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT2_I1_F_LUT2_F_I1_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_SUM_MUX2_LUT6_O_I0 (48,13) -> (48,13)
+Info:                          Sink controller.kernel.accumulator_DFFRE_Q_21_D_ALU_SUM_I1_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I1_LUT2_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT2_I1_F_LUT2_F_I1_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_SUM_MUX2_LUT6_O.I0
+Info:                          Defined in:
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/cells_map.v:157.9-157.11
+Info:      logic  0.10  10.28 Source controller.kernel.accumulator_DFFRE_Q_21_D_ALU_SUM_I1_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I1_LUT2_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT2_I1_F_LUT2_F_I1_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_SUM_MUX2_LUT6_O.O
+Info:    routing  0.70  10.98 Net controller.kernel.accumulator_DFFRE_Q_21_D_ALU_SUM_I1_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I1_LUT2_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT2_I1_F_LUT2_F_I1_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_SUM[4] (48,13) -> (49,8)
+Info:                          Sink controller.kernel.accumulator_DFFRE_Q_21_D_ALU_SUM_I1_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I1_LUT2_F_I1_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_COUT_ALU_CIN_SUM_LUT2_I1_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_SUM_MUX2_LUT5_O.S0
+Info:                          Defined in:
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/cells_map.v:130.20-130.21
+Info:      logic  0.27  11.24 Source controller.kernel.accumulator_DFFRE_Q_21_D_ALU_SUM_I1_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I1_LUT2_F_I1_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_COUT_ALU_CIN_SUM_LUT2_I1_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_SUM_MUX2_LUT5_O.O
+Info:    routing  0.40  11.65 Net controller.kernel.accumulator_DFFRE_Q_21_D_ALU_SUM_I1_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I1_LUT2_F_I1_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_COUT_ALU_CIN_SUM_LUT2_I1_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_SUM[4] (49,8) -> (49,6)
+Info:                          Sink controller.kernel.accumulator_DFFRE_Q_21_D_ALU_SUM_I1_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I1_LUT2_F_I1_ALU_SUM_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_SUM_MUX2_LUT5_O_2.S0
+Info:                          Defined in:
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/cells_map.v:130.20-130.21
+Info:      logic  0.27  11.91 Source controller.kernel.accumulator_DFFRE_Q_21_D_ALU_SUM_I1_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I1_LUT2_F_I1_ALU_SUM_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_SUM_MUX2_LUT5_O_2.O
+Info:    routing  1.43  13.35 Net controller.kernel.accumulator_DFFRE_Q_21_D_ALU_SUM_I1_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I1_LUT2_F_I1_ALU_SUM_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_SUM[6] (49,6) -> (43,1)
+Info:                          Sink controller.kernel.accumulator_DFFRE_Q_24_D_ALU_SUM_I1_MUX2_LUT8_O_I1_MUX2_LUT7_O.S0
+Info:                          Defined in:
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/cells_map.v:130.20-130.21
+Info:      logic  0.27  13.62 Source controller.kernel.accumulator_DFFRE_Q_24_D_ALU_SUM_I1_MUX2_LUT8_O_I1_MUX2_LUT7_O.O
+Info:    routing  0.00  13.62 Net controller.kernel.accumulator_DFFRE_Q_24_D_ALU_SUM_I1_MUX2_LUT8_O_I1 (43,1) -> (43,1)
+Info:                          Sink controller.kernel.accumulator_DFFRE_Q_24_D_ALU_SUM_I1_MUX2_LUT8_O.I1
+Info:                          Defined in:
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/cells_map.v:169.13-169.15
+Info:      logic  0.10  13.72 Source controller.kernel.accumulator_DFFRE_Q_24_D_ALU_SUM_I1_MUX2_LUT8_O.O
+Info:    routing  0.87  14.60 Net controller.kernel.accumulator_DFFRE_Q_24_D_ALU_SUM_I1 (43,1) -> (46,5)
+Info:                          Sink controller.kernel.accumulator_DFFRE_Q_24_D_ALU_SUM.I1
+Info:      logic  0.57  15.16 Source controller.kernel.accumulator_DFFRE_Q_24_D_ALU_SUM.COUT
+Info:    routing  0.00  15.16 Net controller.kernel.accumulator_DFFRE_Q_24_D_ALU_SUM_COUT (46,5) -> (46,5)
+Info:                          Sink controller.kernel.accumulator_DFFRE_Q_23_D_ALU_SUM.CIN
+Info:                          Defined in:
+Info:                               ../../../../../rtl/micro/micro_kernel.sv:84.32-84.55
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/cells_sim.v:1103.25-1103.29
+Info:      logic  0.04  15.20 Source controller.kernel.accumulator_DFFRE_Q_23_D_ALU_SUM.COUT
+Info:    routing  0.00  15.20 Net controller.kernel.accumulator_DFFRE_Q_23_D_ALU_SUM_COUT (46,5) -> (46,5)
+Info:                          Sink controller.kernel.accumulator_DFFRE_Q_22_D_ALU_SUM.CIN
+Info:                          Defined in:
+Info:                               ../../../../../rtl/micro/micro_kernel.sv:84.32-84.55
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/cells_sim.v:1103.25-1103.29
+Info:      logic  0.04  15.23 Source controller.kernel.accumulator_DFFRE_Q_22_D_ALU_SUM.COUT
+Info:    routing  0.00  15.23 Net controller.kernel.accumulator_DFFRE_Q_22_D_ALU_SUM_COUT (46,5) -> (46,5)
+Info:                          Sink controller.kernel.accumulator_DFFRE_Q_21_D_ALU_SUM.CIN
+Info:                          Defined in:
+Info:                               ../../../../../rtl/micro/micro_kernel.sv:84.32-84.55
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/cells_sim.v:1103.25-1103.29
+Info:      logic  0.04  15.27 Source controller.kernel.accumulator_DFFRE_Q_21_D_ALU_SUM.COUT
+Info:    routing  0.00  15.27 Net controller.kernel.accumulator_DFFRE_Q_21_D_ALU_SUM_COUT (46,5) -> (47,5)
+Info:                          Sink controller.kernel.accumulator_DFFRE_Q_20_D_ALU_SUM.CIN
+Info:                          Defined in:
+Info:                               ../../../../../rtl/micro/micro_kernel.sv:84.32-84.55
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/cells_sim.v:1103.25-1103.29
+Info:      logic  0.04  15.30 Source controller.kernel.accumulator_DFFRE_Q_20_D_ALU_SUM.COUT
+Info:    routing  0.00  15.30 Net controller.kernel.accumulator_DFFRE_Q_20_D_ALU_SUM_COUT (47,5) -> (47,5)
+Info:                          Sink controller.kernel.accumulator_DFFRE_Q_19_D_ALU_SUM.CIN
+Info:                          Defined in:
+Info:                               ../../../../../rtl/micro/micro_kernel.sv:84.32-84.55
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/cells_sim.v:1103.25-1103.29
+Info:      logic  0.04  15.34 Source controller.kernel.accumulator_DFFRE_Q_19_D_ALU_SUM.COUT
+Info:    routing  0.00  15.34 Net controller.kernel.accumulator_DFFRE_Q_19_D_ALU_SUM_COUT (47,5) -> (47,5)
+Info:                          Sink controller.kernel.accumulator_DFFRE_Q_18_D_ALU_SUM.CIN
+Info:                          Defined in:
+Info:                               ../../../../../rtl/micro/micro_kernel.sv:84.32-84.55
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/cells_sim.v:1103.25-1103.29
+Info:      logic  0.04  15.37 Source controller.kernel.accumulator_DFFRE_Q_18_D_ALU_SUM.COUT
+Info:    routing  0.00  15.37 Net controller.kernel.accumulator_DFFRE_Q_18_D_ALU_SUM_COUT (47,5) -> (47,5)
+Info:                          Sink controller.kernel.accumulator_DFFRE_Q_17_D_ALU_SUM.CIN
+Info:                          Defined in:
+Info:                               ../../../../../rtl/micro/micro_kernel.sv:84.32-84.55
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/cells_sim.v:1103.25-1103.29
+Info:      logic  0.04  15.41 Source controller.kernel.accumulator_DFFRE_Q_17_D_ALU_SUM.COUT
+Info:    routing  0.00  15.41 Net controller.kernel.accumulator_DFFRE_Q_17_D_ALU_SUM_COUT (47,5) -> (47,5)
+Info:                          Sink controller.kernel.accumulator_DFFRE_Q_16_D_ALU_SUM.CIN
+Info:                          Defined in:
+Info:                               ../../../../../rtl/micro/micro_kernel.sv:84.32-84.55
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/cells_sim.v:1103.25-1103.29
+Info:      logic  0.04  15.44 Source controller.kernel.accumulator_DFFRE_Q_16_D_ALU_SUM.COUT
+Info:    routing  0.00  15.44 Net controller.kernel.accumulator_DFFRE_Q_16_D_ALU_SUM_COUT (47,5) -> (47,5)
+Info:                          Sink controller.kernel.accumulator_DFFRE_Q_15_D_ALU_SUM.CIN
+Info:                          Defined in:
+Info:                               ../../../../../rtl/micro/micro_kernel.sv:84.32-84.55
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/cells_sim.v:1103.25-1103.29
+Info:      logic  0.04  15.48 Source controller.kernel.accumulator_DFFRE_Q_15_D_ALU_SUM.COUT
+Info:    routing  0.00  15.48 Net controller.kernel.accumulator_DFFRE_Q_15_D_ALU_SUM_COUT (47,5) -> (48,5)
+Info:                          Sink controller.kernel.accumulator_DFFRE_Q_14_D_ALU_SUM.CIN
+Info:                          Defined in:
+Info:                               ../../../../../rtl/micro/micro_kernel.sv:84.32-84.55
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/cells_sim.v:1103.25-1103.29
+Info:      logic  0.04  15.51 Source controller.kernel.accumulator_DFFRE_Q_14_D_ALU_SUM.COUT
+Info:    routing  0.00  15.51 Net controller.kernel.accumulator_DFFRE_Q_14_D_ALU_SUM_COUT (48,5) -> (48,5)
+Info:                          Sink controller.kernel.accumulator_DFFRE_Q_13_D_ALU_SUM.CIN
+Info:                          Defined in:
+Info:                               ../../../../../rtl/micro/micro_kernel.sv:84.32-84.55
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/cells_sim.v:1103.25-1103.29
+Info:      logic  0.04  15.55 Source controller.kernel.accumulator_DFFRE_Q_13_D_ALU_SUM.COUT
+Info:    routing  0.00  15.55 Net controller.kernel.accumulator_DFFRE_Q_13_D_ALU_SUM_COUT (48,5) -> (48,5)
+Info:                          Sink controller.kernel.accumulator_DFFRE_Q_12_D_ALU_SUM.CIN
+Info:                          Defined in:
+Info:                               ../../../../../rtl/micro/micro_kernel.sv:84.32-84.55
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/cells_sim.v:1103.25-1103.29
+Info:      logic  0.04  15.58 Source controller.kernel.accumulator_DFFRE_Q_12_D_ALU_SUM.COUT
+Info:    routing  0.00  15.58 Net controller.kernel.accumulator_DFFRE_Q_12_D_ALU_SUM_COUT (48,5) -> (48,5)
+Info:                          Sink controller.kernel.accumulator_DFFRE_Q_11_D_ALU_SUM.CIN
+Info:                          Defined in:
+Info:                               ../../../../../rtl/micro/micro_kernel.sv:84.32-84.55
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/cells_sim.v:1103.25-1103.29
+Info:      logic  0.04  15.62 Source controller.kernel.accumulator_DFFRE_Q_11_D_ALU_SUM.COUT
+Info:    routing  0.00  15.62 Net controller.kernel.accumulator_DFFRE_Q_11_D_ALU_SUM_COUT (48,5) -> (48,5)
+Info:                          Sink controller.kernel.accumulator_DFFRE_Q_10_D_ALU_SUM.CIN
+Info:                          Defined in:
+Info:                               ../../../../../rtl/micro/micro_kernel.sv:84.32-84.55
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/cells_sim.v:1103.25-1103.29
+Info:      logic  0.04  15.65 Source controller.kernel.accumulator_DFFRE_Q_10_D_ALU_SUM.COUT
+Info:    routing  0.00  15.65 Net controller.kernel.accumulator_DFFRE_Q_10_D_ALU_SUM_COUT (48,5) -> (48,5)
+Info:                          Sink controller.kernel.accumulator_DFFRE_Q_9_D_ALU_SUM.CIN
+Info:                          Defined in:
+Info:                               ../../../../../rtl/micro/micro_kernel.sv:84.32-84.55
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/cells_sim.v:1103.25-1103.29
+Info:      logic  0.04  15.69 Source controller.kernel.accumulator_DFFRE_Q_9_D_ALU_SUM.COUT
+Info:    routing  0.00  15.69 Net controller.kernel.accumulator_DFFRE_Q_9_D_ALU_SUM_COUT (48,5) -> (49,5)
+Info:                          Sink controller.kernel.accumulator_DFFRE_Q_8_D_ALU_SUM.CIN
+Info:                          Defined in:
+Info:                               ../../../../../rtl/micro/micro_kernel.sv:84.32-84.55
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/cells_sim.v:1103.25-1103.29
+Info:      logic  0.04  15.72 Source controller.kernel.accumulator_DFFRE_Q_8_D_ALU_SUM.COUT
+Info:    routing  0.00  15.72 Net controller.kernel.accumulator_DFFRE_Q_8_D_ALU_SUM_COUT (49,5) -> (49,5)
+Info:                          Sink controller.kernel.accumulator_DFFRE_Q_7_D_ALU_SUM.CIN
+Info:                          Defined in:
+Info:                               ../../../../../rtl/micro/micro_kernel.sv:84.32-84.55
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/cells_sim.v:1103.25-1103.29
+Info:      logic  0.04  15.76 Source controller.kernel.accumulator_DFFRE_Q_7_D_ALU_SUM.COUT
+Info:    routing  0.00  15.76 Net controller.kernel.accumulator_DFFRE_Q_7_D_ALU_SUM_COUT (49,5) -> (49,5)
+Info:                          Sink controller.kernel.accumulator_DFFRE_Q_6_D_ALU_SUM.CIN
+Info:                          Defined in:
+Info:                               ../../../../../rtl/micro/micro_kernel.sv:84.32-84.55
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/cells_sim.v:1103.25-1103.29
+Info:      logic  0.04  15.79 Source controller.kernel.accumulator_DFFRE_Q_6_D_ALU_SUM.COUT
+Info:    routing  0.00  15.79 Net controller.kernel.accumulator_DFFRE_Q_6_D_ALU_SUM_COUT (49,5) -> (49,5)
+Info:                          Sink controller.kernel.accumulator_DFFRE_Q_5_D_ALU_SUM.CIN
+Info:                          Defined in:
+Info:                               ../../../../../rtl/micro/micro_kernel.sv:84.32-84.55
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/cells_sim.v:1103.25-1103.29
+Info:      logic  0.04  15.83 Source controller.kernel.accumulator_DFFRE_Q_5_D_ALU_SUM.COUT
+Info:    routing  0.00  15.83 Net controller.kernel.accumulator_DFFRE_Q_5_D_ALU_SUM_COUT (49,5) -> (49,5)
+Info:                          Sink controller.kernel.accumulator_DFFRE_Q_4_D_ALU_SUM.CIN
+Info:                          Defined in:
+Info:                               ../../../../../rtl/micro/micro_kernel.sv:84.32-84.55
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/cells_sim.v:1103.25-1103.29
+Info:      logic  0.04  15.86 Source controller.kernel.accumulator_DFFRE_Q_4_D_ALU_SUM.COUT
+Info:    routing  0.00  15.86 Net controller.kernel.accumulator_DFFRE_Q_4_D_ALU_SUM_COUT (49,5) -> (49,5)
+Info:                          Sink controller.kernel.accumulator_DFFRE_Q_3_D_ALU_SUM.CIN
+Info:                          Defined in:
+Info:                               ../../../../../rtl/micro/micro_kernel.sv:84.32-84.55
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/cells_sim.v:1103.25-1103.29
+Info:      logic  0.04  15.90 Source controller.kernel.accumulator_DFFRE_Q_3_D_ALU_SUM.COUT
+Info:    routing  0.00  15.90 Net controller.kernel.accumulator_DFFRE_Q_3_D_ALU_SUM_COUT (49,5) -> (50,5)
+Info:                          Sink controller.kernel.accumulator_DFFRE_Q_2_D_ALU_SUM.CIN
+Info:                          Defined in:
+Info:                               ../../../../../rtl/micro/micro_kernel.sv:84.32-84.55
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/cells_sim.v:1103.25-1103.29
+Info:      logic  0.04  15.93 Source controller.kernel.accumulator_DFFRE_Q_2_D_ALU_SUM.COUT
+Info:    routing  0.00  15.93 Net controller.kernel.accumulator_DFFRE_Q_2_D_ALU_SUM_COUT (50,5) -> (50,5)
+Info:                          Sink controller.kernel.accumulator_DFFRE_Q_1_D_ALU_SUM.CIN
+Info:                          Defined in:
+Info:                               ../../../../../rtl/micro/micro_kernel.sv:84.32-84.55
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/cells_sim.v:1103.25-1103.29
+Info:      logic  0.04  15.97 Source controller.kernel.accumulator_DFFRE_Q_1_D_ALU_SUM.COUT
+Info:    routing  0.00  15.97 Net controller.kernel.accumulator_DFFRE_Q_1_D_ALU_SUM_COUT (50,5) -> (50,5)
+Info:                          Sink controller.kernel.accumulator_DFFRE_Q_D_ALU_SUM.CIN
+Info:                          Defined in:
+Info:                               ../../../../../rtl/micro/micro_kernel.sv:84.32-84.55
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/cells_sim.v:1103.25-1103.29
+Info:      logic  0.47  16.44 Source controller.kernel.accumulator_DFFRE_Q_D_ALU_SUM.SUM
+Info:    routing  0.00  16.44 Net controller.kernel.accumulator_DFFRE_Q_D (50,5) -> (50,5)
+Info:                          Sink controller.kernel.accumulator_DFFRE_Q.D
+Info:      setup  0.04  16.48 Source controller.kernel.accumulator_DFFRE_Q.D
+Info: 8.09 ns logic, 8.39 ns routing
+
+Info: Max frequency for clock 'controller.clk': 60.69 MHz (PASS at 27.00 MHz)
+
+Info: Slack histogram:
+Info:  legend: times are in ps
+Info:          * represents 2 endpoint(s)
+Info:          + represents [1,2) endpoint(s)
+Info: [ 20560,  21345) |**********+
+Info: [ 21345,  22130) |+
+Info: [ 22130,  22915) |+
+Info: [ 22915,  23700) |*+
+Info: [ 23700,  24485) |
+Info: [ 24485,  25270) |+
+Info: [ 25270,  26055) |
+Info: [ 26055,  26840) |
+Info: [ 26840,  27625) |
+Info: [ 27625,  28410) |
+Info: [ 28410,  29195) |
+Info: [ 29195,  29980) |**********+
+Info: [ 29980,  30765) |************************************************************
+Info: [ 30765,  31550) |************************************+
+Info: [ 31550,  32335) |***********************************+
+Info: [ 32335,  33120) |*********************************+
+Info: [ 33120,  33905) |***********************************+
+Info: [ 33905,  34690) |**************************************+
+Info: [ 34690,  35475) |****************************************+
+Info: [ 35475,  36260) |************************************************************
+
+Info: Program finished normally.

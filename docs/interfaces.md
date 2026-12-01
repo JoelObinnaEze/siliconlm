@@ -21,3 +21,27 @@ selections.
 rounded division. Products and attention sums are widened before signed
 division. The dense dot accepts masked lanes with first/last and holds
 its output stable under backpressure.
+
+The framed UART protocol implements §11.1. `inference_core` accepts request
+metadata before accepting the bounded prompt byte stream. Its counters
+include the prompt stream transfer and exclude packet framing. The
+`OUTPUT_BYTE` state holds index and data stable. Cycles waiting there for
+acceptance count as UART stalls, independently of core cycles. A handshake
+cycle itself is excluded. The final result holds its counts until the
+packet scheduler takes a snapshot. A watchdog aborts the active token
+and invalidates any pending storage response.
+
+Bad range reports the context capacity for generation, or the requested
+chunk length for `LOAD_SIGNS`. Bad length reports the wire payload length.
+Unknown opcode reports the wire opcode. `VERIFY_FAILED` detail contains
+the low 16 bits of the observed SDRAM CRC. Other detail fields are zero.
+External writes accept 16–256 bytes, with both length and address aligned
+to 16 bytes and the full interval inside `signs.bin`. Any valid write clears
+readiness until a complete readback matches both CRC values.
+
+The SDR output clock is a forwarded divide-by-two phase. There is no
+internal SDR clock domain. Commands launch at the SDR falling phase, then
+have one core period before the next SDR rising edge. Unmasked x32 data
+uses little-endian word lanes. The controller initializes after 200 µs,
+uses CAS 3, four-beat sequential bursts, auto-precharge and periodic
+refresh. Setup and recovery cycles are visible in `sdram_controller.sv`.

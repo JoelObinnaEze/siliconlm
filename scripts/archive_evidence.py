@@ -48,7 +48,9 @@ def archive(fpga, output, generated=None):
                         sign_rom_cells=Counter(c["type"] for c in rom_cells.values()))
     if generated is not None:
         copy("model_manifest.json", (generated / "model_manifest.json").read_text(encoding="utf-8"))
-    program = fpga / "program.log"
+    program = fpga / "program-stdout.log"
+    if not program.exists():
+        program = fpga / "program.log"
     if program.exists():
         raw = program.read_text(encoding="utf-8", errors="replace")
         copy("program.txt", "\n".join(line.strip() for line in raw.splitlines()

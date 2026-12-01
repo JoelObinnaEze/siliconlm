@@ -1,0 +1,262 @@
+{
+  "kind": "board",
+  "mode": "external",
+  "vectors": [
+    {
+      "actual_hex": "00000000000000000000000000000000",
+      "case": 0,
+      "elapsed_s": 0.016457199992146343,
+      "exact": true,
+      "expected_hex": "00000000000000000000000000000000",
+      "input_hex": "00000000000000000000000000000000"
+    },
+    {
+      "actual_hex": "09080c07f70008eb000ce60017b20912",
+      "case": 1,
+      "elapsed_s": 0.01704599999357015,
+      "exact": true,
+      "expected_hex": "09080c07f70008eb000ce60017b20912",
+      "input_hex": "7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f"
+    },
+    {
+      "actual_hex": "f7f8f4f90900f81600f41b00e94ff7ed",
+      "case": 2,
+      "elapsed_s": 0.016966099967248738,
+      "exact": true,
+      "expected_hex": "f7f8f4f90900f81600f41b00e94ff7ed",
+      "input_hex": "80808080808080808080808080808080"
+    },
+    {
+      "actual_hex": "f7f8e814090019f9f606e611001a0900",
+      "case": 3,
+      "elapsed_s": 0.016986200003884733,
+      "exact": true,
+      "expected_hex": "f7f8e814090019f9f606e611001a0900",
+      "input_hex": "807f807f807f807f807f807f807f807f"
+    },
+    {
+      "actual_hex": "fe04fdfafc0afc0f05f802faee1cf9f5",
+      "case": 4,
+      "elapsed_s": 0.01697029999922961,
+      "exact": true,
+      "expected_hex": "fe04fdfafc0afc0f05f802faee1cf9f5",
+      "input_hex": "b98c0cfdf2c7b4ac58908fafeff78de5"
+    },
+    {
+      "actual_hex": "050001fb03eb010302fe06f80df802fb",
+      "case": 5,
+      "elapsed_s": 0.017022899992298335,
+      "exact": true,
+      "expected_hex": "050001fb03eb010302fe06f80df802fb",
+      "input_hex": "56f0650e83d1582e0ecfee2cb4af42b1"
+    },
+    {
+      "actual_hex": "050c02f102070106030000f8ef0efafd",
+      "case": 6,
+      "elapsed_s": 0.01687849999871105,
+      "exact": true,
+      "expected_hex": "050c02f102070106030000f8ef0efafd",
+      "input_hex": "373007966bbf41a81639e2a397f414a8"
+    },
+    {
+      "actual_hex": "0b0d00fcf618fe070104f603f4f1fc02",
+      "case": 7,
+      "elapsed_s": 0.0170401000068523,
+      "exact": true,
+      "expected_hex": "0b0d00fcf618fe070104f603f4f1fc02",
+      "input_hex": "f7b3420e683ad33d35eb08a4d7fdd36c"
+    },
+    {
+      "actual_hex": "f90205fbf8ed0cf2fafd0a120afa0a00",
+      "case": 8,
+      "elapsed_s": 0.016905899974517524,
+      "exact": true,
+      "expected_hex": "f90205fbf8ed0cf2fafd0a120afa0a00",
+      "input_hex": "420af0269cf590214d09a1ec21ec7f4a"
+    },
+    {
+      "actual_hex": "160000fd02fef9030bfb11f8faf1fdf9",
+      "case": 9,
+      "elapsed_s": 0.01700160000473261,
+      "exact": true,
+      "expected_hex": "160000fd02fef9030bfb11f8faf1fdf9",
+      "input_hex": "6ac907c7fe065b4c39f0c67cae98b8ce"
+    },
+    {
+      "actual_hex": "eff7fc04021e0304f206e303ec0b020b",
+      "case": 10,
+      "elapsed_s": 0.01693589997012168,
+      "exact": true,
+      "expected_hex": "eff7fc04021e0304f206e303ec0b020b",
+      "input_hex": "d158a045436f0085ba082eb9165ed068"
+    },
+    {
+      "actual_hex": "040106ff03f9fd00000014f6f60bfbfd",
+      "case": 11,
+      "elapsed_s": 0.017024200002197176,
+      "exact": true,
+      "expected_hex": "040106ff03f9fd00000014f6f60bfbfd",
+      "input_hex": "8106dbb618e5ce3fd280257a89b9391d"
+    },
+    {
+      "actual_hex": "06fafc02fd01f4fe01fd0318070009fa",
+      "case": 12,
+      "elapsed_s": 0.016932099999394268,
+      "exact": true,
+      "expected_hex": "06fafc02fd01f4fe01fd0318070009fa",
+      "input_hex": "fa9dfba8ab78a3c0c173d40758ece61f"
+    },
+    {
+      "actual_hex": "03f304f30507fb0ef9fdeceaf30b04fb",
+      "case": 13,
+      "elapsed_s": 0.01700889994390309,
+      "exact": true,
+      "expected_hex": "03f304f30507fb0ef9fdeceaf30b04fb",
+      "input_hex": "4c3f6067bdfef3a02d8af5f083a49ef5"
+    },
+    {
+      "actual_hex": "0a03f90d0706f40711fe04fd07f6fef7",
+      "case": 14,
+      "elapsed_s": 0.016927700024098158,
+      "exact": true,
+      "expected_hex": "0a03f90d0706f40711fe04fd07f6fef7",
+      "input_hex": "a29029a4f90e78edc372fc7250e1b0b1"
+    },
+    {
+      "actual_hex": "04040deffef6000101ff09f508f907fc",
+      "case": 15,
+      "elapsed_s": 0.016975199978332967,
+      "exact": true,
+      "expected_hex": "04040deffef6000101ff09f508f907fc",
+      "input_hex": "5c3558526f9bb29f4e2db7ffe2e165c7"
+    },
+    {
+      "actual_hex": "e4060202fdf40a05f502050304010409",
+      "case": 16,
+      "elapsed_s": 0.01699420000659302,
+      "exact": true,
+      "expected_hex": "e4060202fdf40a05f502050304010409",
+      "input_hex": "58dd0e6cffa662b29987aff9d5507876"
+    },
+    {
+      "actual_hex": "04030a04090707f306ff06edf9fbf8fe",
+      "case": 17,
+      "elapsed_s": 0.016961699991952628,
+      "exact": true,
+      "expected_hex": "04030a04090707f306ff06edf9fbf8fe",
+      "input_hex": "ed4d9ed44281470768125879cfe117ef"
+    },
+    {
+      "actual_hex": "f901f3fefc00f90efcfef410f42200fa",
+      "case": 18,
+      "elapsed_s": 0.016999199986457825,
+      "exact": true,
+      "expected_hex": "f901f3fefc00f90efcfef410f42200fa",
+      "input_hex": "9d9f209d9974d09da9dfa3a2f84ebdfe"
+    },
+    {
+      "actual_hex": "0304f70802fffb0a0ffefefa0d00fef7",
+      "case": 19,
+      "elapsed_s": 0.016964100010227412,
+      "exact": true,
+      "expected_hex": "0304f70802fffb0a0ffefefa0d00fef7",
+      "input_hex": "94a9562105e820fa074ac3196a21a584"
+    },
+    {
+      "actual_hex": "fdfbff090210fafd02fb01070001fd01",
+      "case": 20,
+      "elapsed_s": 0.016948500007856637,
+      "exact": true,
+      "expected_hex": "fdfbff090210fafd02fb01070001fd01",
+      "input_hex": "6ab3a5ed07c332a3fd3d11d0601a8419"
+    },
+    {
+      "actual_hex": "00fffa0a03f6fa000cfb0703090cfdf8",
+      "case": 21,
+      "elapsed_s": 0.01696159999119118,
+      "exact": true,
+      "expected_hex": "00fffa0a03f6fa000cfb0703090cfdf8",
+      "input_hex": "b5c407bbb6cf0b10eb2fe8077a009aaf"
+    },
+    {
+      "actual_hex": "070b00f8ff1508fd05fb0105e010fcf9",
+      "case": 22,
+      "elapsed_s": 0.016991999989841133,
+      "exact": true,
+      "expected_hex": "070b00f8ff1508fd05fb0105e010fcf9",
+      "input_hex": "580d96812ac206d2625a84b9a6cc923d"
+    },
+    {
+      "actual_hex": "04f803fafeeaf9fa04fd1908f80d03fe",
+      "case": 23,
+      "elapsed_s": 0.016943199967499822,
+      "exact": true,
+      "expected_hex": "04f803fafeeaf9fa04fd1908f80d03fe",
+      "input_hex": "cb5cc1951d3a9437ebffb43550cff9d3"
+    },
+    {
+      "actual_hex": "f2f70302fd0efffdf802fd09ea05ff0d",
+      "case": 24,
+      "elapsed_s": 0.017002000007778406,
+      "exact": true,
+      "expected_hex": "f2f70302fd0efffdf802fd09ea05ff0d",
+      "input_hex": "da538cdb2a52ff08d1b7439370f1e66b"
+    },
+    {
+      "actual_hex": "fcf4fe0803eafcfc03fb02fb060afc00",
+      "case": 25,
+      "elapsed_s": 0.016966199968010187,
+      "exact": true,
+      "expected_hex": "fcf4fe0803eafcfc03fb02fb060afc00",
+      "input_hex": "331cf4f28ce24c280ea30e334c298ebb"
+    },
+    {
+      "actual_hex": "0dfd03f4fdfef80103fd09fffbf7fcfe",
+      "case": 26,
+      "elapsed_s": 0.01696280000032857,
+      "exact": true,
+      "expected_hex": "0dfd03f4fdfef80103fd09fffbf7fcfe",
+      "input_hex": "05db0793b75e30205fbb45e102965f80"
+    },
+    {
+      "actual_hex": "10030bfefe00f8f80601fbfefdf005fb",
+      "case": 27,
+      "elapsed_s": 0.016961799992714077,
+      "exact": true,
+      "expected_hex": "10030bfefe00f8f80601fbfefdf005fb",
+      "input_hex": "e43a5ca32920bf191e51274e17c1e257"
+    },
+    {
+      "actual_hex": "03f5070502f8fdf3fefefd001ee00800",
+      "case": 28,
+      "elapsed_s": 0.017018500017002225,
+      "exact": true,
+      "expected_hex": "03f5070502f8fdf3fefefd001ee00800",
+      "input_hex": "42d91a4f801b12eb5c246e6262ed72d6"
+    },
+    {
+      "actual_hex": "f0010af9f8edfb0401fe1407f2020701",
+      "case": 29,
+      "elapsed_s": 0.01693609997164458,
+      "exact": true,
+      "expected_hex": "f0010af9f8edfb0401fe1407f2020701",
+      "input_hex": "ab112baff81ef3e5cb8c97fd73a56954"
+    },
+    {
+      "actual_hex": "05000bfb020002ffffffebeefc0407f6",
+      "case": 30,
+      "elapsed_s": 0.016957800020463765,
+      "exact": true,
+      "expected_hex": "05000bfb020002ffffffebeefc0407f6",
+      "input_hex": "e3447d4cfccb82b659f0da6d99ffbe69"
+    },
+    {
+      "actual_hex": "00010600f80606fa0205f6fffae30509",
+      "case": 31,
+      "elapsed_s": 0.016937399981543422,
+      "exact": true,
+      "expected_hex": "00010600f80606fa0205f6fffae30509",
+      "input_hex": "c46d22625a64d1736604fe0d78fa0c61"
+    }
+  ]
+}

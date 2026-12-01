@@ -18,3 +18,17 @@ the checkpoints.
 
 The seeded compiler fixtures are for verification. Evaluate trained
 checkpoints separately with `make eval`.
+
+| Held-out exact continuation | Float | Fake quantization | Integer |
+|---|---:|---:|---:|
+| Initial run, 130 examples | 77.7% | 79.2% | 79.2% |
+| Extended run, 130 examples | 89.2% | 88.5% | 88.5% |
+
+The first run used the standard 20-epoch cap per phase. The separate
+extended run used `--epochs 60 --patience 8` with the same split and
+arithmetic contract. Its result remains below 90%. The initial benchmark
+checkpoint remains fixed for all three hardware comparisons. Extrapolation
+and per-task scores, failure examples, teacher-forced accuracy and byte
+perplexity are in [results](../results). The readme's model IDs apply to
+exported quantized bytes. Initial checkpoint SHA-256 is
+`cecde07218d0f3aed64949453e79a867ea8f8a308ba88df41d2d75a1bd147fcc`.

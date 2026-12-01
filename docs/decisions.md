@@ -11,3 +11,19 @@
   same framing over the binary model digest and the build configuration.
 - Initial training preserves all five tasks and the preset held-out split,
   recording the shortfall against the aspirational quality target.
+- The first integrated engine issues one dense lane because the tied
+  embedding and each KV bank have one byte read port. The standalone
+  dense dot is lane-parameterized. The full-model scheduler is validated
+  at eight binary and one dense lane. Integrated lane sweeps and alternate
+  clocks remain unverified.
+- The board control and token schedule use a single physical core clock.
+  SDRAM has a forwarded 13.5 MHz clock with a clock-enable inside the
+  27 MHz controller. The additional core period increases memory timing
+  margin. Phase and capture order were confirmed through readback.
+- The sparsest safe scaling favored the resident build. Four fully fixed
+  Q rows retained full model fit but increased LUT use with small core-cycle
+  savings. The isolated eight-lane experiment shows the lower area cost of
+  splitting the fixed rows into two groups.
+- The USB bridge dropped middle bytes of long unpaced host writes.
+  The serial transport uses 32-byte chunks and a short inter-chunk delay.
+  Verilator's protocol transport operates on ready/valid byte streams.

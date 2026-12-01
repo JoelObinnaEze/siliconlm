@@ -1,0 +1,40 @@
+{
+  "bitstream_sha256": "ed5ccb69a6fca717b668d244f3a229e47b20d4c5f3490662f68339c84bd07ea0",
+  "clock_hz": 27000000,
+  "configuration_dir": "bfb88f2fea16c8db",
+  "device": "GW2AR-LV18QN88C8/I7",
+  "family": "GW2A-18C",
+  "fixed_tile_cells": {},
+  "flat_cells": {
+    "ALU": 23,
+    "DFF": 6,
+    "DFFE": 31,
+    "DFFR": 1,
+    "DFFRE": 17,
+    "DFFS": 2,
+    "DFFSE": 10,
+    "GND": 1,
+    "IBUF": 3,
+    "LUT1": 30,
+    "LUT2": 10,
+    "LUT3": 29,
+    "LUT4": 46,
+    "MUX2_LUT5": 34,
+    "MUX2_LUT6": 14,
+    "MUX2_LUT7": 6,
+    "MUX2_LUT8": 3,
+    "OBUF": 2,
+    "VCC": 1
+  },
+  "ports": [
+    "clk",
+    "led",
+    "reset_button",
+    "uart_rx_pin",
+    "uart_tx_pin"
+  ],
+  "sanity": true,
+  "seed": 42,
+  "sign_rom_cells": {},
+  "toolchain": "oss"
+}

@@ -1,0 +1,56 @@
+{
+  "backend": "hybrid",
+  "bitstream_sha256": "5569454d6ae5b0b8fe1f43f1270fc44fe439e2ff9fb5b1113fc42b98fdb94b4d",
+  "build_id": "f92fe9fb60535509cafee80c8ff8995151c8bcb7ed3772fbd52f6ada4aa12407",
+  "clock_hz": 27000000,
+  "configuration_dir": "7fc04e04e78c8219",
+  "device": "GW2AR-LV18QN88C8/I7",
+  "family": "GW2A-18C",
+  "fixed_tile_cells": {
+    "ALU": 268,
+    "DFFRE": 10,
+    "LUT1": 1
+  },
+  "flat_cells": {
+    "ALU": 1865,
+    "DFF": 83,
+    "DFFE": 1913,
+    "DFFR": 6,
+    "DFFRE": 765,
+    "DFFS": 2,
+    "DFFSE": 39,
+    "GND": 1,
+    "IBUF": 3,
+    "LUT1": 1411,
+    "LUT2": 1107,
+    "LUT3": 3117,
+    "LUT4": 7861,
+    "MULT18X18": 3,
+    "MULT9X9": 1,
+    "MUX2_LUT5": 3960,
+    "MUX2_LUT6": 1443,
+    "MUX2_LUT7": 596,
+    "MUX2_LUT8": 214,
+    "OBUF": 2,
+    "RAM16SDP4": 74,
+    "SP": 22,
+    "SPX9": 2,
+    "VCC": 1
+  },
+  "model_id": "0e5371400f9e5bca7c083a5f7ea75f746870970f8029c93180c03cfaa4667cec",
+  "ports": [
+    "clk",
+    "led",
+    "reset_button",
+    "uart_rx_pin",
+    "uart_tx_pin"
+  ],
+  "profile": "nano64",
+  "sanity": false,
+  "seed": 42,
+  "sign_rom_cells": {
+    "ALU": 13,
+    "SP": 4
+  },
+  "toolchain": "oss"
+}
