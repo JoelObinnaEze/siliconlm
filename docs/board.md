@@ -44,3 +44,23 @@ The live terminal session is in the
 `asciinema play results/resident-demo.cast`, or record a new live run
 using `scripts/record_board_demo.py`.
 [Asciinema cast format](https://docs.asciinema.org/manual/asciicast/v2/)
+
+## V2 diagnostic images
+
+The V2 bundles contain the matching `siliconlm.fs`, model export, route
+evidence and checksum. The D32 normal and D8 safety images use 115,200
+baud. The separately benchmarked high-speed D8 image requires 460,800.
+Load the selected image with the same SRAM operation described above.
+The model cannot be updated over UART.
+
+```bash
+export PYTHONPATH=src
+python -m siliconlm.host --port "$PORT" info
+python -m siliconlm.host --port "$PORT" --expected-profile hardwired32 \
+  generate --prompt 'BUS:B4>' --count 4 --activity
+python scripts/check_hardwired_uart.py --port "$PORT" --model-dir "$MODEL_DIR" --prompt 'BUS:B4>'
+```
+
+The D32 normal model returns `SCAN`. The D8 safety model returns `HOLD`
+on the same prompt. In both cases the raw wire check rejects weight
+upload commands and verifies counters before and after the attempt.

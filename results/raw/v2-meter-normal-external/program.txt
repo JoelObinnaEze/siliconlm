@@ -1,0 +1,6 @@
+Target Device: GW2AR-18C(0x0000081B)
+Operation "SRAM Program" for device#1...
+User Code is: 0x0000B15A
+Status Code is: 0x00006020
+Finished.
+Cost 5.57 second(s)

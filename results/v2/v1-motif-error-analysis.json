@@ -1,0 +1,22 @@
+{
+  "model_id": "5197b9f80e1a1697ff856c5986b9b1d2179ca60e1d97083e39ef1e725d9ad8c6",
+  "splits": {
+    "extrapolation": {
+      "exact": 1,
+      "examples": 126,
+      "first_mismatch_indices": {
+        "2": 44,
+        "3": 81
+      },
+      "matched_target_h_bytes": 115,
+      "target_h_bytes": 252
+    },
+    "test": {
+      "exact": 87,
+      "examples": 87,
+      "first_mismatch_indices": {},
+      "matched_target_h_bytes": 50,
+      "target_h_bytes": 50
+    }
+  }
+}

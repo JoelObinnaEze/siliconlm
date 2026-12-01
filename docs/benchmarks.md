@@ -116,3 +116,9 @@ Pass `BENCH_ARGS='--output results/bench-resident-16x4-board'` to save
 a separate bench file from Make.
 The physical observations are in the `bench-*-board.json` and CSV files.
 No power, energy, or ASIC measurements were made.
+
+## V2 comparison
+
+V2 is a distinct matched experiment using the trained D8 diagnostic
+model and the same 27 MHz system clock. [Board medians and variability](../results/v2/board-summary.md)
+· [Pareto and methodology](design_space.md) · [V2 ASIC and power scope](asic.md)

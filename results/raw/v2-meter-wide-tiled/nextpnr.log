@@ -1,0 +1,520 @@
+Info: Using uarch 'gowin' for device 'GW2AR-LV18QN88C8/I7'
+Info: constraining clock net 'clk' to 27.00 MHz
+
+Info: Cell O_sdram_clk not found
+Info: Cell O_sdram_cke not found
+Info: Cell O_sdram_cs_n not found
+Info: Cell O_sdram_cas_n not found
+Info: Cell O_sdram_ras_n not found
+Info: Cell O_sdram_wen_n not found
+Info: Cell O_sdram_dqm[0] not found
+Info: Cell O_sdram_dqm[1] not found
+Info: Cell O_sdram_dqm[2] not found
+Info: Cell O_sdram_dqm[3] not found
+Info: Cell O_sdram_addr[0] not found
+Info: Cell O_sdram_addr[1] not found
+Info: Cell O_sdram_addr[2] not found
+Info: Cell O_sdram_addr[3] not found
+Info: Cell O_sdram_addr[4] not found
+Info: Cell O_sdram_addr[5] not found
+Info: Cell O_sdram_addr[6] not found
+Info: Cell O_sdram_addr[7] not found
+Info: Cell O_sdram_addr[8] not found
+Info: Cell O_sdram_addr[9] not found
+Info: Cell O_sdram_addr[10] not found
+Info: Cell O_sdram_ba[0] not found
+Info: Cell O_sdram_ba[1] not found
+Info: Cell IO_sdram_dq[0] not found
+Info: Cell IO_sdram_dq[1] not found
+Info: Cell IO_sdram_dq[2] not found
+Info: Cell IO_sdram_dq[3] not found
+Info: Cell IO_sdram_dq[4] not found
+Info: Cell IO_sdram_dq[5] not found
+Info: Cell IO_sdram_dq[6] not found
+Info: Cell IO_sdram_dq[7] not found
+Info: Cell IO_sdram_dq[8] not found
+Info: Cell IO_sdram_dq[9] not found
+Info: Cell IO_sdram_dq[10] not found
+Info: Cell IO_sdram_dq[11] not found
+Info: Cell IO_sdram_dq[12] not found
+Info: Cell IO_sdram_dq[13] not found
+Info: Cell IO_sdram_dq[14] not found
+Info: Cell IO_sdram_dq[15] not found
+Info: Cell IO_sdram_dq[16] not found
+Info: Cell IO_sdram_dq[17] not found
+Info: Cell IO_sdram_dq[18] not found
+Info: Cell IO_sdram_dq[19] not found
+Info: Cell IO_sdram_dq[20] not found
+Info: Cell IO_sdram_dq[21] not found
+Info: Cell IO_sdram_dq[22] not found
+Info: Cell IO_sdram_dq[23] not found
+Info: Cell IO_sdram_dq[24] not found
+Info: Cell IO_sdram_dq[25] not found
+Info: Cell IO_sdram_dq[26] not found
+Info: Cell IO_sdram_dq[27] not found
+Info: Cell IO_sdram_dq[28] not found
+Info: Cell IO_sdram_dq[29] not found
+Info: Cell IO_sdram_dq[30] not found
+Info: Cell IO_sdram_dq[31] not found
+Info: Reading constraints...
+Info: Create constant nets...
+Info: Modify LUTs...
+Info: Pack IOBs...
+Info: Pack I3C IOs...
+Info: Pack MIPI IOs...
+Info: Pack diff IOBs...
+Info: Pack FFs into IO cells...
+Info: Pack IODELAY...
+Info: Pack Input Edge Monitors...
+Info: Pack IO logic...
+Info: Pack DESER16 logic...
+Info: Pack GSR...
+Info: Pack HCLK cells...
+Info: Pack DLLDLYs...
+Info: Pack wide LUTs...
+Info: Packed MUX2_LUT8:66, MUX2_LU7:55, MUX2_LUT6:77, MUX2_LUT5:700
+Info: Pack ALUs...
+Info: Pack SSRAMs...
+Info: Constrained 470 LUTFF pairs.
+Info: Pack PLL...
+Info: Pack ADC...
+Info: Pack GW JTAG...
+Info: Pack BSRAMs...
+Info: Pack DSP...
+Info: Pack INV...
+Info: Pack buffered nets...
+Info: Pack EMCU and UserFlash cells...
+Info: Pack UserFlash cells...
+Info: Pack DQCE cells...
+Info: Pack DCS cells...
+Info: Checksum: 0x13c09fc3
+
+Info: Device utilisation:
+Info: 	                 VCC:       1/      1   100%
+Info: 	                 IOB:       5/     66     7%
+Info: 	                LUT4:    9836/  20736    47%
+Info: 	            IOLOGICI:       0/    384     0%
+Info: 	            IOLOGICO:       0/    384     0%
+Info: 	           MUX2_LUT5:    1602/  10368    15%
+Info: 	           MUX2_LUT6:     451/   5184     8%
+Info: 	           MUX2_LUT7:     187/   2592     7%
+Info: 	           MUX2_LUT8:      66/   2592     2%
+Info: 	                 ALU:    1712/  15552    11%
+Info: 	                 GND:       1/      1   100%
+Info: 	                 DFF:    2011/  15552    12%
+Info: 	           RAM16SDP4:      74/    648    11%
+Info: 	               BSRAM:       2/     46     4%
+Info: 	              ALU54D:       0/     24     0%
+Info: 	     MULTADDALU18X18:       0/     24     0%
+Info: 	        MULTALU18X18:       0/     24     0%
+Info: 	        MULTALU36X18:       0/     24     0%
+Info: 	           MULT36X36:       0/     12     0%
+Info: 	           MULT18X18:       4/     48     8%
+Info: 	             MULT9X9:       1/     96     1%
+Info: 	              PADD18:       0/     48     0%
+Info: 	               PADD9:       0/     96     0%
+Info: 	                 GSR:       1/      1   100%
+Info: 	                 OSC:       0/      1     0%
+Info: 	                rPLL:       0/      2     0%
+Info: 	             GW_JTAG:       0/      1     0%
+Info: 	                BUFG:       1/     24     4%
+Info: 	                DQCE:       0/     24     0%
+Info: 	                 DCS:       0/      8     0%
+Info: 	               DHCEN:       0/     24     0%
+Info: 	              CLKDIV:       0/      8     0%
+Info: 	             CLKDIV2:       0/     16     0%
+
+Info: Running custom HCLK placer...
+Info: Placed 0 cells based on constraints.
+Info: Creating initial analytic placement for 6512 cells, random placement wirelen = 386986.
+Info:     at initial placer iter 0, wirelen = 2763
+Info:     at initial placer iter 1, wirelen = 2416
+Info:     at initial placer iter 2, wirelen = 3110
+Info:     at initial placer iter 3, wirelen = 2395
+Info: Running main analytical placer, max placement attempts per cell = 31888098.
+Info:     at iteration #1, type ALL: wirelen solved = 2379, spread = 94756, legal = 190857; time = 2.29s
+Info:     at iteration #2, type ALL: wirelen solved = 5125, spread = 81928, legal = 154480; time = 0.86s
+Info:     at iteration #3, type ALL: wirelen solved = 10016, spread = 65497, legal = 137252; time = 0.84s
+Info:     at iteration #4, type ALL: wirelen solved = 10245, spread = 54675, legal = 120118; time = 0.80s
+Info:     at iteration #5, type ALL: wirelen solved = 12125, spread = 60200, legal = 119028; time = 0.97s
+Info:     at iteration #6, type ALL: wirelen solved = 13746, spread = 57817, legal = 118174; time = 0.98s
+Info:     at iteration #7, type ALL: wirelen solved = 15677, spread = 63507, legal = 124116; time = 1.28s
+Info:     at iteration #8, type ALL: wirelen solved = 15430, spread = 57234, legal = 113991; time = 1.29s
+Info:     at iteration #9, type ALL: wirelen solved = 18452, spread = 56935, legal = 118280; time = 1.27s
+Info:     at iteration #10, type ALL: wirelen solved = 18818, spread = 57159, legal = 111225; time = 1.52s
+Info:     at iteration #11, type ALL: wirelen solved = 21537, spread = 62713, legal = 109635; time = 1.06s
+Info:     at iteration #12, type ALL: wirelen solved = 22589, spread = 59971, legal = 108658; time = 1.06s
+Info:     at iteration #13, type ALL: wirelen solved = 23661, spread = 57333, legal = 103801; time = 1.04s
+Info:     at iteration #14, type ALL: wirelen solved = 25557, spread = 56685, legal = 99691; time = 1.01s
+Info:     at iteration #15, type ALL: wirelen solved = 25265, spread = 57139, legal = 96960; time = 1.00s
+Info:     at iteration #16, type ALL: wirelen solved = 26897, spread = 59595, legal = 93433; time = 0.84s
+Info:     at iteration #17, type ALL: wirelen solved = 28497, spread = 57157, legal = 95963; time = 1.04s
+Info:     at iteration #18, type ALL: wirelen solved = 29909, spread = 56138, legal = 95648; time = 0.90s
+Info:     at iteration #19, type ALL: wirelen solved = 30182, spread = 56441, legal = 95585; time = 1.02s
+Info:     at iteration #20, type ALL: wirelen solved = 30514, spread = 57056, legal = 92806; time = 1.22s
+Info:     at iteration #21, type ALL: wirelen solved = 31491, spread = 59679, legal = 90239; time = 1.16s
+Info:     at iteration #22, type ALL: wirelen solved = 33788, spread = 58391, legal = 94094; time = 1.09s
+Info:     at iteration #23, type ALL: wirelen solved = 34935, spread = 60998, legal = 91355; time = 1.04s
+Info:     at iteration #24, type ALL: wirelen solved = 36519, spread = 59150, legal = 83805; time = 0.75s
+Info:     at iteration #25, type ALL: wirelen solved = 35422, spread = 54675, legal = 85681; time = 1.01s
+Info:     at iteration #26, type ALL: wirelen solved = 35717, spread = 58251, legal = 90524; time = 0.98s
+Info:     at iteration #27, type ALL: wirelen solved = 39152, spread = 62446, legal = 87441; time = 0.53s
+Info:     at iteration #28, type ALL: wirelen solved = 38777, spread = 59215, legal = 83925; time = 0.94s
+Info:     at iteration #29, type ALL: wirelen solved = 39129, spread = 64819, legal = 91972; time = 1.08s
+Info: HeAP Placer Time: 33.83s
+Info:   of which solving equations: 4.94s
+Info:   of which spreading cells: 0.74s
+Info:   of which strict legalisation: 25.50s
+
+Info: Running simulated annealing placer for refinement.
+Info:   at iteration #1: temp = 0.000000, timing cost = 1140, wirelen = 83805
+Info:   at iteration #5: temp = 0.000000, timing cost = 1574, wirelen = 58579
+Info:   at iteration #10: temp = 0.000000, timing cost = 1375, wirelen = 53513
+Info:   at iteration #15: temp = 0.000000, timing cost = 1644, wirelen = 51678
+Info:   at iteration #20: temp = 0.000000, timing cost = 1488, wirelen = 50595
+Info:   at iteration #25: temp = 0.000000, timing cost = 1457, wirelen = 49877
+Info:   at iteration #30: temp = 0.000000, timing cost = 1471, wirelen = 49688
+Info:   at iteration #35: temp = 0.000000, timing cost = 1456, wirelen = 49585
+Info:   at iteration #35: temp = 0.000000, timing cost = 1455, wirelen = 49587
+Info: SA placement time 47.72s
+
+Info: Max frequency for clock 'controller.clk': 51.64 MHz (PASS at 27.00 MHz)
+
+Info: Slack histogram:
+Info:  legend: times are in ps
+Info:          * represents 10 endpoint(s)
+Info:          + represents [1,10) endpoint(s)
+Info: [ 17673,  18628) |+
+Info: [ 18628,  19583) |*+
+Info: [ 19583,  20538) |*******+
+Info: [ 20538,  21493) |*******+
+Info: [ 21493,  22448) |*+
+Info: [ 22448,  23403) |*+
+Info: [ 23403,  24358) |*****+
+Info: [ 24358,  25313) |************
+Info: [ 25313,  26268) |*****************************+
+Info: [ 26268,  27223) |********************************************+
+Info: [ 27223,  28178) |**************************************+
+Info: [ 28178,  29133) |**********************+
+Info: [ 29133,  30088) |***********************+
+Info: [ 30088,  31043) |*********************************+
+Info: [ 31043,  31998) |*******************************+
+Info: [ 31998,  32953) |************************************************************
+Info: [ 32953,  33908) |******************+
+Info: [ 33908,  34863) |********************************+
+Info: [ 34863,  35818) |********************************************+
+Info: [ 35818,  36773) |**************************+
+Info: Checksum: 0x96c9f095
+Info: Routing globals...
+Info:     'controller.clk' net was routed.
+Info:     'controller.core.token_engine.constants.scales_data_DFFE_Q_1_D_LUT3_F_I2_LUT4_F_I3_LUT4_F_2_I3_LUT4_F_I3_LUT3_I1_1_F_LUT2_I0_F_MUX2_LUT5_I0_O[0]' is routed using segments.
+Info:     'controller.core.token_engine.binary_acc_DFFRE_Q_6_D_ALU_SUM_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT4_F_I3_ALU_SUM_CIN_ALU_COUT_SUM_ALU_SUM_1_CIN_ALU_COUT_CIN_ALU_COUT_SUM_MUX2_LUT5_O_S0_LUT4_F_I3[2]' is routed using segments.
+Info:     'controller.core.token_engine.constants.scales_data_DFFE_Q_1_D_LUT3_F_I2_LUT4_F_I3_LUT4_F_2_I3_LUT4_F_I3_LUT3_I1_1_F_LUT4_I0_F_LUT4_F_2_I3_LUT4_I3_I0_LUT2_I0_F[0]' is routed using segments.
+Info:     'controller.core.token_engine.constants.scales_data_DFFE_Q_1_D_LUT3_F_I2_LUT4_F_I3_LUT4_F_2_I3_LUT4_F_I3_LUT3_I1_1_F[0]' is routed using segments.
+Info:     'controller.core.token_engine.project_LUT3_I1_F_LUT2_F_I1_LUT4_F_I3[1]' is routed using segments.
+Info:     'controller.core.token_engine.z.3.2_DO_LUT3_F_I1_LUT4_I2_F_LUT4_F_I3_LUT4_I3_1_F_LUT2_I0_F[2]' is routed using segments.
+Info:     'controller.core.token_engine.row[3]' is routed using segments.
+Info:     'controller.core.token_engine.project_LUT3_I1_F_LUT2_F_I1_LUT4_F_I3[2]' is routed using segments.
+Info:     'controller.core.token_engine.project_LUT3_I1_F_LUT2_F_I1_LUT4_F_I3[0]' is routed using segments.
+Info:     'controller.core.token_engine.attn.divider.done_DFFR_Q_D_LUT2_I1_F[2]' is routed using segments.
+Info:     'controller.core.token_engine.constants.scales_data_DFFE_Q_10_D_LUT3_F_I2_LUT4_F_1_I3_LUT4_F_1_I2[5]' is routed using segments.
+Info:     'serial_in.valid' is routed using segments.
+Info:     'controller.core.token_engine.attn.position[1]' is routed using segments.
+Info:     'controller.core.token_engine.attn.cache_pos[2]' is routed using segments.
+Info:     'controller.core.token_engine.x.1.2_WRE_LUT4_F_I3_LUT4_F_I1_LUT3_I1_F_LUT3_I0_F[0]' is routed using segments.
+Info:     'controller.core.token_engine.attn.math_busy' is routed using segments.
+Info:     'controller.core.token_engine.constants.scales_data_DFFE_Q_2_D_LUT3_F_I2_LUT4_F_1_I3_MUX2_LUT5_O_I0_LUT4_F_I2[4]' is routed using segments.
+Info:     'controller.core.token_engine.constants.scales_data_DFFE_Q_10_D_LUT3_F_I2_LUT4_F_1_I3_LUT4_F_I1_LUT4_I2_F[1]' is routed using segments.
+Info:     'controller.core.token_engine.constants.scales_address_DFFRE_Q_4_D_ALU_SUM_CIN_ALU_COUT_SUM_LUT4_I3_F[0]' is routed using segments.
+Info:     'controller.core.token_engine.x.0.3_RAD_DFF_Q_D_LUT4_F_I3_LUT4_I3_F[1]' is routed using segments.
+Info:     'controller.core.token_engine.attn.cache_pos[3]' is routed using segments.
+Info:     'controller.core.token_engine.x.1.2_WRE_LUT4_F_I3_LUT4_F_I1_LUT3_I1_F_LUT3_I0_F[1]' is routed using segments.
+Info:     'controller.payload_index_DFFRE_Q_4_D_LUT2_F_I0[2]' is routed using segments.
+Info:     'controller.payload_index_DFFRE_Q_4_D_LUT3_F_I2_LUT4_I3_F_LUT4_F_I0_LUT4_I2_F_LUT4_F_1_I3_LUT4_F_I3_LUT4_F_2_I3[2]' is routed using segments.
+Info:     'controller.payload_index_DFFRE_Q_4_D_LUT3_F_I2_LUT4_I3_F_LUT4_F_I3_LUT4_F_I3_LUT4_F_1_I3[0]' is routed using segments.
+Info:     'controller.error_DFFRE_Q_CE[0]' is routed using segments.
+Info:     'controller.core.token_engine.state_DFFRE_Q_D_LUT4_F_I3_LUT4_F_I2_LUT4_F_1_I3_LUT3_I1_F' is routed using segments.
+Info:     'controller.core.token_engine.constants.scales_address_DFFRE_Q_4_D_ALU_SUM_CIN_ALU_COUT_SUM_LUT4_I3_I2[3]' is routed using segments.
+Info:     'controller.core.token_engine.constants.scales_data_DFFE_Q_1_D_LUT3_F_I2_LUT4_F_I3_LUT4_F_2_I3_LUT4_F_I3_LUT3_I1_1_F_LUT4_I0_F_LUT4_F_2_I3_LUT4_I3_F_LUT4_F_2_I3_LUT3_F_I2_LUT4_I3_F[2]' is routed using segments.
+Info:     'reset_unit.reset_pipe_LUT1_I0_F' is routed using segments.
+Info:     'controller.core.token_engine.attn.cache_pos[1]' is routed using segments.
+Info:     'controller.core.token_engine.attn.cache_pos[0]' is routed using segments.
+Info:     'controller.core.token_engine.attn.done_LUT4_I0_F_LUT3_F_I2_LUT4_I2_F[1]' is routed using segments.
+
+Info: Routing..
+Info: Setting up routing queue.
+Info: Routing 37285 arcs.
+Info:            |   (re-)routed arcs  |   delta    | remaining|       time spent     |
+Info:    IterCnt |  w/ripup   wo/ripup |  w/r  wo/r |      arcs| batch(sec) total(sec)|
+Info:       1000 |       55        944 |   55   944 |     36371|       0.84       0.84|
+Info:       2000 |      195       1804 |  140   860 |     35651|       0.52       1.36|
+Info:       3000 |      371       2628 |  176   824 |     34963|       0.66       2.02|
+Info:       4000 |      563       3436 |  192   808 |     34342|       0.87       2.89|
+Info:       5000 |      768       4231 |  205   795 |     33814|       0.88       3.77|
+Info:       6000 |      986       5013 |  218   782 |     33249|       0.82       4.59|
+Info:       7000 |     1223       5776 |  237   763 |     32691|       0.78       5.37|
+Info:       8000 |     1447       6552 |  224   776 |     32139|       0.82       6.19|
+Info:       9000 |     1639       7360 |  192   808 |     31453|       0.70       6.89|
+Info:      10000 |     1889       8110 |  250   750 |     30918|       0.85       7.74|
+Info:      11000 |     2142       8857 |  253   747 |     30368|       0.77       8.52|
+Info:      12000 |     2391       9608 |  249   751 |     29788|       0.88       9.39|
+Info:      13000 |     2715      10284 |  324   676 |     29397|       1.17      10.56|
+Info:      14000 |     2994      11005 |  279   721 |     28933|       1.01      11.58|
+Info:      15000 |     3292      11707 |  298   702 |     28450|       1.16      12.74|
+Info:      16000 |     3594      12405 |  302   698 |     27967|       1.42      14.16|
+Info:      17000 |     4004      12995 |  410   590 |     27813|       1.56      15.71|
+Info:      18000 |     4243      13756 |  239   761 |     27249|       1.03      16.74|
+Info:      19000 |     4560      14439 |  317   683 |     26939|       1.18      17.93|
+Info:      20000 |     4830      15169 |  270   730 |     26437|       0.98      18.90|
+Info:      21000 |     5207      15792 |  377   623 |     26159|       1.41      20.31|
+Info:      22000 |     5479      16520 |  272   728 |     25593|       0.90      21.22|
+Info:      23000 |     5784      17215 |  305   695 |     25155|       1.06      22.28|
+Info:      24000 |     6093      17906 |  309   691 |     24728|       1.00      23.28|
+Info:      25000 |     6510      18489 |  417   583 |     24409|       1.23      24.51|
+Info:      26000 |     6864      19135 |  354   646 |     24042|       1.20      25.71|
+Info:      27000 |     7199      19800 |  335   665 |     23605|       1.03      26.74|
+Info:      28000 |     7453      20546 |  254   746 |     23067|       1.03      27.77|
+Info:      29000 |     7829      21170 |  376   624 |     22731|       0.92      28.68|
+Info:      30000 |     8087      21912 |  258   742 |     22184|       1.25      29.93|
+Info:      31000 |     8376      22623 |  289   711 |     21624|       1.17      31.10|
+Info:      32000 |     8788      23211 |  412   588 |     21355|       1.31      32.41|
+Info:      33000 |     9219      23780 |  431   569 |     21106|       1.35      33.76|
+Info:      34000 |     9630      24369 |  411   589 |     20796|       1.15      34.91|
+Info:      35000 |     9927      25072 |  297   703 |     20291|       1.09      36.00|
+Info:      36000 |    10168      25794 |  241   722 |     19772|       1.22      37.22|
+Info:      37000 |    10487      26414 |  319   620 |     19366|       1.15      38.37|
+Info:      38000 |    10783      26985 |  296   571 |     18865|       1.21      39.58|
+Info:      39000 |    11024      27416 |  241   431 |     18255|       0.87      40.45|
+Info:      40000 |    11180      27796 |  156   380 |     17508|       0.55      41.00|
+Info:      41000 |    11394      28203 |  214   407 |     16852|       0.61      41.61|
+Info:      42000 |    11692      28623 |  298   420 |     16302|       0.96      42.57|
+Info:      43000 |    12014      29105 |  322   482 |     15796|       1.32      43.88|
+Info:      44000 |    12294      29581 |  280   476 |     15212|       1.04      44.92|
+Info:      45000 |    12534      30103 |  240   522 |     14586|       0.99      45.90|
+Info:      46000 |    12822      30622 |  288   519 |     14038|       1.02      46.92|
+Info:      47000 |    12923      31296 |  101   674 |     13194|       0.61      47.53|
+Info:      48000 |    13078      32005 |  155   709 |     12393|       0.84      48.38|
+Info:      49000 |    13222      32671 |  144   666 |     11648|       0.66      49.04|
+Info:      50000 |    13330      33341 |  108   670 |     10803|       0.66      49.70|
+Info:      51000 |    13447      33994 |  117   653 |     10028|       0.56      50.26|
+Info:      52000 |    13548      34683 |  101   689 |      9184|       0.70      50.95|
+Info:      53000 |    13680      35319 |  132   636 |      8364|       0.58      51.53|
+Info:      54000 |    13740      35968 |   60   649 |      7452|       0.41      51.94|
+Info:      55000 |    13916      36723 |  176   755 |      6744|       0.63      52.57|
+Info:      56000 |    14226      37391 |  310   668 |      6264|       1.05      53.62|
+Info:      57000 |    14315      38177 |   89   786 |      5373|       0.41      54.03|
+Info:      58000 |    14349      38863 |   34   686 |      4423|       0.36      54.39|
+Info:      59000 |    14362      39555 |   13   692 |      3440|       0.38      54.76|
+Info:      60000 |    14374      40239 |   12   684 |      2465|       0.42      55.18|
+Info:      61000 |    14384      40925 |   10   686 |      1479|       0.46      55.64|
+Info:      62000 |    14412      41586 |   28   661 |       520|       0.58      56.21|
+Info:      62541 |    14432      41947 |   20   361 |         0|       0.42      56.64|
+Info: Routing complete.
+Info: Router1 time 56.64s
+Info: Checksum: 0x5ac39bea
+
+Info: Critical path report for clock 'controller.clk' (posedge -> posedge):
+Info:       type curr  total name
+Info:   clk-to-q  0.23  0.23 Source controller.core.token_engine.state_DFFRE_Q_2.Q
+Info:    routing  0.53  0.76 Net controller.core.token_engine.state[2] (20,16) -> (16,15)
+Info:                          Sink controller.core.token_engine.z.3.2_DO_LUT3_F_I2_LUT2_F.I0
+Info:                          Defined in:
+Info:                               ../../../../../../rtl/model/token_step.sv:60.13
+Info:      logic  0.55  1.31 Source controller.core.token_engine.z.3.2_DO_LUT3_F_I2_LUT2_F.F
+Info:    routing  0.80  2.11 Net controller.core.token_engine.x.1.2_WAD_LUT3_F_I2[0] (16,15) -> (12,8)
+Info:                          Sink controller.core.token_engine.z.3.2_DO_LUT3_F_I2_LUT4_I3_1.I3
+Info:                          Defined in:
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/cells_map.v:130.20-130.21
+Info:      logic  0.37  2.48 Source controller.core.token_engine.z.3.2_DO_LUT3_F_I2_LUT4_I3_1.F
+Info:    routing  0.63  3.11 Net controller.core.token_engine.state_DFFRE_Q_1_D_LUT4_F_I1[1] (12,8) -> (11,6)
+Info:                          Sink controller.core.token_engine.z.3.2_RAD_1_LUT2_F.I1
+Info:                          Defined in:
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/cells_map.v:130.20-130.21
+Info:      logic  0.57  3.68 Source controller.core.token_engine.z.3.2_RAD_1_LUT2_F.F
+Info:    routing  0.47  4.14 Net controller.core.token_engine.z.3.2_RAD_1 (11,6) -> (12,5)
+Info:                          Sink controller.core.token_engine.z.3.0.RAD[1]
+Info:      logic  0.57  4.71 Source controller.core.token_engine.z.3.0.DO[1]
+Info:    routing  0.43  5.14 Net controller.core.token_engine.h.1.7_DO_2_LUT4_I3_F_LUT3_I2_F_MUX2_LUT7_S0_O_ALU_I1_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_I1_MUX2_LUT7_O_S0[3] (12,5) -> (12,7)
+Info:                          Sink controller.core.token_engine.h.1.7_DO_2_LUT4_I3_F_LUT3_I2_F_MUX2_LUT7_S0_O_ALU_I1_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_I1_MUX2_LUT7_O_I0_MUX2_LUT6_O_I0_MUX2_LUT5_O_I0_LUT3_F.I2
+Info:                          Defined in:
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/cells_map.v:130.20-130.21
+Info:      logic  0.46  5.60 Source controller.core.token_engine.h.1.7_DO_2_LUT4_I3_F_LUT3_I2_F_MUX2_LUT7_S0_O_ALU_I1_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_I1_MUX2_LUT7_O_I0_MUX2_LUT6_O_I0_MUX2_LUT5_O_I0_LUT3_F.F
+Info:    routing  0.00  5.60 Net controller.core.token_engine.h.1.7_DO_2_LUT4_I3_F_LUT3_I2_F_MUX2_LUT7_S0_O_ALU_I1_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_I1_MUX2_LUT7_O_I0_MUX2_LUT6_O_I0_MUX2_LUT5_O_I0 (12,7) -> (12,7)
+Info:                          Sink controller.core.token_engine.h.1.7_DO_2_LUT4_I3_F_LUT3_I2_F_MUX2_LUT7_S0_O_ALU_I1_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_I1_MUX2_LUT7_O_I0_MUX2_LUT6_O_I0_MUX2_LUT5_O.I0
+Info:                          Defined in:
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/cells_map.v:164.41-164.66
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/cells_map.v:158.41-158.66
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/cells_map.v:151.9-151.11
+Info:      logic  0.10  5.70 Source controller.core.token_engine.h.1.7_DO_2_LUT4_I3_F_LUT3_I2_F_MUX2_LUT7_S0_O_ALU_I1_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_I1_MUX2_LUT7_O_I0_MUX2_LUT6_O_I0_MUX2_LUT5_O.O
+Info:    routing  0.00  5.70 Net controller.core.token_engine.h.1.7_DO_2_LUT4_I3_F_LUT3_I2_F_MUX2_LUT7_S0_O_ALU_I1_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_I1_MUX2_LUT7_O_I0_MUX2_LUT6_O_I0 (12,7) -> (12,7)
+Info:                          Sink controller.core.token_engine.h.1.7_DO_2_LUT4_I3_F_LUT3_I2_F_MUX2_LUT7_S0_O_ALU_I1_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_I1_MUX2_LUT7_O_I0_MUX2_LUT6_O.I0
+Info:                          Defined in:
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/cells_map.v:164.41-164.66
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/cells_map.v:157.9-157.11
+Info:      logic  0.10  5.81 Source controller.core.token_engine.h.1.7_DO_2_LUT4_I3_F_LUT3_I2_F_MUX2_LUT7_S0_O_ALU_I1_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_I1_MUX2_LUT7_O_I0_MUX2_LUT6_O.O
+Info:    routing  0.00  5.81 Net controller.core.token_engine.h.1.7_DO_2_LUT4_I3_F_LUT3_I2_F_MUX2_LUT7_S0_O_ALU_I1_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_I1_MUX2_LUT7_O_I0 (12,7) -> (12,7)
+Info:                          Sink controller.core.token_engine.h.1.7_DO_2_LUT4_I3_F_LUT3_I2_F_MUX2_LUT7_S0_O_ALU_I1_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_I1_MUX2_LUT7_O.I0
+Info:                          Defined in:
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/cells_map.v:163.9-163.11
+Info:      logic  0.10  5.91 Source controller.core.token_engine.h.1.7_DO_2_LUT4_I3_F_LUT3_I2_F_MUX2_LUT7_S0_O_ALU_I1_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_I1_MUX2_LUT7_O.O
+Info:    routing  0.92  6.84 Net controller.core.token_engine.h.1.7_DO_2_LUT4_I3_F_LUT3_I2_F_MUX2_LUT7_S0_O_ALU_I1_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_I1 (12,7) -> (15,10)
+Info:                          Sink controller.core.token_engine.h.1.7_DO_2_LUT4_I3_F_LUT3_I2_F_MUX2_LUT7_S0_O_ALU_I1_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.I1
+Info:      logic  0.57  7.40 Source controller.core.token_engine.h.1.7_DO_2_LUT4_I3_F_LUT3_I2_F_MUX2_LUT7_S0_O_ALU_I1_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.COUT
+Info:    routing  0.00  7.40 Net controller.core.token_engine.h.1.7_DO_2_LUT4_I3_F_LUT3_I2_F_MUX2_LUT7_S0_O_ALU_I1_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN (15,10) -> (15,10)
+Info:                          Sink controller.core.token_engine.h.1.7_DO_2_LUT4_I3_F_LUT3_I2_F_MUX2_LUT7_S0_O_ALU_I1_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.CIN
+Info:                          Defined in:
+Info:                               ../../../../../generated/hardwired32/d9c4c2638719d151569349040e43b2d64161480ee95246e09db5135db6eed1ce/hardwired/d41eb8e790364e5e49e69b9dfd3385d0d885949671099606cb23e035f1290ff2/fixed_tile.sv:5.34-5.63
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/cells_sim.v:1103.25-1103.29
+Info:      logic  0.04  7.44 Source controller.core.token_engine.h.1.7_DO_2_LUT4_I3_F_LUT3_I2_F_MUX2_LUT7_S0_O_ALU_I1_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.COUT
+Info:    routing  0.00  7.44 Net controller.core.token_engine.h.1.7_DO_2_LUT4_I3_F_LUT3_I2_F_MUX2_LUT7_S0_O_ALU_I1_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN (15,10) -> (15,10)
+Info:                          Sink controller.core.token_engine.h.1.7_DO_2_LUT4_I3_F_LUT3_I2_F_MUX2_LUT7_S0_O_ALU_I1_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.CIN
+Info:                          Defined in:
+Info:                               ../../../../../generated/hardwired32/d9c4c2638719d151569349040e43b2d64161480ee95246e09db5135db6eed1ce/hardwired/d41eb8e790364e5e49e69b9dfd3385d0d885949671099606cb23e035f1290ff2/fixed_tile.sv:5.34-5.63
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/cells_sim.v:1103.25-1103.29
+Info:      logic  0.47  7.91 Source controller.core.token_engine.h.1.7_DO_2_LUT4_I3_F_LUT3_I2_F_MUX2_LUT7_S0_O_ALU_I1_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.SUM
+Info:    routing  0.68  8.59 Net controller.core.token_engine.h.1.7_DO_2_LUT4_I3_F_LUT3_I2_F_MUX2_LUT7_S0_O_ALU_I1_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_SUM (15,10) -> (15,6)
+Info:                          Sink controller.core.token_engine.binary_acc_DFFRE_Q_6_D_ALU_SUM_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT4_F_I1_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.I0
+Info:      logic  0.55  9.14 Source controller.core.token_engine.binary_acc_DFFRE_Q_6_D_ALU_SUM_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT4_F_I1_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.COUT
+Info:    routing  0.00  9.14 Net controller.core.token_engine.binary_acc_DFFRE_Q_6_D_ALU_SUM_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT4_F_I1_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN (15,6) -> (15,6)
+Info:                          Sink controller.core.token_engine.binary_acc_DFFRE_Q_6_D_ALU_SUM_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT4_F_I1_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.CIN
+Info:                          Defined in:
+Info:                               ../../../../../generated/hardwired32/d9c4c2638719d151569349040e43b2d64161480ee95246e09db5135db6eed1ce/hardwired/d41eb8e790364e5e49e69b9dfd3385d0d885949671099606cb23e035f1290ff2/fixed_tile.sv:11.35-11.64
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/cells_sim.v:1103.25-1103.29
+Info:      logic  0.04  9.17 Source controller.core.token_engine.binary_acc_DFFRE_Q_6_D_ALU_SUM_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT4_F_I1_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.COUT
+Info:    routing  0.00  9.17 Net controller.core.token_engine.binary_acc_DFFRE_Q_6_D_ALU_SUM_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT4_F_I1_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN (15,6) -> (16,6)
+Info:                          Sink controller.core.token_engine.binary_acc_DFFRE_Q_6_D_ALU_SUM_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT4_F_I1_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.CIN
+Info:                          Defined in:
+Info:                               ../../../../../generated/hardwired32/d9c4c2638719d151569349040e43b2d64161480ee95246e09db5135db6eed1ce/hardwired/d41eb8e790364e5e49e69b9dfd3385d0d885949671099606cb23e035f1290ff2/fixed_tile.sv:11.35-11.64
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/cells_sim.v:1103.25-1103.29
+Info:      logic  0.04  9.21 Source controller.core.token_engine.binary_acc_DFFRE_Q_6_D_ALU_SUM_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT4_F_I1_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.COUT
+Info:    routing  0.00  9.21 Net controller.core.token_engine.binary_acc_DFFRE_Q_6_D_ALU_SUM_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT4_F_I1_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN (16,6) -> (16,6)
+Info:                          Sink controller.core.token_engine.binary_acc_DFFRE_Q_6_D_ALU_SUM_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT4_F_I1_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.CIN
+Info:                          Defined in:
+Info:                               ../../../../../generated/hardwired32/d9c4c2638719d151569349040e43b2d64161480ee95246e09db5135db6eed1ce/hardwired/d41eb8e790364e5e49e69b9dfd3385d0d885949671099606cb23e035f1290ff2/fixed_tile.sv:11.35-11.64
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/cells_sim.v:1103.25-1103.29
+Info:      logic  0.04  9.24 Source controller.core.token_engine.binary_acc_DFFRE_Q_6_D_ALU_SUM_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT4_F_I1_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.COUT
+Info:    routing  0.00  9.24 Net controller.core.token_engine.binary_acc_DFFRE_Q_6_D_ALU_SUM_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT4_F_I1_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN (16,6) -> (16,6)
+Info:                          Sink controller.core.token_engine.binary_acc_DFFRE_Q_6_D_ALU_SUM_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT4_F_I1_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT.CIN
+Info:                          Defined in:
+Info:                               ../../../../../generated/hardwired32/d9c4c2638719d151569349040e43b2d64161480ee95246e09db5135db6eed1ce/hardwired/d41eb8e790364e5e49e69b9dfd3385d0d885949671099606cb23e035f1290ff2/fixed_tile.sv:11.35-11.64
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/cells_sim.v:1103.25-1103.29
+Info:      logic  0.47  9.71 Source controller.core.token_engine.binary_acc_DFFRE_Q_6_D_ALU_SUM_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT4_F_I1_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT.SUM
+Info:    routing  0.67  10.38 Net controller.core.token_engine.binary_acc_DFFRE_Q_6_D_ALU_SUM_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT4_F_I1_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_SUM (16,6) -> (16,2)
+Info:                          Sink controller.core.token_engine.binary_acc_DFFRE_Q_6_D_ALU_SUM_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT4_F_I3_ALU_SUM_CIN_ALU_COUT_SUM_ALU_SUM_1_CIN_ALU_COUT_I0_LUT1_F.I0
+Info:                          Defined in:
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/cells_map.v:130.20-130.21
+Info:      logic  0.55  10.93 Source controller.core.token_engine.binary_acc_DFFRE_Q_6_D_ALU_SUM_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT4_F_I3_ALU_SUM_CIN_ALU_COUT_SUM_ALU_SUM_1_CIN_ALU_COUT_I0_LUT1_F.F
+Info:    routing  0.57  11.50 Net controller.core.token_engine.binary_acc_DFFRE_Q_6_D_ALU_SUM_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT4_F_I3_ALU_SUM_CIN_ALU_COUT_SUM_ALU_SUM_1_CIN_ALU_COUT_I0 (16,2) -> (19,2)
+Info:                          Sink controller.core.token_engine.binary_acc_DFFRE_Q_6_D_ALU_SUM_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT4_F_I3_ALU_SUM_CIN_ALU_COUT_SUM_ALU_SUM_1_CIN_ALU_COUT.I0
+Info:      logic  0.55  12.05 Source controller.core.token_engine.binary_acc_DFFRE_Q_6_D_ALU_SUM_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT4_F_I3_ALU_SUM_CIN_ALU_COUT_SUM_ALU_SUM_1_CIN_ALU_COUT.COUT
+Info:    routing  0.00  12.05 Net controller.core.token_engine.binary_acc_DFFRE_Q_6_D_ALU_SUM_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT4_F_I3_ALU_SUM_CIN_ALU_COUT_SUM_ALU_SUM_1_CIN (19,2) -> (19,2)
+Info:                          Sink controller.core.token_engine.binary_acc_DFFRE_Q_6_D_ALU_SUM_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT4_F_I3_ALU_SUM_CIN_ALU_COUT_SUM_ALU_SUM_1.CIN
+Info:                          Defined in:
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/cells_sim.v:1103.25-1103.29
+Info:      logic  0.04  12.08 Source controller.core.token_engine.binary_acc_DFFRE_Q_6_D_ALU_SUM_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT4_F_I3_ALU_SUM_CIN_ALU_COUT_SUM_ALU_SUM_1.COUT
+Info:    routing  0.00  12.08 Net controller.core.token_engine.binary_acc_DFFRE_Q_6_D_ALU_SUM_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT4_F_I3_ALU_SUM_CIN_ALU_COUT_SUM_ALU_SUM_1_COUT (19,2) -> (19,2)
+Info:                          Sink controller.core.token_engine.binary_acc_DFFRE_Q_6_D_ALU_SUM_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT4_F_I3_ALU_SUM_CIN_ALU_COUT_SUM_ALU_SUM_1_COUT_ALU_CIN.CIN
+Info:                          Defined in:
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/cells_sim.v:1103.25-1103.29
+Info:      logic  0.47  12.55 Source controller.core.token_engine.binary_acc_DFFRE_Q_6_D_ALU_SUM_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT4_F_I3_ALU_SUM_CIN_ALU_COUT_SUM_ALU_SUM_1_COUT_ALU_CIN.SUM
+Info:    routing  0.84  13.39 Net controller.core.token_engine.binary_acc_DFFRE_Q_6_D_ALU_SUM_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT4_F_I3_ALU_SUM_CIN_ALU_COUT_SUM_ALU_SUM_1_COUT_ALU_CIN_SUM[4] (19,2) -> (20,7)
+Info:                          Sink controller.core.token_engine.binary_acc_DFFRE_Q_6_D_ALU_SUM_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I1_ALU_SUM_CIN_ALU_COUT_SUM_LUT2_I1_F_LUT4_F_I3_ALU_SUM_COUT_ALU_CIN_SUM_ALU_SUM_CIN_ALU_COUT_SUM_ALU_SUM_COUT_ALU_CIN_SUM_MUX2_LUT5_O.S0
+Info:                          Defined in:
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/cells_map.v:130.20-130.21
+Info:      logic  0.27  13.66 Source controller.core.token_engine.binary_acc_DFFRE_Q_6_D_ALU_SUM_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I1_ALU_SUM_CIN_ALU_COUT_SUM_LUT2_I1_F_LUT4_F_I3_ALU_SUM_COUT_ALU_CIN_SUM_ALU_SUM_CIN_ALU_COUT_SUM_ALU_SUM_COUT_ALU_CIN_SUM_MUX2_LUT5_O.O
+Info:    routing  0.43  14.09 Net controller.core.token_engine.binary_acc_DFFRE_Q_6_D_ALU_SUM_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I1_ALU_SUM_CIN_ALU_COUT_SUM_LUT2_I1_F_LUT4_F_I3_ALU_SUM_COUT_ALU_CIN_SUM_ALU_SUM_CIN_ALU_COUT_SUM_ALU_SUM_COUT_ALU_CIN_SUM[7] (20,7) -> (19,8)
+Info:                          Sink controller.core.token_engine.binary_acc_DFFRE_Q_6_D_ALU_SUM_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_MUX2_LUT8_O.S0
+Info:                          Defined in:
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/cells_map.v:130.20-130.21
+Info:      logic  0.27  14.36 Source controller.core.token_engine.binary_acc_DFFRE_Q_6_D_ALU_SUM_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_MUX2_LUT8_O.O
+Info:    routing  1.13  15.49 Net controller.core.token_engine.binary_acc_DFFRE_Q_6_D_ALU_SUM_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I1[5] (19,8) -> (23,4)
+Info:                          Sink controller.core.token_engine.binary_acc_DFFRE_Q_6_D_ALU_SUM_I1_MUX2_LUT6_O.S0
+Info:                          Defined in:
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/cells_map.v:130.20-130.21
+Info:      logic  0.27  15.76 Source controller.core.token_engine.binary_acc_DFFRE_Q_6_D_ALU_SUM_I1_MUX2_LUT6_O.O
+Info:    routing  0.64  16.40 Net controller.core.token_engine.binary_acc_DFFRE_Q_6_D_ALU_SUM_I1 (23,4) -> (25,6)
+Info:                          Sink controller.core.token_engine.binary_acc_DFFRE_Q_6_D_ALU_SUM.I1
+Info:      logic  0.57  16.97 Source controller.core.token_engine.binary_acc_DFFRE_Q_6_D_ALU_SUM.COUT
+Info:    routing  0.00  16.97 Net controller.core.token_engine.binary_acc_DFFRE_Q_6_D_ALU_SUM_COUT (25,6) -> (25,6)
+Info:                          Sink controller.core.token_engine.binary_acc_DFFRE_Q_5_D_ALU_SUM.CIN
+Info:                          Defined in:
+Info:                               ../../../../../../rtl/model/token_step.sv:338.31-338.58
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/cells_sim.v:1103.25-1103.29
+Info:      logic  0.04  17.00 Source controller.core.token_engine.binary_acc_DFFRE_Q_5_D_ALU_SUM.COUT
+Info:    routing  0.00  17.00 Net controller.core.token_engine.binary_acc_DFFRE_Q_5_D_ALU_SUM_COUT (25,6) -> (26,6)
+Info:                          Sink controller.core.token_engine.binary_acc_DFFRE_Q_4_D_ALU_SUM.CIN
+Info:                          Defined in:
+Info:                               ../../../../../../rtl/model/token_step.sv:338.31-338.58
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/cells_sim.v:1103.25-1103.29
+Info:      logic  0.04  17.04 Source controller.core.token_engine.binary_acc_DFFRE_Q_4_D_ALU_SUM.COUT
+Info:    routing  0.00  17.04 Net controller.core.token_engine.binary_acc_DFFRE_Q_4_D_ALU_SUM_COUT (26,6) -> (26,6)
+Info:                          Sink controller.core.token_engine.binary_acc_DFFRE_Q_3_D_ALU_SUM.CIN
+Info:                          Defined in:
+Info:                               ../../../../../../rtl/model/token_step.sv:338.31-338.58
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/cells_sim.v:1103.25-1103.29
+Info:      logic  0.04  17.07 Source controller.core.token_engine.binary_acc_DFFRE_Q_3_D_ALU_SUM.COUT
+Info:    routing  0.00  17.07 Net controller.core.token_engine.binary_acc_DFFRE_Q_3_D_ALU_SUM_COUT (26,6) -> (26,6)
+Info:                          Sink controller.core.token_engine.binary_acc_DFFRE_Q_2_D_ALU_SUM.CIN
+Info:                          Defined in:
+Info:                               ../../../../../../rtl/model/token_step.sv:338.31-338.58
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/cells_sim.v:1103.25-1103.29
+Info:      logic  0.04  17.11 Source controller.core.token_engine.binary_acc_DFFRE_Q_2_D_ALU_SUM.COUT
+Info:    routing  0.00  17.11 Net controller.core.token_engine.binary_acc_DFFRE_Q_2_D_ALU_SUM_COUT (26,6) -> (26,6)
+Info:                          Sink controller.core.token_engine.binary_acc_DFFRE_Q_1_D_ALU_SUM.CIN
+Info:                          Defined in:
+Info:                               ../../../../../../rtl/model/token_step.sv:338.31-338.58
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/cells_sim.v:1103.25-1103.29
+Info:      logic  0.04  17.14 Source controller.core.token_engine.binary_acc_DFFRE_Q_1_D_ALU_SUM.COUT
+Info:    routing  0.00  17.14 Net controller.core.token_engine.binary_acc_DFFRE_Q_1_D_ALU_SUM_COUT (26,6) -> (26,6)
+Info:                          Sink controller.core.token_engine.binary_acc_DFFRE_Q_D_ALU_SUM.CIN
+Info:                          Defined in:
+Info:                               ../../../../../../rtl/model/token_step.sv:338.31-338.58
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /home/<user>/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/cells_sim.v:1103.25-1103.29
+Info:      logic  0.47  17.61 Source controller.core.token_engine.binary_acc_DFFRE_Q_D_ALU_SUM.SUM
+Info:    routing  0.00  17.62 Net controller.core.token_engine.binary_acc_DFFRE_Q_D (26,6) -> (26,6)
+Info:                          Sink controller.core.token_engine.binary_acc_DFFRE_Q.D
+Info:      setup  0.04  17.65 Source controller.core.token_engine.binary_acc_DFFRE_Q.D
+Info: 8.91 ns logic, 8.74 ns routing
+
+Info: Max frequency for clock 'controller.clk': 56.65 MHz (PASS at 27.00 MHz)
+
+Info: Slack histogram:
+Info:  legend: times are in ps
+Info:          * represents 11 endpoint(s)
+Info:          + represents [1,11) endpoint(s)
+Info: [ 19385,  20234) |*+
+Info: [ 20234,  21083) |+
+Info: [ 21083,  21932) |*****+
+Info: [ 21932,  22781) |******+
+Info: [ 22781,  23630) |****+
+Info: [ 23630,  24479) |+
+Info: [ 24479,  25328) |***+
+Info: [ 25328,  26177) |*******+
+Info: [ 26177,  27026) |*****************+
+Info: [ 27026,  27875) |**************************+
+Info: [ 27875,  28724) |**********************************+
+Info: [ 28724,  29573) |************************************************************
+Info: [ 29573,  30422) |***********************+
+Info: [ 30422,  31271) |*********************+
+Info: [ 31271,  32120) |**************+
+Info: [ 32120,  32969) |***********************************+
+Info: [ 32969,  33818) |*********************************+
+Info: [ 33818,  34667) |*****************************+
+Info: [ 34667,  35516) |*****************************************************+
+Info: [ 35516,  36365) |************************************+
+
+Info: Program finished normally.

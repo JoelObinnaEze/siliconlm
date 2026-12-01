@@ -1,0 +1,8 @@
+{
+  "clock_ns": 20,
+  "matrix": "layers.0.q.weight[0:8,0:8]",
+  "model_id": "f49f6a3830fd7b04a3e6f69e762130c3ddef66ed38d37e409038430996ff2387",
+  "platform": "sky130hd",
+  "signs": "f1ce980fb5fd8d93",
+  "vector_count": 512
+}

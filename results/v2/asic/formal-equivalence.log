@@ -1,0 +1,579 @@
+
+-- Running command `read_verilog -sv rtl/compute/binary_dot.sv build/v2-asic-proof/equivalence.sv; prep -top kernel_equivalence -flatten; sat -verify -prove good 1 -set-def-inputs -timeout 80' --
+
+1. Executing Verilog-2005 frontend: rtl/compute/binary_dot.sv
+Parsing SystemVerilog input from `rtl/compute/binary_dot.sv' to AST representation.
+Generating RTLIL representation for module `\binary_dot'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: build/v2-asic-proof/equivalence.sv
+Parsing SystemVerilog input from `build/v2-asic-proof/equivalence.sv' to AST representation.
+Generating RTLIL representation for module `\kernel_equivalence'.
+Generating RTLIL representation for module `\fixed_direct'.
+Generating RTLIL representation for module `\fixed_shared'.
+Successfully finished Verilog frontend.
+
+3. Executing PREP pass.
+
+3.1. Executing HIERARCHY pass (managing design hierarchy).
+
+3.1.1. Analyzing design hierarchy..
+Top module:  \kernel_equivalence
+Used module:     \fixed_shared
+Used module:     \fixed_direct
+Used module:     \binary_dot
+Parameter \LANES = 8
+
+3.1.2. Executing AST frontend in derive mode using pre-parsed AST for module `\binary_dot'.
+Parameter \LANES = 8
+Generating RTLIL representation for module `$paramod\binary_dot\LANES=s32'00000000000000000000000000001000'.
+
+3.1.3. Analyzing design hierarchy..
+Top module:  \kernel_equivalence
+Used module:     \fixed_shared
+Used module:     \fixed_direct
+Used module:     $paramod\binary_dot\LANES=s32'00000000000000000000000000001000
+
+3.1.4. Analyzing design hierarchy..
+Top module:  \kernel_equivalence
+Used module:     \fixed_shared
+Used module:     \fixed_direct
+Used module:     $paramod\binary_dot\LANES=s32'00000000000000000000000000001000
+Removing unused module `\binary_dot'.
+Removed 1 unused modules.
+
+3.2. Executing PROC pass (convert processes to netlists).
+
+3.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $build/v2-asic-proof/equivalence.sv:193$proc$174 in module fixed_shared.
+Marked 1 switch rules as full_case in process $build/v2-asic-proof/equivalence.sv:137$proc$146 in module fixed_direct.
+Removed a total of 0 dead cases.
+
+3.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 19 assignments to connections.
+
+3.2.4. Executing PROC_INIT pass (extract init attributes).
+
+3.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+3.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~2 debug messages>
+
+3.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\fixed_shared.$build/v2-asic-proof/equivalence.sv:193$proc$174'.
+     1/2: $1\sum[31:0]
+     2/2: $1\hit[0:0]
+Creating decoders for process `\fixed_direct.$build/v2-asic-proof/equivalence.sv:137$proc$146'.
+     1/2: $1\sum[31:0]
+     2/2: $1\hit[0:0]
+Creating decoders for process `$paramod\binary_dot\LANES=s32'00000000000000000000000000001000.$rtl/compute/binary_dot.sv:16$proc$229'.
+Creating decoders for process `$paramod\binary_dot\LANES=s32'00000000000000000000000000001000.$rtl/compute/binary_dot.sv:16$proc$227'.
+Creating decoders for process `$paramod\binary_dot\LANES=s32'00000000000000000000000000001000.$rtl/compute/binary_dot.sv:16$proc$225'.
+Creating decoders for process `$paramod\binary_dot\LANES=s32'00000000000000000000000000001000.$rtl/compute/binary_dot.sv:16$proc$223'.
+Creating decoders for process `$paramod\binary_dot\LANES=s32'00000000000000000000000000001000.$rtl/compute/binary_dot.sv:16$proc$221'.
+Creating decoders for process `$paramod\binary_dot\LANES=s32'00000000000000000000000000001000.$rtl/compute/binary_dot.sv:16$proc$219'.
+Creating decoders for process `$paramod\binary_dot\LANES=s32'00000000000000000000000000001000.$rtl/compute/binary_dot.sv:16$proc$217'.
+Creating decoders for process `$paramod\binary_dot\LANES=s32'00000000000000000000000000001000.$rtl/compute/binary_dot.sv:13$proc$212'.
+Creating decoders for process `$paramod\binary_dot\LANES=s32'00000000000000000000000000001000.$rtl/compute/binary_dot.sv:13$proc$207'.
+Creating decoders for process `$paramod\binary_dot\LANES=s32'00000000000000000000000000001000.$rtl/compute/binary_dot.sv:13$proc$202'.
+Creating decoders for process `$paramod\binary_dot\LANES=s32'00000000000000000000000000001000.$rtl/compute/binary_dot.sv:13$proc$197'.
+Creating decoders for process `$paramod\binary_dot\LANES=s32'00000000000000000000000000001000.$rtl/compute/binary_dot.sv:13$proc$192'.
+Creating decoders for process `$paramod\binary_dot\LANES=s32'00000000000000000000000000001000.$rtl/compute/binary_dot.sv:13$proc$187'.
+Creating decoders for process `$paramod\binary_dot\LANES=s32'00000000000000000000000000001000.$rtl/compute/binary_dot.sv:13$proc$182'.
+Creating decoders for process `$paramod\binary_dot\LANES=s32'00000000000000000000000000001000.$rtl/compute/binary_dot.sv:13$proc$177'.
+
+3.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\fixed_shared.\sum' from process `\fixed_shared.$build/v2-asic-proof/equivalence.sv:193$proc$174'.
+No latch inferred for signal `\fixed_shared.\hit' from process `\fixed_shared.$build/v2-asic-proof/equivalence.sv:193$proc$174'.
+No latch inferred for signal `\fixed_direct.\sum' from process `\fixed_direct.$build/v2-asic-proof/equivalence.sv:137$proc$146'.
+No latch inferred for signal `\fixed_direct.\hit' from process `\fixed_direct.$build/v2-asic-proof/equivalence.sv:137$proc$146'.
+No latch inferred for signal `$paramod\binary_dot\LANES=s32'00000000000000000000000000001000.\tree[7]' from process `$paramod\binary_dot\LANES=s32'00000000000000000000000000001000.$rtl/compute/binary_dot.sv:16$proc$229'.
+No latch inferred for signal `$paramod\binary_dot\LANES=s32'00000000000000000000000000001000.\tree[6]' from process `$paramod\binary_dot\LANES=s32'00000000000000000000000000001000.$rtl/compute/binary_dot.sv:16$proc$227'.
+No latch inferred for signal `$paramod\binary_dot\LANES=s32'00000000000000000000000000001000.\tree[5]' from process `$paramod\binary_dot\LANES=s32'00000000000000000000000000001000.$rtl/compute/binary_dot.sv:16$proc$225'.
+No latch inferred for signal `$paramod\binary_dot\LANES=s32'00000000000000000000000000001000.\tree[4]' from process `$paramod\binary_dot\LANES=s32'00000000000000000000000000001000.$rtl/compute/binary_dot.sv:16$proc$223'.
+No latch inferred for signal `$paramod\binary_dot\LANES=s32'00000000000000000000000000001000.\tree[3]' from process `$paramod\binary_dot\LANES=s32'00000000000000000000000000001000.$rtl/compute/binary_dot.sv:16$proc$221'.
+No latch inferred for signal `$paramod\binary_dot\LANES=s32'00000000000000000000000000001000.\tree[2]' from process `$paramod\binary_dot\LANES=s32'00000000000000000000000000001000.$rtl/compute/binary_dot.sv:16$proc$219'.
+No latch inferred for signal `$paramod\binary_dot\LANES=s32'00000000000000000000000000001000.\tree[1]' from process `$paramod\binary_dot\LANES=s32'00000000000000000000000000001000.$rtl/compute/binary_dot.sv:16$proc$217'.
+No latch inferred for signal `$paramod\binary_dot\LANES=s32'00000000000000000000000000001000.\tree[15]' from process `$paramod\binary_dot\LANES=s32'00000000000000000000000000001000.$rtl/compute/binary_dot.sv:13$proc$212'.
+No latch inferred for signal `$paramod\binary_dot\LANES=s32'00000000000000000000000000001000.\tree[14]' from process `$paramod\binary_dot\LANES=s32'00000000000000000000000000001000.$rtl/compute/binary_dot.sv:13$proc$207'.
+No latch inferred for signal `$paramod\binary_dot\LANES=s32'00000000000000000000000000001000.\tree[13]' from process `$paramod\binary_dot\LANES=s32'00000000000000000000000000001000.$rtl/compute/binary_dot.sv:13$proc$202'.
+No latch inferred for signal `$paramod\binary_dot\LANES=s32'00000000000000000000000000001000.\tree[12]' from process `$paramod\binary_dot\LANES=s32'00000000000000000000000000001000.$rtl/compute/binary_dot.sv:13$proc$197'.
+No latch inferred for signal `$paramod\binary_dot\LANES=s32'00000000000000000000000000001000.\tree[11]' from process `$paramod\binary_dot\LANES=s32'00000000000000000000000000001000.$rtl/compute/binary_dot.sv:13$proc$192'.
+No latch inferred for signal `$paramod\binary_dot\LANES=s32'00000000000000000000000000001000.\tree[10]' from process `$paramod\binary_dot\LANES=s32'00000000000000000000000000001000.$rtl/compute/binary_dot.sv:13$proc$187'.
+No latch inferred for signal `$paramod\binary_dot\LANES=s32'00000000000000000000000000001000.\tree[9]' from process `$paramod\binary_dot\LANES=s32'00000000000000000000000000001000.$rtl/compute/binary_dot.sv:13$proc$182'.
+No latch inferred for signal `$paramod\binary_dot\LANES=s32'00000000000000000000000000001000.\tree[8]' from process `$paramod\binary_dot\LANES=s32'00000000000000000000000000001000.$rtl/compute/binary_dot.sv:13$proc$177'.
+
+3.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+3.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\fixed_shared.$build/v2-asic-proof/equivalence.sv:193$proc$174'.
+Removing empty process `fixed_shared.$build/v2-asic-proof/equivalence.sv:193$proc$174'.
+Found and cleaned up 1 empty switch in `\fixed_direct.$build/v2-asic-proof/equivalence.sv:137$proc$146'.
+Removing empty process `fixed_direct.$build/v2-asic-proof/equivalence.sv:137$proc$146'.
+Removing empty process `$paramod\binary_dot\LANES=s32'00000000000000000000000000001000.$rtl/compute/binary_dot.sv:16$proc$229'.
+Removing empty process `$paramod\binary_dot\LANES=s32'00000000000000000000000000001000.$rtl/compute/binary_dot.sv:16$proc$227'.
+Removing empty process `$paramod\binary_dot\LANES=s32'00000000000000000000000000001000.$rtl/compute/binary_dot.sv:16$proc$225'.
+Removing empty process `$paramod\binary_dot\LANES=s32'00000000000000000000000000001000.$rtl/compute/binary_dot.sv:16$proc$223'.
+Removing empty process `$paramod\binary_dot\LANES=s32'00000000000000000000000000001000.$rtl/compute/binary_dot.sv:16$proc$221'.
+Removing empty process `$paramod\binary_dot\LANES=s32'00000000000000000000000000001000.$rtl/compute/binary_dot.sv:16$proc$219'.
+Removing empty process `$paramod\binary_dot\LANES=s32'00000000000000000000000000001000.$rtl/compute/binary_dot.sv:16$proc$217'.
+Removing empty process `$paramod\binary_dot\LANES=s32'00000000000000000000000000001000.$rtl/compute/binary_dot.sv:13$proc$212'.
+Removing empty process `$paramod\binary_dot\LANES=s32'00000000000000000000000000001000.$rtl/compute/binary_dot.sv:13$proc$207'.
+Removing empty process `$paramod\binary_dot\LANES=s32'00000000000000000000000000001000.$rtl/compute/binary_dot.sv:13$proc$202'.
+Removing empty process `$paramod\binary_dot\LANES=s32'00000000000000000000000000001000.$rtl/compute/binary_dot.sv:13$proc$197'.
+Removing empty process `$paramod\binary_dot\LANES=s32'00000000000000000000000000001000.$rtl/compute/binary_dot.sv:13$proc$192'.
+Removing empty process `$paramod\binary_dot\LANES=s32'00000000000000000000000000001000.$rtl/compute/binary_dot.sv:13$proc$187'.
+Removing empty process `$paramod\binary_dot\LANES=s32'00000000000000000000000000001000.$rtl/compute/binary_dot.sv:13$proc$182'.
+Removing empty process `$paramod\binary_dot\LANES=s32'00000000000000000000000000001000.$rtl/compute/binary_dot.sv:13$proc$177'.
+Cleaned up 2 empty switches.
+
+3.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fixed_shared.
+<suppressed ~2 debug messages>
+Optimizing module fixed_direct.
+<suppressed ~2 debug messages>
+Optimizing module kernel_equivalence.
+Optimizing module $paramod\binary_dot\LANES=s32'00000000000000000000000000001000.
+<suppressed ~8 debug messages>
+
+3.3. Executing CHECK pass (checking for obvious problems).
+Checking module fixed_shared...
+Checking module fixed_direct...
+Checking module kernel_equivalence...
+Checking module $paramod\binary_dot\LANES=s32'00000000000000000000000000001000...
+Found and reported 0 problems.
+
+3.4. Executing FLATTEN pass (flatten design).
+Deleting now unused module fixed_shared.
+Deleting now unused module fixed_direct.
+Deleting now unused module $paramod\binary_dot\LANES=s32'00000000000000000000000000001000.
+<suppressed ~3 debug messages>
+
+3.5. Executing FUTURE pass.
+
+3.6. Executing OPT_EXPR pass (perform const folding).
+Optimizing module kernel_equivalence.
+<suppressed ~16 debug messages>
+
+3.7. Executing CHECK pass (checking for obvious problems).
+Checking module kernel_equivalence...
+Found and reported 0 problems.
+
+3.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \kernel_equivalence..
+Removed 18 unused cells and 189 unused wires.
+<suppressed ~22 debug messages>
+
+3.9. Executing OPT pass (performing simple optimizations).
+
+3.9.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module kernel_equivalence.
+
+3.9.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\kernel_equivalence'.
+Computing hashes of 162 cells of `\kernel_equivalence'.
+Finding duplicate cells in `\kernel_equivalence'.
+Computing hashes of 123 cells of `\kernel_equivalence'.
+Finding duplicate cells in `\kernel_equivalence'.
+Computing hashes of 110 cells of `\kernel_equivalence'.
+Finding duplicate cells in `\kernel_equivalence'.
+Computing hashes of 108 cells of `\kernel_equivalence'.
+Finding duplicate cells in `\kernel_equivalence'.
+<suppressed ~162 debug messages>
+Removed a total of 54 cells.
+
+3.9.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \kernel_equivalence..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~20 debug messages>
+
+3.9.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \kernel_equivalence.
+Performed a total of 0 changes.
+
+3.9.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\kernel_equivalence'.
+Computing hashes of 108 cells of `\kernel_equivalence'.
+Finding duplicate cells in `\kernel_equivalence'.
+Removed a total of 0 cells.
+
+3.9.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \kernel_equivalence..
+Removed 0 unused cells and 8 unused wires.
+<suppressed ~1 debug messages>
+
+3.9.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module kernel_equivalence.
+
+3.9.8. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.9.9. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \kernel_equivalence..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~20 debug messages>
+
+3.9.10. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \kernel_equivalence.
+Performed a total of 0 changes.
+
+3.9.11. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\kernel_equivalence'.
+Computing hashes of 108 cells of `\kernel_equivalence'.
+Finding duplicate cells in `\kernel_equivalence'.
+Removed a total of 0 cells.
+
+3.9.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \kernel_equivalence..
+
+3.9.13. Executing OPT_EXPR pass (perform const folding).
+Optimizing module kernel_equivalence.
+
+3.9.14. Finished fast OPT passes. (There is nothing left to do.)
+
+3.10. Executing WREDUCE pass (reducing word size of cells).
+Removed top 28 bits (of 32) from port A of cell kernel_equivalence.$build/v2-asic-proof/equivalence.sv:5$mul$57 ($mul).
+Removed top 25 bits (of 32) from port Y of cell kernel_equivalence.$build/v2-asic-proof/equivalence.sv:5$mul$57 ($mul).
+Removed top 25 bits (of 32) from port A of cell kernel_equivalence.$build/v2-asic-proof/equivalence.sv:5$add$58 ($add).
+Removed top 31 bits (of 32) from port B of cell kernel_equivalence.$build/v2-asic-proof/equivalence.sv:5$add$58 ($add).
+Removed top 24 bits (of 32) from port Y of cell kernel_equivalence.$build/v2-asic-proof/equivalence.sv:5$add$58 ($add).
+Removed top 23 bits (of 32) from port B of cell kernel_equivalence.$build/v2-asic-proof/equivalence.sv:5$shiftx$59 ($shiftx).
+Removed top 20 bits (of 32) from port A of cell kernel_equivalence.$build/v2-asic-proof/equivalence.sv:9$eq$60 ($eq).
+Converting cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:136$add$145 ($add) from unsigned to signed.
+Removed top 1 bits (of 12) from port A of cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:136$add$145 ($add).
+Removed top 1 bits (of 12) from port B of cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:136$add$145 ($add).
+Converting cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:134$add$143 ($add) from unsigned to signed.
+Removed top 1 bits (of 11) from port A of cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:134$add$143 ($add).
+Removed top 1 bits (of 11) from port B of cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:134$add$143 ($add).
+Converting cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:121$add$135 ($add) from unsigned to signed.
+Removed top 1 bits (of 12) from port A of cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:121$add$135 ($add).
+Removed top 1 bits (of 12) from port B of cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:121$add$135 ($add).
+Converting cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:120$add$134 ($add) from unsigned to signed.
+Removed top 1 bits (of 11) from port A of cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:120$add$134 ($add).
+Removed top 1 bits (of 11) from port B of cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:120$add$134 ($add).
+Converting cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:119$add$133 ($add) from unsigned to signed.
+Removed top 1 bits (of 11) from port A of cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:119$add$133 ($add).
+Removed top 1 bits (of 11) from port B of cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:119$add$133 ($add).
+Converting cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:115$add$129 ($add) from unsigned to signed.
+Removed top 1 bits (of 10) from port A of cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:115$add$129 ($add).
+Removed top 2 bits (of 10) from port B of cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:115$add$129 ($add).
+Converting cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:106$add$125 ($add) from unsigned to signed.
+Removed top 1 bits (of 12) from port A of cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:106$add$125 ($add).
+Removed top 1 bits (of 12) from port B of cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:106$add$125 ($add).
+Converting cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:105$add$124 ($add) from unsigned to signed.
+Removed top 1 bits (of 11) from port A of cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:105$add$124 ($add).
+Removed top 1 bits (of 11) from port B of cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:105$add$124 ($add).
+Converting cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:104$add$123 ($add) from unsigned to signed.
+Removed top 1 bits (of 11) from port A of cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:104$add$123 ($add).
+Removed top 1 bits (of 11) from port B of cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:104$add$123 ($add).
+Converting cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:102$add$121 ($add) from unsigned to signed.
+Removed top 2 bits (of 10) from port A of cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:102$add$121 ($add).
+Removed top 1 bits (of 10) from port B of cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:102$add$121 ($add).
+Converting cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:101$add$120 ($add) from unsigned to signed.
+Removed top 1 bits (of 10) from port A of cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:101$add$120 ($add).
+Removed top 2 bits (of 10) from port B of cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:101$add$120 ($add).
+Converting cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:100$add$119 ($add) from unsigned to signed.
+Removed top 1 bits (of 10) from port A of cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:100$add$119 ($add).
+Removed top 1 bits (of 10) from port B of cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:100$add$119 ($add).
+Removed top 1 bits (of 9) from port A of cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:94$neg$116 ($neg).
+Removed top 1 bits (of 9) from port A of cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:92$neg$114 ($neg).
+Converting cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:91$add$113 ($add) from unsigned to signed.
+Removed top 1 bits (of 12) from port A of cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:91$add$113 ($add).
+Removed top 1 bits (of 12) from port B of cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:91$add$113 ($add).
+Converting cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:90$add$112 ($add) from unsigned to signed.
+Removed top 1 bits (of 11) from port A of cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:90$add$112 ($add).
+Removed top 1 bits (of 11) from port B of cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:90$add$112 ($add).
+Converting cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:89$add$111 ($add) from unsigned to signed.
+Removed top 1 bits (of 11) from port A of cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:89$add$111 ($add).
+Removed top 1 bits (of 11) from port B of cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:89$add$111 ($add).
+Converting cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:88$add$110 ($add) from unsigned to signed.
+Removed top 1 bits (of 10) from port A of cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:88$add$110 ($add).
+Removed top 1 bits (of 10) from port B of cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:88$add$110 ($add).
+Converting cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:87$add$109 ($add) from unsigned to signed.
+Removed top 1 bits (of 10) from port A of cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:87$add$109 ($add).
+Removed top 1 bits (of 10) from port B of cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:87$add$109 ($add).
+Removed top 1 bits (of 9) from port A of cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:84$neg$106 ($neg).
+Converting cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:76$add$102 ($add) from unsigned to signed.
+Removed top 1 bits (of 12) from port A of cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:76$add$102 ($add).
+Removed top 1 bits (of 12) from port B of cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:76$add$102 ($add).
+Converting cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:75$add$101 ($add) from unsigned to signed.
+Removed top 1 bits (of 11) from port A of cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:75$add$101 ($add).
+Removed top 1 bits (of 11) from port B of cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:75$add$101 ($add).
+Converting cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:74$add$100 ($add) from unsigned to signed.
+Removed top 1 bits (of 11) from port A of cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:74$add$100 ($add).
+Removed top 1 bits (of 11) from port B of cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:74$add$100 ($add).
+Converting cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:73$add$99 ($add) from unsigned to signed.
+Removed top 1 bits (of 10) from port A of cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:73$add$99 ($add).
+Removed top 2 bits (of 10) from port B of cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:73$add$99 ($add).
+Converting cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:71$add$97 ($add) from unsigned to signed.
+Removed top 2 bits (of 10) from port A of cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:71$add$97 ($add).
+Removed top 1 bits (of 10) from port B of cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:71$add$97 ($add).
+Converting cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:70$add$96 ($add) from unsigned to signed.
+Removed top 2 bits (of 10) from port A of cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:70$add$96 ($add).
+Removed top 1 bits (of 10) from port B of cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:70$add$96 ($add).
+Converting cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:61$add$92 ($add) from unsigned to signed.
+Removed top 1 bits (of 12) from port A of cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:61$add$92 ($add).
+Removed top 1 bits (of 12) from port B of cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:61$add$92 ($add).
+Converting cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:60$add$91 ($add) from unsigned to signed.
+Removed top 1 bits (of 11) from port A of cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:60$add$91 ($add).
+Removed top 1 bits (of 11) from port B of cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:60$add$91 ($add).
+Converting cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:59$add$90 ($add) from unsigned to signed.
+Removed top 1 bits (of 11) from port A of cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:59$add$90 ($add).
+Removed top 1 bits (of 11) from port B of cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:59$add$90 ($add).
+Converting cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:58$add$89 ($add) from unsigned to signed.
+Removed top 2 bits (of 10) from port A of cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:58$add$89 ($add).
+Removed top 2 bits (of 10) from port B of cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:58$add$89 ($add).
+Removed top 1 bits (of 10) from port Y of cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:58$add$89 ($add).
+Converting cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:57$add$88 ($add) from unsigned to signed.
+Removed top 2 bits (of 10) from port A of cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:57$add$88 ($add).
+Removed top 2 bits (of 10) from port B of cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:57$add$88 ($add).
+Removed top 1 bits (of 10) from port Y of cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:57$add$88 ($add).
+Converting cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:46$add$84 ($add) from unsigned to signed.
+Removed top 1 bits (of 12) from port A of cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:46$add$84 ($add).
+Removed top 1 bits (of 12) from port B of cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:46$add$84 ($add).
+Converting cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:45$add$83 ($add) from unsigned to signed.
+Removed top 1 bits (of 11) from port A of cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:45$add$83 ($add).
+Removed top 1 bits (of 11) from port B of cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:45$add$83 ($add).
+Converting cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:41$add$79 ($add) from unsigned to signed.
+Removed top 2 bits (of 10) from port A of cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:41$add$79 ($add).
+Removed top 2 bits (of 10) from port B of cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:41$add$79 ($add).
+Removed top 1 bits (of 10) from port Y of cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:41$add$79 ($add).
+Removed top 1 bits (of 9) from port A of cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:36$neg$75 ($neg).
+Removed top 1 bits (of 9) from port A of cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:33$neg$74 ($neg).
+Converting cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:31$add$73 ($add) from unsigned to signed.
+Removed top 1 bits (of 12) from port A of cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:31$add$73 ($add).
+Removed top 1 bits (of 12) from port B of cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:31$add$73 ($add).
+Converting cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:29$add$71 ($add) from unsigned to signed.
+Removed top 1 bits (of 11) from port A of cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:29$add$71 ($add).
+Removed top 1 bits (of 11) from port B of cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:29$add$71 ($add).
+Converting cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:26$add$68 ($add) from unsigned to signed.
+Removed top 1 bits (of 10) from port A of cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:26$add$68 ($add).
+Removed top 1 bits (of 10) from port B of cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:26$add$68 ($add).
+Converting cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:25$add$67 ($add) from unsigned to signed.
+Removed top 2 bits (of 10) from port A of cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:25$add$67 ($add).
+Removed top 2 bits (of 10) from port B of cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:25$add$67 ($add).
+Removed top 1 bits (of 10) from port Y of cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:25$add$67 ($add).
+Removed top 1 bits (of 9) from port A of cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:23$neg$66 ($neg).
+Removed top 1 bits (of 9) from port A of cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:22$neg$65 ($neg).
+Removed top 1 bits (of 9) from port A of cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:20$neg$64 ($neg).
+Removed top 20 bits (of 32) from port A of cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:202$neg$176 ($neg).
+Removed top 20 bits (of 32) from port A of cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:201$neg$175 ($neg).
+Converting cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:192$add$173 ($add) from unsigned to signed.
+Removed top 1 bits (of 12) from port A of cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:192$add$173 ($add).
+Removed top 1 bits (of 12) from port B of cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:192$add$173 ($add).
+Converting cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:191$add$172 ($add) from unsigned to signed.
+Removed top 1 bits (of 12) from port A of cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:191$add$172 ($add).
+Removed top 1 bits (of 12) from port B of cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:191$add$172 ($add).
+Converting cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:190$sub$171 ($sub) from unsigned to signed.
+Removed top 2 bits (of 11) from port A of cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:190$sub$171 ($sub).
+Removed top 2 bits (of 11) from port B of cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:190$sub$171 ($sub).
+Removed top 1 bits (of 11) from port Y of cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:190$sub$171 ($sub).
+Converting cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:189$sub$170 ($sub) from unsigned to signed.
+Removed top 1 bits (of 11) from port A of cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:189$sub$170 ($sub).
+Removed top 2 bits (of 11) from port B of cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:189$sub$170 ($sub).
+Converting cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:188$sub$169 ($sub) from unsigned to signed.
+Removed top 1 bits (of 12) from port A of cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:188$sub$169 ($sub).
+Removed top 1 bits (of 12) from port B of cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:188$sub$169 ($sub).
+Converting cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:187$add$168 ($add) from unsigned to signed.
+Removed top 2 bits (of 11) from port A of cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:187$add$168 ($add).
+Removed top 1 bits (of 11) from port B of cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:187$add$168 ($add).
+Converting cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:186$sub$167 ($sub) from unsigned to signed.
+Removed top 1 bits (of 12) from port A of cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:186$sub$167 ($sub).
+Removed top 1 bits (of 12) from port B of cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:186$sub$167 ($sub).
+Converting cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:184$add$165 ($add) from unsigned to signed.
+Removed top 1 bits (of 12) from port A of cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:184$add$165 ($add).
+Removed top 1 bits (of 12) from port B of cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:184$add$165 ($add).
+Converting cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:183$sub$164 ($sub) from unsigned to signed.
+Removed top 2 bits (of 11) from port A of cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:183$sub$164 ($sub).
+Removed top 1 bits (of 11) from port B of cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:183$sub$164 ($sub).
+Converting cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:182$add$163 ($add) from unsigned to signed.
+Removed top 1 bits (of 11) from port A of cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:182$add$163 ($add).
+Removed top 1 bits (of 11) from port B of cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:182$add$163 ($add).
+Converting cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:181$sub$162 ($sub) from unsigned to signed.
+Removed top 2 bits (of 10) from port A of cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:181$sub$162 ($sub).
+Removed top 2 bits (of 10) from port B of cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:181$sub$162 ($sub).
+Removed top 1 bits (of 10) from port Y of cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:181$sub$162 ($sub).
+Converting cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:180$add$161 ($add) from unsigned to signed.
+Removed top 1 bits (of 12) from port A of cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:180$add$161 ($add).
+Removed top 1 bits (of 12) from port B of cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:180$add$161 ($add).
+Converting cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:177$sub$158 ($sub) from unsigned to signed.
+Removed top 1 bits (of 12) from port A of cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:177$sub$158 ($sub).
+Removed top 1 bits (of 12) from port B of cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:177$sub$158 ($sub).
+Converting cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:176$add$157 ($add) from unsigned to signed.
+Removed top 2 bits (of 11) from port A of cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:176$add$157 ($add).
+Removed top 1 bits (of 11) from port B of cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:176$add$157 ($add).
+Converting cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:174$add$155 ($add) from unsigned to signed.
+Removed top 1 bits (of 11) from port A of cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:174$add$155 ($add).
+Removed top 2 bits (of 11) from port B of cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:174$add$155 ($add).
+Converting cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:173$sub$154 ($sub) from unsigned to signed.
+Removed top 2 bits (of 10) from port A of cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:173$sub$154 ($sub).
+Removed top 2 bits (of 10) from port B of cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:173$sub$154 ($sub).
+Removed top 1 bits (of 10) from port Y of cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:173$sub$154 ($sub).
+Converting cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:172$add$153 ($add) from unsigned to signed.
+Removed top 1 bits (of 12) from port A of cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:172$add$153 ($add).
+Removed top 1 bits (of 12) from port B of cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:172$add$153 ($add).
+Converting cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:171$sub$152 ($sub) from unsigned to signed.
+Removed top 1 bits (of 11) from port A of cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:171$sub$152 ($sub).
+Removed top 1 bits (of 11) from port B of cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:171$sub$152 ($sub).
+Converting cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:170$sub$151 ($sub) from unsigned to signed.
+Removed top 2 bits (of 10) from port A of cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:170$sub$151 ($sub).
+Removed top 2 bits (of 10) from port B of cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:170$sub$151 ($sub).
+Removed top 1 bits (of 10) from port Y of cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:170$sub$151 ($sub).
+Converting cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:167$sub$150 ($sub) from unsigned to signed.
+Removed top 2 bits (of 10) from port A of cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:167$sub$150 ($sub).
+Removed top 2 bits (of 10) from port B of cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:167$sub$150 ($sub).
+Removed top 1 bits (of 10) from port Y of cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:167$sub$150 ($sub).
+Converting cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:164$sub$149 ($sub) from unsigned to signed.
+Removed top 2 bits (of 11) from port A of cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:164$sub$149 ($sub).
+Removed top 2 bits (of 11) from port B of cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:164$sub$149 ($sub).
+Removed top 1 bits (of 11) from port Y of cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:164$sub$149 ($sub).
+Removed top 2 bits (of 3) from port B of cell kernel_equivalence.$flatten\shared.$procmux$239_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell kernel_equivalence.$flatten\shared.$procmux$238_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell kernel_equivalence.$flatten\shared.$procmux$237_CMP0 ($eq).
+Removed top 1 bits (of 10) from port B of cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:120$add$134 ($add).
+Removed top 1 bits (of 10) from port B of cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:119$add$133 ($add).
+Removed top 1 bits (of 10) from port A of cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:89$add$111 ($add).
+Removed top 1 bits (of 10) from port B of cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:89$add$111 ($add).
+Removed top 1 bits (of 11) from port Y of cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:89$add$111 ($add).
+Removed top 1 bits (of 10) from port A of cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:75$add$101 ($add).
+Removed top 1 bits (of 10) from port A of cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:60$add$91 ($add).
+Removed top 1 bits (of 10) from port B of cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:60$add$91 ($add).
+Removed top 1 bits (of 11) from port Y of cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:60$add$91 ($add).
+Removed top 1 bits (of 10) from port B of cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:59$add$90 ($add).
+Removed top 1 bits (of 10) from port A of cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:29$add$71 ($add).
+Removed top 1 bits (of 11) from port B of cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:192$add$173 ($add).
+Removed top 1 bits (of 11) from port B of cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:191$add$172 ($add).
+Removed top 1 bits (of 10) from port A of cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:189$sub$170 ($sub).
+Removed top 1 bits (of 11) from port Y of cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:189$sub$170 ($sub).
+Removed top 1 bits (of 10) from port B of cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:187$add$168 ($add).
+Removed top 1 bits (of 11) from port Y of cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:187$add$168 ($add).
+Removed top 1 bits (of 11) from port A of cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:186$sub$167 ($sub).
+Removed top 1 bits (of 11) from port B of cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:186$sub$167 ($sub).
+Removed top 1 bits (of 12) from port Y of cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:186$sub$167 ($sub).
+Removed top 1 bits (of 10) from port B of cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:183$sub$164 ($sub).
+Removed top 1 bits (of 11) from port Y of cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:183$sub$164 ($sub).
+Removed top 1 bits (of 10) from port A of cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:182$add$163 ($add).
+Removed top 1 bits (of 10) from port B of cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:182$add$163 ($add).
+Removed top 1 bits (of 11) from port Y of cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:182$add$163 ($add).
+Removed top 1 bits (of 11) from port B of cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:180$add$161 ($add).
+Removed top 1 bits (of 10) from port B of cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:176$add$157 ($add).
+Removed top 1 bits (of 11) from port Y of cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:176$add$157 ($add).
+Removed top 1 bits (of 10) from port A of cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:174$add$155 ($add).
+Removed top 1 bits (of 11) from port Y of cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:174$add$155 ($add).
+Removed top 1 bits (of 11) from port A of cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:172$add$153 ($add).
+Removed top 1 bits (of 10) from port A of cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:171$sub$152 ($sub).
+Removed top 1 bits (of 10) from port B of cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:171$sub$152 ($sub).
+Removed top 1 bits (of 11) from port Y of cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:171$sub$152 ($sub).
+Removed top 1 bits (of 11) from port B of cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:136$add$145 ($add).
+Removed top 1 bits (of 11) from port A of cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:91$add$113 ($add).
+Removed top 1 bits (of 11) from port B of cell kernel_equivalence.$flatten\direct.$build/v2-asic-proof/equivalence.sv:61$add$92 ($add).
+Removed top 1 bits (of 11) from port A of cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:192$add$173 ($add).
+Removed top 1 bits (of 12) from port Y of cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:192$add$173 ($add).
+Removed top 1 bits (of 11) from port A of cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:191$add$172 ($add).
+Removed top 1 bits (of 12) from port Y of cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:191$add$172 ($add).
+Removed top 1 bits (of 11) from port A of cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:180$add$161 ($add).
+Removed top 1 bits (of 12) from port Y of cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:180$add$161 ($add).
+Removed top 1 bits (of 11) from port B of cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:172$add$153 ($add).
+Removed top 1 bits (of 12) from port Y of cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:172$add$153 ($add).
+Removed top 1 bits (of 11) from port A of cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:188$sub$169 ($sub).
+Removed top 1 bits (of 11) from port B of cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:188$sub$169 ($sub).
+Removed top 1 bits (of 12) from port Y of cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:188$sub$169 ($sub).
+Removed top 1 bits (of 11) from port A of cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:177$sub$158 ($sub).
+Removed top 1 bits (of 11) from port B of cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:177$sub$158 ($sub).
+Removed top 1 bits (of 12) from port Y of cell kernel_equivalence.$flatten\shared.$build/v2-asic-proof/equivalence.sv:177$sub$158 ($sub).
+Removed top 24 bits (of 32) from wire kernel_equivalence.$build/v2-asic-proof/equivalence.sv:5$add$58_Y.
+Removed top 25 bits (of 32) from wire kernel_equivalence.$build/v2-asic-proof/equivalence.sv:5$mul$57_Y.
+
+3.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \kernel_equivalence..
+Removed 0 unused cells and 2 unused wires.
+<suppressed ~1 debug messages>
+
+3.12. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+3.13. Executing OPT pass (performing simple optimizations).
+
+3.13.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module kernel_equivalence.
+
+3.13.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\kernel_equivalence'.
+Computing hashes of 108 cells of `\kernel_equivalence'.
+Finding duplicate cells in `\kernel_equivalence'.
+Removed a total of 0 cells.
+
+3.13.3. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \kernel_equivalence..
+
+3.13.4. Finished fast OPT passes.
+
+3.14. Executing SORT pass.
+
+3.15. Printing statistics.
+
+=== kernel_equivalence ===
+
+        +----------Local Count, excluding submodules.
+        |
+      217 wires
+     2611 wire bits
+      195 public wires
+     2377 public wire bits
+        3 ports
+       68 port bits
+      108 cells
+       52   $add
+        9   $eq
+        1   $logic_and
+        1   $logic_not
+        1   $mul
+        8   $mux
+       18   $neg
+        2   $pmux
+        3   $scopeinfo
+        1   $shiftx
+       12   $sub
+
+3.16. Executing CHECK pass (checking for obvious problems).
+Checking module kernel_equivalence...
+Found and reported 0 problems.
+
+4. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up SAT problem:
+Final constraint equation: { } = { }
+Import def constraint for this timestep: \row
+Import def constraint for this timestep: \x
+Imported 108 cells to SAT database.
+Import proof-constraint: \good = 1'1
+Final proof equation: \good = 1'1
+
+Solving problem with 26571 variables and 73254 clauses..
+SAT proof finished - no model found: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$
+                 /$$__  $$    | $$_____/    | $$__  $$
+                | $$  \ $$    | $$          | $$  \ $$
+                | $$  | $$    | $$$$$       | $$  | $$
+                | $$  | $$    | $$__/       | $$  | $$
+                | $$/$$ $$    | $$          | $$  | $$
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/
+
+End of script. Logfile hash: d78820f677, time: 24.68s, user: 24.14s, system: 0.09s, MEM: 60.63 MB peak
+Yosys 0.71+140 (git sha1 0aea618d4, Release, Clang /usr/bin/clang++ 21.1.8)
+Time spent: 99% 1x sat (24 sec), 0% 3x read_verilog (0 sec), ...
