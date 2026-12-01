@@ -1,5 +1,7 @@
 # SiliconLM
 
+[![SiliconLM verification](https://github.com/JoelObinnaEze/siliconlm/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/JoelObinnaEze/siliconlm/actions/workflows/ci.yml)
+
 SiliconLM runs a trained byte-level transformer end to end on a Sipeed Tang
 Nano 20K. It includes the training and quantization pipeline, a deterministic
 model compiler, synthesizable SystemVerilog, and a UART host.
@@ -10,7 +12,8 @@ from 113.5 to 172.2 generated tokens/s including prefill, using the same 24
 block RAMs. It improved end-to-end UART throughput from 94.5 to 135.1 tokens/s.
 
 [Engineering walkthrough](docs/walkthrough.md) ·
-[Benchmarks and raw measurements](docs/benchmarks.md)
+[Benchmarks and raw measurements](docs/benchmarks.md) ·
+[Try it without hardware](#try-the-trained-model-without-hardware)
 
 ![Live Tang Nano 20K request. The FPGA continues REP:cebcebceb> with cebceb and returns its cycle and memory counters.](results/board-demo.gif)
 
@@ -52,15 +55,42 @@ flowchart LR
     Signs[ROM, fixed rows, or SDRAM] --> Step
 ```
 
-## Build and test
+## Try the trained model without hardware
 
 Use Linux or WSL with GNU Make, a C++ compiler, [uv](https://docs.astral.sh/uv/),
 and the [OSS CAD Suite 2026-11-30](https://github.com/YosysHQ/oss-cad-suite-build/releases/tag/2026-11-30).
-Source the suite's `environment` file before running the Verilator and Gowin
-builds. Python-only tests use the pinned test packages.
+Source the suite's `environment` file, then run this from the repository root.
+The release includes the same trained integer model that scored 117/130 on
+the board. Verilator runs the project’s SystemVerilog and UART protocol.
 
 ```bash
 make setup
+bundle=siliconlm-nano64-resident-16x4
+release=https://github.com/JoelObinnaEze/siliconlm/releases/download/v1.0.0
+mkdir -p build/release
+(
+  set -e
+  cd build/release
+  curl -fsSLO "$release/$bundle.tar.gz"
+  curl -fsSLO "$release/$bundle.tar.gz.sha256"
+  sha256sum -c "$bundle.tar.gz.sha256"
+  tar -xzf "$bundle.tar.gz"
+)
+model="$PWD/build/release/$bundle"
+make sim-transport MODEL_DIR="$model"
+PYTHONPATH=src .venv/bin/python -m siliconlm.host \
+  --simulate "$model/obj_protocol/Vsim_protocol_top" \
+  --expected-model 5197b9f80e1a1697 generate --prompt 'REP:cebcebceb>' --count 6
+```
+
+The model returns `cebceb`, followed by its cycle and memory counters.
+[Release and model provenance](https://github.com/JoelObinnaEze/siliconlm/releases/tag/v1.0.0)
+
+## Build and test
+
+The test suite generates deterministic fixtures from scratch.
+
+```bash
 make doctor
 make test
 make test-full
@@ -84,17 +114,6 @@ exported artifact, so a WSL build can use a checkpoint exported from Windows.
 Simulation and tool probes default to seed-42 test fixtures. When the default
 checkpoint is absent, FPGA builds also use a fixture and label it in the
 manifest. The benchmark used an explicitly exported trained checkpoint.
-
-For a simulator demo, point `MODEL_DIR` at the exported artifact. The binary
-printed by `make sim-transport` runs the actual Verilated inference engine.
-
-```bash
-make sim-transport MODEL_DIR="$MODEL_DIR"
-PYTHONPATH=src .venv/bin/python -m siliconlm.host \
-  --simulate "$MODEL_DIR/obj_protocol/Vsim_protocol_top" \
-  generate --prompt 'ALT:ABAB>' --count 6
-make benchmark PROFILE=nano64 BACKEND=resident MODEL_DIR="$MODEL_DIR" TRANSPORT=rtl-sim
-```
 
 ## Board demo
 
