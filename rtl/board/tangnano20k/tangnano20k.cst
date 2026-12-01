@@ -1,0 +1,11 @@
+// Positions and voltage from Sipeed's uart and blink_led examples.
+IO_LOC "clk" 4;
+IO_LOC "reset_button" 88;
+IO_LOC "uart_rx_pin" 70;
+IO_LOC "uart_tx_pin" 69;
+IO_LOC "led" 15;
+IO_PORT "clk" IO_TYPE=LVCMOS33 PULL_MODE=NONE;
+IO_PORT "reset_button" IO_TYPE=LVCMOS33 PULL_MODE=NONE;
+IO_PORT "uart_rx_pin" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+IO_PORT "uart_tx_pin" IO_TYPE=LVCMOS33 PULL_MODE=NONE;
+IO_PORT "led" IO_TYPE=LVCMOS33 PULL_MODE=UP DRIVE=8;
