@@ -81,13 +81,26 @@ def serialize(examples):
                    for item in examples).encode()
 
 
-def write_dataset(output, seed, task="sequences"):
+def write_dataset(output, seed, task="sequences", *, augment_diagnostic_lengths=False):
     if task == "sequences":
+        if augment_diagnostic_lengths:
+            raise ValueError("length augmentation requires a diagnostic dataset")
         splits = make_splits(seed)
     elif task in ("diagnostics", "diagnostics-safe"):
         splits = diagnostic_splits(seed, safe=task == "diagnostics-safe")
     else:
         raise ValueError(f"unknown dataset task {task}")
+    if augment_diagnostic_lengths:
+        rng = random.Random(seed)
+        locations = sorted({row.instance for row in splits["train"]})
+        variants = {}
+        for bank, digit in locations:
+            prefix, tail = rng.randrange(10), rng.randrange(100)
+            short = f"{bank}{prefix}{digit}"
+            variants[bank + digit] = (short, f"{short}{tail:02d}")
+        extra = [Example(row.task, address, f"{row.task}:{address}>", row.completion)
+                 for row in splits["train"] for address in variants[row.instance]]
+        splits["train"].extend(extra)
     output.mkdir(parents=True, exist_ok=True)
     details = {}
     for name, examples in splits.items():
@@ -100,6 +113,8 @@ def write_dataset(output, seed, task="sequences"):
                     sha256=sha256(b"".join(serialize(splits[name]) for name in SPLITS)).hexdigest())
     if task != "sequences":
         metadata["task"] = task
+    if augment_diagnostic_lengths:
+        metadata["train_augmented_address_lengths"] = [3, 5]
     (output / "metadata.json").write_bytes(json.dumps(metadata, indent=2, sort_keys=True).encode() + b"\n")
     return metadata
 

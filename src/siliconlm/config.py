@@ -70,4 +70,6 @@ PROFILES = {
     "hardwired8": Profile("hardwired8", 1, 8, 1, 16, 16, len(DIAGNOSTIC_ALPHABET), DIAGNOSTIC_ALPHABET),
     "hardwired16": Profile("hardwired16", 1, 16, 2, 32, 16, len(DIAGNOSTIC_ALPHABET), DIAGNOSTIC_ALPHABET),
     "hardwired32": Profile("hardwired32", 1, 32, 4, 64, 16, len(DIAGNOSTIC_ALPHABET), DIAGNOSTIC_ALPHABET),
+    "hardwired32h2": Profile("hardwired32h2", 1, 32, 2, 64, 16, len(DIAGNOSTIC_ALPHABET), DIAGNOSTIC_ALPHABET),
+    "hardwired64": Profile("hardwired64", 1, 64, 8, 128, 16, len(DIAGNOSTIC_ALPHABET), DIAGNOSTIC_ALPHABET),
 }

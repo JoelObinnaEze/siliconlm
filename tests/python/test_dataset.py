@@ -36,3 +36,24 @@ def test_diagnostics_hold_out_entire_locations_and_change_the_learned_policy():
             assert len(p.encode(b.prompt + b.completion)) <= p.context
     assert any(a.completion != b.completion for a, b in zip(normal["test"], safe["test"], strict=True))
     assert bytes(map(p.display_byte, p.encode("BUS:A0>SCAN"))) == b"BUS:A0>SCAN"
+
+
+def test_diagnostic_augmentation_preserves_eval_bytes_and_train_ownership(tmp_path):
+    baseline = tmp_path / "baseline"
+    augmented = tmp_path / "augmented"
+    original = write_dataset(baseline, 42, "diagnostics")
+    experiment = write_dataset(augmented, 42, "diagnostics", augment_diagnostic_lengths=True)
+    assert experiment == write_dataset(augmented, 42, "diagnostics", augment_diagnostic_lengths=True)
+    for split in ("validation", "test", "extrapolation"):
+        assert (baseline / f"{split}.jsonl").read_bytes() == (augmented / f"{split}.jsonl").read_bytes()
+        assert original["splits"][split] == experiment["splits"][split]
+    train = read_split(baseline, "train")
+    mixed = read_split(augmented, "train")
+    assert mixed[:len(train)] == train
+    labels = {(row.task, row.instance): row.completion for row in train}
+    assert len({row.prompt for row in mixed}) == len(mixed) == 960
+    for row in mixed[len(train):]:
+        assert len(row.instance) in (3, 5)
+        owner = row.instance[0] + row.instance[2]
+        assert row.completion == labels[row.task, owner]
+        assert len(row.prompt + row.completion) <= PROFILES["hardwired32"].context

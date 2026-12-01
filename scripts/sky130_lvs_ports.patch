@@ -1,0 +1,44 @@
+--- sky130hd.lylvs
++++ sky130hd-strict.lylvs
+@@ -206,0 +207,2 @@
++connect(MET2, MET2PIN)
++connect(MET2PIN, MET2TXT)
+@@ -207,0 +210,2 @@
++connect(MET3, MET3PIN)
++connect(MET3PIN, MET3TXT)
+@@ -209,0 +214,2 @@
++connect(MET5, MET5PIN)
++connect(MET5PIN, MET5TXT)
+@@ -483 +489,24 @@
+-  c.join_nets(n_vnb, n_vss) if n_vnb &amp;&amp; n_vss &amp;&amp; n_vnb.name != n_vss.name
++  if n_vnb &amp;&amp; n_vss &amp;&amp; n_vnb != n_vss
++    names = [n_vss.name, n_vnb.name].flat_map { |name| name.split(",") }.uniq.sort
++    raise "unexpected substrate/ground alias: #{names}" unless names == ["VNB", "VSS"]
++    c.join_nets(n_vss, n_vnb)
++    n_vss.name = "VSS"
++  end
++end
++
++# Record declared ports before KLayout purges floating schematic pins.
++top = schematic.circuit_by_name($top_cell.upcase)
++declared_ports = top.each_pin.map { |pin| pin.name }.sort
++layout_top = netlist.circuit_by_name($top_cell)
++# The fixed kernels keep the unused sign-input footprint for matched experiments.
++# Inspect isolated labeled pads before KLayout drops their passive nets.
++passive_sign_ports = []
++if $kernel_mode == "direct" || $kernel_mode == "shared"
++  passive_sign_ports = (0...64).map { |index| "SIGNS[#{index}]" }.sort
++  passive_sign_ports.each do |name|
++    schematic_net = top.net_by_name(name)
++    layout_net = layout_top.net_by_name(name.downcase)
++    unless schematic_net &amp;&amp; layout_net &amp;&amp; schematic_net.is_passive? &amp;&amp; layout_net.is_passive?
++      raise "expected isolated sign input on both sides: #{name}"
++    end
++  end
+@@ -566 +595,5 @@
+-if ! compare
++matched = compare
++remaining_ports = top.each_pin.map { |pin| pin.name }.sort
++ports_intact = declared_ports - passive_sign_ports == remaining_ports
++puts "Top port count: #{declared_ports.size} declared, #{remaining_ports.size} connected, #{passive_sign_ports.size} checked isolated."
++if ! (matched &amp;&amp; ports_intact &amp;&amp; flag_missing_ports)
