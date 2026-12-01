@@ -12,11 +12,12 @@ to a separately provisioned backend.
 
 `token_step` owns embedding, normalization, linear projection, residuals
 and the tied logits scan. Its state machine shares those stages across
-layers. The separate `attention` module streams K/V bytes, stores scores and
-weights for one head and performs rounded value sums. Binary dot consumes
-eight activations per sign byte. Attention and the output projection consume
-one byte per memory read. Norm and attention use separate iterative math
-instances, which both run only during their owning stage.
+layers. The separate `attention` module streams K/V data, stores scores and
+weights for one head and performs rounded value sums. The baseline binary
+dot consumes eight activations per sign byte. Wider builds consume two sign
+bytes per read and bank or pack storage to issue several QK and output head
+products per cycle. Value accumulation retains scalar reads. Norm and
+attention use separate iterative math instances that run during their stages.
 
 The main hybrid replaces layer 0 Q rows 0–3. It reads the same activation
 and scale values as resident. The compiler removes those four packed rows
@@ -24,8 +25,8 @@ and translates later sign addresses. The fixed tile has activation and row
 selection only, and the netlist maps its adder trees to logic.
 
 The external controller uses four 32-bit beats per transaction and holds
-one 16-byte sign line. Reuse requires sequential byte access within that
-line. The token boundary returns to address zero and forces a new fetch.
+one 16-byte sign line. Reuse requires sequential byte or paired-byte access
+within that line. The token boundary returns to address zero and forces a new fetch.
 Refresh and provisioning run independently from the inference counters.
 Together the three designs isolate the benefit of removing off-fabric
 traffic from the separate area cost of compiling signs into logic. In an

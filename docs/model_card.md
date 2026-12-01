@@ -23,12 +23,31 @@ checkpoints separately with `make eval`.
 |---|---:|---:|---:|
 | Initial run, 130 examples | 77.7% | 79.2% | 79.2% |
 | Extended run, 130 examples | 89.2% | 88.5% | 88.5% |
+| Completion-only run, 130 examples | 90.0% | 90.0% | 90.0% |
 
-The first run used the standard 20-epoch cap per phase. The separate
-extended run used `--epochs 60 --patience 8` with the same split and
-arithmetic contract. Its result remains below 90%. The initial benchmark
-checkpoint remains fixed for all three hardware comparisons. Extrapolation
-and per-task scores, failure examples, teacher-forced accuracy and byte
-perplexity are in [results](../results). The readme's model IDs apply to
-exported quantized bytes. Initial checkpoint SHA-256 is
+The first run used the standard 20-epoch cap per phase. The extended and
+completion-only runs used the same `--epochs 60 --patience 8` settings, split
+and arithmetic contract. `--completion-only` keeps prompt bytes as context and
+excludes the loss for predicting prompt bytes in both training phases. It met
+the 90% target with 117/130 exact predictions on each of the validation and
+test splits. On the extrapolation split, the deployment model achieved 1/126
+exact and 473/756 bytes correct. Those prompts use motif endings held out
+from training. [Completion-only metrics and failure examples](../results/quality-nano64-completion.json)
+· [Training configuration](../results/nano64-completion-training.json)
+
+The 16/4 resident image (model `5197b9f80e1a1697`, build
+`b2f1fa27e7f1ce2b`) matched the integer reference on all 130 test prompts
+on the Tang Nano 20K. Its board output matched the task completion in 117
+of those cases. [Physical held-out run](../results/board-completion-heldout.json)
+· [Post-route evidence](../results/raw/nano64-completion-resident-16x4/)
+
+The hardware throughput comparison holds the initial checkpoint fixed.
+The benchmark checkpoint SHA-256 is
 `cecde07218d0f3aed64949453e79a867ea8f8a308ba88df41d2d75a1bd147fcc`.
+
+```bash
+PYTHONPATH=src python -m siliconlm.train --profile nano64 \
+  --output checkpoints/nano64-completion --epochs 60 --patience 8 --completion-only
+PYTHONPATH=src python -m siliconlm.evaluate --profile nano64 \
+  --checkpoints checkpoints/nano64-completion --output results/quality-nano64-completion.json
+```

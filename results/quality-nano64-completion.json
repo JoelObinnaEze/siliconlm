@@ -1,0 +1,1713 @@
+{
+  "limit_per_split": null,
+  "models": {
+    "4gram": {
+      "extrapolation": {
+        "byte_perplexity": null,
+        "continuation": {
+          "CPY": {
+            "byte_accuracy": 0.047619047619047616,
+            "bytes": 252,
+            "exact": 0,
+            "exact_match": 0.0,
+            "examples": 42,
+            "matches": 12
+          },
+          "REP": {
+            "byte_accuracy": 0.047619047619047616,
+            "bytes": 504,
+            "exact": 0,
+            "exact_match": 0.0,
+            "examples": 84,
+            "matches": 24
+          },
+          "all": {
+            "byte_accuracy": 0.047619047619047616,
+            "bytes": 756,
+            "exact": 0,
+            "exact_match": 0.0,
+            "examples": 126,
+            "matches": 36
+          }
+        },
+        "failures": [
+          {
+            "actual": "686561686561",
+            "expected": "656668656668",
+            "prompt": "CPY:efh>"
+          },
+          {
+            "actual": "686561686561",
+            "expected": "616468616468",
+            "prompt": "CPY:adh>"
+          },
+          {
+            "actual": "686561686561",
+            "expected": "636268636268",
+            "prompt": "REP:cbhcbh>"
+          },
+          {
+            "actual": "686561686561",
+            "expected": "666568666568",
+            "prompt": "REP:fehfeh>"
+          },
+          {
+            "actual": "686561686561",
+            "expected": "646568646568",
+            "prompt": "CPY:deh>"
+          },
+          {
+            "actual": "686561686561",
+            "expected": "626368626368",
+            "prompt": "REP:bchbchbch>"
+          },
+          {
+            "actual": "686561686561",
+            "expected": "626468626468",
+            "prompt": "REP:bdhbdh>"
+          },
+          {
+            "actual": "686561686561",
+            "expected": "646168646168",
+            "prompt": "CPY:dah>"
+          }
+        ],
+        "loss": null,
+        "teacher_forced_accuracy": null
+      },
+      "test": {
+        "byte_perplexity": null,
+        "continuation": {
+          "ALT": {
+            "byte_accuracy": 0.5,
+            "bytes": 162,
+            "exact": 0,
+            "exact_match": 0.0,
+            "examples": 27,
+            "matches": 81
+          },
+          "CPY": {
+            "byte_accuracy": 0.9540229885057471,
+            "bytes": 174,
+            "exact": 25,
+            "exact_match": 0.8620689655172413,
+            "examples": 29,
+            "matches": 166
+          },
+          "DN": {
+            "byte_accuracy": 1.0,
+            "bytes": 48,
+            "exact": 8,
+            "exact_match": 1.0,
+            "examples": 8,
+            "matches": 48
+          },
+          "REP": {
+            "byte_accuracy": 0.9080459770114943,
+            "bytes": 348,
+            "exact": 38,
+            "exact_match": 0.6551724137931034,
+            "examples": 58,
+            "matches": 316
+          },
+          "UP": {
+            "byte_accuracy": 1.0,
+            "bytes": 48,
+            "exact": 8,
+            "exact_match": 1.0,
+            "examples": 8,
+            "matches": 48
+          },
+          "all": {
+            "byte_accuracy": 0.8448717948717949,
+            "bytes": 780,
+            "exact": 79,
+            "exact_match": 0.6076923076923076,
+            "examples": 130,
+            "matches": 659
+          }
+        },
+        "failures": [
+          {
+            "actual": "424542454245",
+            "expected": "414541454145",
+            "prompt": "ALT:AEAE>"
+          },
+          {
+            "actual": "68626368623e",
+            "expected": "686263686263",
+            "prompt": "REP:hbchbchbc>"
+          },
+          {
+            "actual": "616267616267",
+            "expected": "686267686267",
+            "prompt": "CPY:hbg>"
+          },
+          {
+            "actual": "646261646261",
+            "expected": "656261656261",
+            "prompt": "REP:ebaebaeba>"
+          },
+          {
+            "actual": "414341434143",
+            "expected": "464346434643",
+            "prompt": "ALT:FCFC>"
+          },
+          {
+            "actual": "666463666463",
+            "expected": "626463626463",
+            "prompt": "CPY:bdc>"
+          },
+          {
+            "actual": "626561626561",
+            "expected": "646561646561",
+            "prompt": "REP:deadeadea>"
+          },
+          {
+            "actual": "414941494149",
+            "expected": "424942494249",
+            "prompt": "ALT:BIBIBI>"
+          }
+        ],
+        "loss": null,
+        "teacher_forced_accuracy": null
+      },
+      "train": {
+        "byte_perplexity": null,
+        "continuation": {
+          "ALT": {
+            "byte_accuracy": 1.0,
+            "bytes": 1296,
+            "exact": 216,
+            "exact_match": 1.0,
+            "examples": 216,
+            "matches": 1296
+          },
+          "CPY": {
+            "byte_accuracy": 0.9865819209039548,
+            "bytes": 1416,
+            "exact": 223,
+            "exact_match": 0.9449152542372882,
+            "examples": 236,
+            "matches": 1397
+          },
+          "DN": {
+            "byte_accuracy": 1.0,
+            "bytes": 384,
+            "exact": 64,
+            "exact_match": 1.0,
+            "examples": 64,
+            "matches": 384
+          },
+          "REP": {
+            "byte_accuracy": 1.0,
+            "bytes": 2832,
+            "exact": 472,
+            "exact_match": 1.0,
+            "examples": 472,
+            "matches": 2832
+          },
+          "UP": {
+            "byte_accuracy": 1.0,
+            "bytes": 384,
+            "exact": 64,
+            "exact_match": 1.0,
+            "examples": 64,
+            "matches": 384
+          },
+          "all": {
+            "byte_accuracy": 0.9969898605830165,
+            "bytes": 6312,
+            "exact": 1039,
+            "exact_match": 0.9876425855513308,
+            "examples": 1052,
+            "matches": 6293
+          }
+        },
+        "failures": [
+          {
+            "actual": "68666268663e",
+            "expected": "686662686662",
+            "prompt": "CPY:hfb>"
+          },
+          {
+            "actual": "68626368623e",
+            "expected": "686263686263",
+            "prompt": "CPY:hbc>"
+          },
+          {
+            "actual": "68676268673e",
+            "expected": "686762686762",
+            "prompt": "CPY:hgb>"
+          },
+          {
+            "actual": "626165623e61",
+            "expected": "626165626165",
+            "prompt": "CPY:bae>"
+          },
+          {
+            "actual": "68616468613e",
+            "expected": "686164686164",
+            "prompt": "CPY:had>"
+          },
+          {
+            "actual": "636867633e68",
+            "expected": "636867636867",
+            "prompt": "CPY:chg>"
+          },
+          {
+            "actual": "646862643e68",
+            "expected": "646862646862",
+            "prompt": "CPY:dhb>"
+          },
+          {
+            "actual": "636866633e68",
+            "expected": "636866636866",
+            "prompt": "CPY:chf>"
+          }
+        ],
+        "loss": null,
+        "teacher_forced_accuracy": null
+      },
+      "validation": {
+        "byte_perplexity": null,
+        "continuation": {
+          "ALT": {
+            "byte_accuracy": 0.5,
+            "bytes": 162,
+            "exact": 0,
+            "exact_match": 0.0,
+            "examples": 27,
+            "matches": 81
+          },
+          "CPY": {
+            "byte_accuracy": 0.9540229885057471,
+            "bytes": 174,
+            "exact": 25,
+            "exact_match": 0.8620689655172413,
+            "examples": 29,
+            "matches": 166
+          },
+          "DN": {
+            "byte_accuracy": 1.0,
+            "bytes": 48,
+            "exact": 8,
+            "exact_match": 1.0,
+            "examples": 8,
+            "matches": 48
+          },
+          "REP": {
+            "byte_accuracy": 0.8908045977011494,
+            "bytes": 348,
+            "exact": 36,
+            "exact_match": 0.6206896551724138,
+            "examples": 58,
+            "matches": 310
+          },
+          "UP": {
+            "byte_accuracy": 1.0,
+            "bytes": 48,
+            "exact": 8,
+            "exact_match": 1.0,
+            "examples": 8,
+            "matches": 48
+          },
+          "all": {
+            "byte_accuracy": 0.8371794871794872,
+            "bytes": 780,
+            "exact": 77,
+            "exact_match": 0.5923076923076923,
+            "examples": 130,
+            "matches": 653
+          }
+        },
+        "failures": [
+          {
+            "actual": "414941494149",
+            "expected": "444944494449",
+            "prompt": "ALT:DIDIDI>"
+          },
+          {
+            "actual": "414a414a414a",
+            "expected": "434a434a434a",
+            "prompt": "ALT:CJCJCJCJ>"
+          },
+          {
+            "actual": "414a414a414a",
+            "expected": "434a434a434a",
+            "prompt": "ALT:CJCJ>"
+          },
+          {
+            "actual": "414741474147",
+            "expected": "454745474547",
+            "prompt": "ALT:EGEG>"
+          },
+          {
+            "actual": "414841484148",
+            "expected": "4a484a484a48",
+            "prompt": "ALT:JHJHJH>"
+          },
+          {
+            "actual": "414941494149",
+            "expected": "4a494a494a49",
+            "prompt": "ALT:JIJI>"
+          },
+          {
+            "actual": "434143414341",
+            "expected": "484148414841",
+            "prompt": "ALT:HAHAHA>"
+          },
+          {
+            "actual": "414a414a414a",
+            "expected": "434a434a434a",
+            "prompt": "ALT:CJCJCJ>"
+          }
+        ],
+        "loss": null,
+        "teacher_forced_accuracy": null
+      }
+    },
+    "binary": {
+      "extrapolation": {
+        "byte_perplexity": 511.57076372726686,
+        "continuation": {
+          "CPY": {
+            "byte_accuracy": 0.6984126984126984,
+            "bytes": 252,
+            "exact": 0,
+            "exact_match": 0.0,
+            "examples": 42,
+            "matches": 176
+          },
+          "REP": {
+            "byte_accuracy": 0.5892857142857143,
+            "bytes": 504,
+            "exact": 1,
+            "exact_match": 0.011904761904761904,
+            "examples": 84,
+            "matches": 297
+          },
+          "all": {
+            "byte_accuracy": 0.6256613756613757,
+            "bytes": 756,
+            "exact": 1,
+            "exact_match": 0.007936507936507936,
+            "examples": 126,
+            "matches": 473
+          }
+        },
+        "failures": [
+          {
+            "actual": "656668666668",
+            "expected": "656668656668",
+            "prompt": "CPY:efh>"
+          },
+          {
+            "actual": "616468646468",
+            "expected": "616468616468",
+            "prompt": "CPY:adh>"
+          },
+          {
+            "actual": "636268626862",
+            "expected": "636268636268",
+            "prompt": "REP:cbhcbh>"
+          },
+          {
+            "actual": "666565666565",
+            "expected": "666568666568",
+            "prompt": "REP:fehfeh>"
+          },
+          {
+            "actual": "646568656565",
+            "expected": "646568646568",
+            "prompt": "CPY:deh>"
+          },
+          {
+            "actual": "626362686362",
+            "expected": "626368626368",
+            "prompt": "REP:bchbchbch>"
+          },
+          {
+            "actual": "626462686462",
+            "expected": "626468626468",
+            "prompt": "REP:bdhbdh>"
+          },
+          {
+            "actual": "646168616164",
+            "expected": "646168646168",
+            "prompt": "CPY:dah>"
+          }
+        ],
+        "loss": 6.237485921330677,
+        "teacher_forced_accuracy": 0.33283730158730157
+      },
+      "test": {
+        "byte_perplexity": 149.14610198867172,
+        "continuation": {
+          "ALT": {
+            "byte_accuracy": 1.0,
+            "bytes": 162,
+            "exact": 27,
+            "exact_match": 1.0,
+            "examples": 27,
+            "matches": 162
+          },
+          "CPY": {
+            "byte_accuracy": 1.0,
+            "bytes": 174,
+            "exact": 29,
+            "exact_match": 1.0,
+            "examples": 29,
+            "matches": 174
+          },
+          "DN": {
+            "byte_accuracy": 0.125,
+            "bytes": 48,
+            "exact": 1,
+            "exact_match": 0.125,
+            "examples": 8,
+            "matches": 6
+          },
+          "REP": {
+            "byte_accuracy": 1.0,
+            "bytes": 348,
+            "exact": 58,
+            "exact_match": 1.0,
+            "examples": 58,
+            "matches": 348
+          },
+          "UP": {
+            "byte_accuracy": 0.2708333333333333,
+            "bytes": 48,
+            "exact": 2,
+            "exact_match": 0.25,
+            "examples": 8,
+            "matches": 13
+          },
+          "all": {
+            "byte_accuracy": 0.9012820512820513,
+            "bytes": 780,
+            "exact": 117,
+            "exact_match": 0.9,
+            "examples": 130,
+            "matches": 703
+          }
+        },
+        "failures": [
+          {
+            "actual": "383930313233",
+            "expected": "333435363738",
+            "prompt": "UP:3456789012>"
+          },
+          {
+            "actual": "383930313233",
+            "expected": "363738393031",
+            "prompt": "UP:345>"
+          },
+          {
+            "actual": "384434333231",
+            "expected": "323130393837",
+            "prompt": "DN:543>"
+          },
+          {
+            "actual": "383736353433",
+            "expected": "313039383736",
+            "prompt": "DN:5432>"
+          },
+          {
+            "actual": "383930313233",
+            "expected": "373839303132",
+            "prompt": "UP:3456>"
+          },
+          {
+            "actual": "383736353433",
+            "expected": "363534333231",
+            "prompt": "DN:543210987>"
+          },
+          {
+            "actual": "383930313233",
+            "expected": "313233343536",
+            "prompt": "UP:34567890>"
+          },
+          {
+            "actual": "383930313233",
+            "expected": "393031323334",
+            "prompt": "UP:345678>"
+          }
+        ],
+        "loss": 5.004926375779624,
+        "teacher_forced_accuracy": 0.4700772200772201
+      },
+      "train": {
+        "byte_perplexity": 133.65900176980088,
+        "continuation": {
+          "ALT": {
+            "byte_accuracy": 1.0,
+            "bytes": 1296,
+            "exact": 216,
+            "exact_match": 1.0,
+            "examples": 216,
+            "matches": 1296
+          },
+          "CPY": {
+            "byte_accuracy": 1.0,
+            "bytes": 1416,
+            "exact": 236,
+            "exact_match": 1.0,
+            "examples": 236,
+            "matches": 1416
+          },
+          "DN": {
+            "byte_accuracy": 1.0,
+            "bytes": 384,
+            "exact": 64,
+            "exact_match": 1.0,
+            "examples": 64,
+            "matches": 384
+          },
+          "REP": {
+            "byte_accuracy": 1.0,
+            "bytes": 2832,
+            "exact": 472,
+            "exact_match": 1.0,
+            "examples": 472,
+            "matches": 2832
+          },
+          "UP": {
+            "byte_accuracy": 1.0,
+            "bytes": 384,
+            "exact": 64,
+            "exact_match": 1.0,
+            "examples": 64,
+            "matches": 384
+          },
+          "all": {
+            "byte_accuracy": 1.0,
+            "bytes": 6312,
+            "exact": 1052,
+            "exact_match": 1.0,
+            "examples": 1052,
+            "matches": 6312
+          }
+        },
+        "failures": [],
+        "loss": 4.895291793626193,
+        "teacher_forced_accuracy": 0.48908635496183206
+      },
+      "validation": {
+        "byte_perplexity": 155.7334984690072,
+        "continuation": {
+          "ALT": {
+            "byte_accuracy": 0.9567901234567902,
+            "bytes": 162,
+            "exact": 24,
+            "exact_match": 0.8888888888888888,
+            "examples": 27,
+            "matches": 155
+          },
+          "CPY": {
+            "byte_accuracy": 1.0,
+            "bytes": 174,
+            "exact": 29,
+            "exact_match": 1.0,
+            "examples": 29,
+            "matches": 174
+          },
+          "DN": {
+            "byte_accuracy": 0.5,
+            "bytes": 48,
+            "exact": 4,
+            "exact_match": 0.5,
+            "examples": 8,
+            "matches": 24
+          },
+          "REP": {
+            "byte_accuracy": 1.0,
+            "bytes": 348,
+            "exact": 58,
+            "exact_match": 1.0,
+            "examples": 58,
+            "matches": 348
+          },
+          "UP": {
+            "byte_accuracy": 0.4166666666666667,
+            "bytes": 48,
+            "exact": 2,
+            "exact_match": 0.25,
+            "examples": 8,
+            "matches": 20
+          },
+          "all": {
+            "byte_accuracy": 0.9243589743589744,
+            "bytes": 780,
+            "exact": 117,
+            "exact_match": 0.9,
+            "examples": 130,
+            "matches": 721
+          }
+        },
+        "failures": [
+          {
+            "actual": "323334353637",
+            "expected": "313233343536",
+            "prompt": "UP:7890>"
+          },
+          {
+            "actual": "353637383930",
+            "expected": "333435363738",
+            "prompt": "UP:789012>"
+          },
+          {
+            "actual": "323334353635",
+            "expected": "323334353637",
+            "prompt": "UP:78901>"
+          },
+          {
+            "actual": "4a494a494a4a",
+            "expected": "4a494a494a49",
+            "prompt": "ALT:JIJI>"
+          },
+          {
+            "actual": "353433323130",
+            "expected": "333231303938",
+            "prompt": "DN:3210987654>"
+          },
+          {
+            "actual": "393837363534",
+            "expected": "303938373635",
+            "prompt": "DN:321>"
+          },
+          {
+            "actual": "4a4a494a4a49",
+            "expected": "4a494a494a49",
+            "prompt": "ALT:JIJIJIJI>"
+          },
+          {
+            "actual": "363534333231",
+            "expected": "383736353433",
+            "prompt": "DN:32109>"
+          }
+        ],
+        "loss": 5.0481462032199635,
+        "teacher_forced_accuracy": 0.46525096525096526
+      }
+    },
+    "float": {
+      "extrapolation": {
+        "byte_perplexity": 516.1309575400036,
+        "continuation": {
+          "CPY": {
+            "byte_accuracy": 0.6428571428571429,
+            "bytes": 252,
+            "exact": 0,
+            "exact_match": 0.0,
+            "examples": 42,
+            "matches": 162
+          },
+          "REP": {
+            "byte_accuracy": 0.503968253968254,
+            "bytes": 504,
+            "exact": 1,
+            "exact_match": 0.011904761904761904,
+            "examples": 84,
+            "matches": 254
+          },
+          "all": {
+            "byte_accuracy": 0.5502645502645502,
+            "bytes": 756,
+            "exact": 1,
+            "exact_match": 0.007936507936507936,
+            "examples": 126,
+            "matches": 416
+          }
+        },
+        "failures": [
+          {
+            "actual": "656668666668",
+            "expected": "656668656668",
+            "prompt": "CPY:efh>"
+          },
+          {
+            "actual": "616468646864",
+            "expected": "616468616468",
+            "prompt": "CPY:adh>"
+          },
+          {
+            "actual": "636268626862",
+            "expected": "636268636268",
+            "prompt": "REP:cbhcbh>"
+          },
+          {
+            "actual": "666568656865",
+            "expected": "666568666568",
+            "prompt": "REP:fehfeh>"
+          },
+          {
+            "actual": "646564646564",
+            "expected": "646568646568",
+            "prompt": "CPY:deh>"
+          },
+          {
+            "actual": "626362636263",
+            "expected": "626368626368",
+            "prompt": "REP:bchbchbch>"
+          },
+          {
+            "actual": "626468646864",
+            "expected": "626468626468",
+            "prompt": "REP:bdhbdh>"
+          },
+          {
+            "actual": "646168616168",
+            "expected": "646168646168",
+            "prompt": "CPY:dah>"
+          }
+        ],
+        "loss": 6.246360526963572,
+        "teacher_forced_accuracy": 0.3482142857142857
+      },
+      "test": {
+        "byte_perplexity": 138.03894775802462,
+        "continuation": {
+          "ALT": {
+            "byte_accuracy": 1.0,
+            "bytes": 162,
+            "exact": 27,
+            "exact_match": 1.0,
+            "examples": 27,
+            "matches": 162
+          },
+          "CPY": {
+            "byte_accuracy": 1.0,
+            "bytes": 174,
+            "exact": 29,
+            "exact_match": 1.0,
+            "examples": 29,
+            "matches": 174
+          },
+          "DN": {
+            "byte_accuracy": 0.20833333333333334,
+            "bytes": 48,
+            "exact": 1,
+            "exact_match": 0.125,
+            "examples": 8,
+            "matches": 10
+          },
+          "REP": {
+            "byte_accuracy": 1.0,
+            "bytes": 348,
+            "exact": 58,
+            "exact_match": 1.0,
+            "examples": 58,
+            "matches": 348
+          },
+          "UP": {
+            "byte_accuracy": 0.25,
+            "bytes": 48,
+            "exact": 2,
+            "exact_match": 0.25,
+            "examples": 8,
+            "matches": 12
+          },
+          "all": {
+            "byte_accuracy": 0.9051282051282051,
+            "bytes": 780,
+            "exact": 117,
+            "exact_match": 0.9,
+            "examples": 130,
+            "matches": 706
+          }
+        },
+        "failures": [
+          {
+            "actual": "383930313233",
+            "expected": "333435363738",
+            "prompt": "UP:3456789012>"
+          },
+          {
+            "actual": "383930313233",
+            "expected": "363738393031",
+            "prompt": "UP:345>"
+          },
+          {
+            "actual": "303132333435",
+            "expected": "383930313233",
+            "prompt": "UP:34567>"
+          },
+          {
+            "actual": "384434333231",
+            "expected": "323130393837",
+            "prompt": "DN:543>"
+          },
+          {
+            "actual": "383736353433",
+            "expected": "313039383736",
+            "prompt": "DN:5432>"
+          },
+          {
+            "actual": "383930313233",
+            "expected": "373839303132",
+            "prompt": "UP:3456>"
+          },
+          {
+            "actual": "383736353433",
+            "expected": "363534333231",
+            "prompt": "DN:543210987>"
+          },
+          {
+            "actual": "323334353637",
+            "expected": "313233343536",
+            "prompt": "UP:34567890>"
+          }
+        ],
+        "loss": 4.9275358754683865,
+        "teacher_forced_accuracy": 0.4888996138996139
+      },
+      "train": {
+        "byte_perplexity": 122.5228910385621,
+        "continuation": {
+          "ALT": {
+            "byte_accuracy": 1.0,
+            "bytes": 1296,
+            "exact": 216,
+            "exact_match": 1.0,
+            "examples": 216,
+            "matches": 1296
+          },
+          "CPY": {
+            "byte_accuracy": 1.0,
+            "bytes": 1416,
+            "exact": 236,
+            "exact_match": 1.0,
+            "examples": 236,
+            "matches": 1416
+          },
+          "DN": {
+            "byte_accuracy": 1.0,
+            "bytes": 384,
+            "exact": 64,
+            "exact_match": 1.0,
+            "examples": 64,
+            "matches": 384
+          },
+          "REP": {
+            "byte_accuracy": 1.0,
+            "bytes": 2832,
+            "exact": 472,
+            "exact_match": 1.0,
+            "examples": 472,
+            "matches": 2832
+          },
+          "UP": {
+            "byte_accuracy": 1.0,
+            "bytes": 384,
+            "exact": 64,
+            "exact_match": 1.0,
+            "examples": 64,
+            "matches": 384
+          },
+          "all": {
+            "byte_accuracy": 1.0,
+            "bytes": 6312,
+            "exact": 1052,
+            "exact_match": 1.0,
+            "examples": 1052,
+            "matches": 6312
+          }
+        },
+        "failures": [],
+        "loss": 4.808297878148491,
+        "teacher_forced_accuracy": 0.5007156488549618
+      },
+      "validation": {
+        "byte_perplexity": 145.42893814926936,
+        "continuation": {
+          "ALT": {
+            "byte_accuracy": 0.9814814814814815,
+            "bytes": 162,
+            "exact": 25,
+            "exact_match": 0.9259259259259259,
+            "examples": 27,
+            "matches": 159
+          },
+          "CPY": {
+            "byte_accuracy": 1.0,
+            "bytes": 174,
+            "exact": 29,
+            "exact_match": 1.0,
+            "examples": 29,
+            "matches": 174
+          },
+          "DN": {
+            "byte_accuracy": 0.25,
+            "bytes": 48,
+            "exact": 2,
+            "exact_match": 0.25,
+            "examples": 8,
+            "matches": 12
+          },
+          "REP": {
+            "byte_accuracy": 1.0,
+            "bytes": 348,
+            "exact": 58,
+            "exact_match": 1.0,
+            "examples": 58,
+            "matches": 348
+          },
+          "UP": {
+            "byte_accuracy": 0.25,
+            "bytes": 48,
+            "exact": 2,
+            "exact_match": 0.25,
+            "examples": 8,
+            "matches": 12
+          },
+          "all": {
+            "byte_accuracy": 0.9038461538461539,
+            "bytes": 780,
+            "exact": 116,
+            "exact_match": 0.8923076923076924,
+            "examples": 130,
+            "matches": 705
+          }
+        },
+        "failures": [
+          {
+            "actual": "323334353637",
+            "expected": "313233343536",
+            "prompt": "UP:7890>"
+          },
+          {
+            "actual": "353433323130",
+            "expected": "363534333231",
+            "prompt": "DN:3210987>"
+          },
+          {
+            "actual": "673536373839",
+            "expected": "333435363738",
+            "prompt": "UP:789012>"
+          },
+          {
+            "actual": "343536373839",
+            "expected": "323334353637",
+            "prompt": "UP:78901>"
+          },
+          {
+            "actual": "353433323130",
+            "expected": "333231303938",
+            "prompt": "DN:3210987654>"
+          },
+          {
+            "actual": "343332313039",
+            "expected": "303938373635",
+            "prompt": "DN:321>"
+          },
+          {
+            "actual": "4a4947494749",
+            "expected": "4a494a494a49",
+            "prompt": "ALT:JIJIJIJI>"
+          },
+          {
+            "actual": "676362636263",
+            "expected": "363738393031",
+            "prompt": "UP:789012345>"
+          }
+        ],
+        "loss": 4.979687569707069,
+        "teacher_forced_accuracy": 0.4777992277992278
+      }
+    },
+    "integer": {
+      "extrapolation": {
+        "byte_perplexity": 511.57799611949514,
+        "continuation": {
+          "CPY": {
+            "byte_accuracy": 0.6984126984126984,
+            "bytes": 252,
+            "exact": 0,
+            "exact_match": 0.0,
+            "examples": 42,
+            "matches": 176
+          },
+          "REP": {
+            "byte_accuracy": 0.5892857142857143,
+            "bytes": 504,
+            "exact": 1,
+            "exact_match": 0.011904761904761904,
+            "examples": 84,
+            "matches": 297
+          },
+          "all": {
+            "byte_accuracy": 0.6256613756613757,
+            "bytes": 756,
+            "exact": 1,
+            "exact_match": 0.007936507936507936,
+            "examples": 126,
+            "matches": 473
+          }
+        },
+        "failures": [
+          {
+            "actual": "656668666668",
+            "expected": "656668656668",
+            "prompt": "CPY:efh>"
+          },
+          {
+            "actual": "616468646468",
+            "expected": "616468616468",
+            "prompt": "CPY:adh>"
+          },
+          {
+            "actual": "636268626862",
+            "expected": "636268636268",
+            "prompt": "REP:cbhcbh>"
+          },
+          {
+            "actual": "666565666565",
+            "expected": "666568666568",
+            "prompt": "REP:fehfeh>"
+          },
+          {
+            "actual": "646568656565",
+            "expected": "646568646568",
+            "prompt": "CPY:deh>"
+          },
+          {
+            "actual": "626362686362",
+            "expected": "626368626368",
+            "prompt": "REP:bchbchbch>"
+          },
+          {
+            "actual": "626462686462",
+            "expected": "626468626468",
+            "prompt": "REP:bdhbdh>"
+          },
+          {
+            "actual": "646168616164",
+            "expected": "646168646168",
+            "prompt": "CPY:dah>"
+          }
+        ],
+        "loss": 6.237500058849115,
+        "teacher_forced_accuracy": 0.33283730158730157
+      },
+      "test": {
+        "byte_perplexity": 148.99307575720482,
+        "continuation": {
+          "ALT": {
+            "byte_accuracy": 1.0,
+            "bytes": 162,
+            "exact": 27,
+            "exact_match": 1.0,
+            "examples": 27,
+            "matches": 162
+          },
+          "CPY": {
+            "byte_accuracy": 1.0,
+            "bytes": 174,
+            "exact": 29,
+            "exact_match": 1.0,
+            "examples": 29,
+            "matches": 174
+          },
+          "DN": {
+            "byte_accuracy": 0.125,
+            "bytes": 48,
+            "exact": 1,
+            "exact_match": 0.125,
+            "examples": 8,
+            "matches": 6
+          },
+          "REP": {
+            "byte_accuracy": 1.0,
+            "bytes": 348,
+            "exact": 58,
+            "exact_match": 1.0,
+            "examples": 58,
+            "matches": 348
+          },
+          "UP": {
+            "byte_accuracy": 0.2708333333333333,
+            "bytes": 48,
+            "exact": 2,
+            "exact_match": 0.25,
+            "examples": 8,
+            "matches": 13
+          },
+          "all": {
+            "byte_accuracy": 0.9012820512820513,
+            "bytes": 780,
+            "exact": 117,
+            "exact_match": 0.9,
+            "examples": 130,
+            "matches": 703
+          }
+        },
+        "failures": [
+          {
+            "actual": "383930313233",
+            "expected": "333435363738",
+            "prompt": "UP:3456789012>"
+          },
+          {
+            "actual": "383930313233",
+            "expected": "363738393031",
+            "prompt": "UP:345>"
+          },
+          {
+            "actual": "384434333231",
+            "expected": "323130393837",
+            "prompt": "DN:543>"
+          },
+          {
+            "actual": "383736353433",
+            "expected": "313039383736",
+            "prompt": "DN:5432>"
+          },
+          {
+            "actual": "383930313233",
+            "expected": "373839303132",
+            "prompt": "UP:3456>"
+          },
+          {
+            "actual": "383736353433",
+            "expected": "363534333231",
+            "prompt": "DN:543210987>"
+          },
+          {
+            "actual": "383930313233",
+            "expected": "313233343536",
+            "prompt": "UP:34567890>"
+          },
+          {
+            "actual": "383930313233",
+            "expected": "393031323334",
+            "prompt": "UP:345678>"
+          }
+        ],
+        "loss": 5.003899833437473,
+        "teacher_forced_accuracy": 0.4700772200772201
+      },
+      "train": {
+        "byte_perplexity": 133.6854483373855,
+        "continuation": {
+          "ALT": {
+            "byte_accuracy": 1.0,
+            "bytes": 1296,
+            "exact": 216,
+            "exact_match": 1.0,
+            "examples": 216,
+            "matches": 1296
+          },
+          "CPY": {
+            "byte_accuracy": 1.0,
+            "bytes": 1416,
+            "exact": 236,
+            "exact_match": 1.0,
+            "examples": 236,
+            "matches": 1416
+          },
+          "DN": {
+            "byte_accuracy": 1.0,
+            "bytes": 384,
+            "exact": 64,
+            "exact_match": 1.0,
+            "examples": 64,
+            "matches": 384
+          },
+          "REP": {
+            "byte_accuracy": 1.0,
+            "bytes": 2832,
+            "exact": 472,
+            "exact_match": 1.0,
+            "examples": 472,
+            "matches": 2832
+          },
+          "UP": {
+            "byte_accuracy": 1.0,
+            "bytes": 384,
+            "exact": 64,
+            "exact_match": 1.0,
+            "examples": 64,
+            "matches": 384
+          },
+          "all": {
+            "byte_accuracy": 1.0,
+            "bytes": 6312,
+            "exact": 1052,
+            "exact_match": 1.0,
+            "examples": 1052,
+            "matches": 6312
+          }
+        },
+        "failures": [],
+        "loss": 4.895489640019939,
+        "teacher_forced_accuracy": 0.4895634541984733
+      },
+      "validation": {
+        "byte_perplexity": 155.83536433385012,
+        "continuation": {
+          "ALT": {
+            "byte_accuracy": 0.9567901234567902,
+            "bytes": 162,
+            "exact": 24,
+            "exact_match": 0.8888888888888888,
+            "examples": 27,
+            "matches": 155
+          },
+          "CPY": {
+            "byte_accuracy": 1.0,
+            "bytes": 174,
+            "exact": 29,
+            "exact_match": 1.0,
+            "examples": 29,
+            "matches": 174
+          },
+          "DN": {
+            "byte_accuracy": 0.5,
+            "bytes": 48,
+            "exact": 4,
+            "exact_match": 0.5,
+            "examples": 8,
+            "matches": 24
+          },
+          "REP": {
+            "byte_accuracy": 1.0,
+            "bytes": 348,
+            "exact": 58,
+            "exact_match": 1.0,
+            "examples": 58,
+            "matches": 348
+          },
+          "UP": {
+            "byte_accuracy": 0.4166666666666667,
+            "bytes": 48,
+            "exact": 2,
+            "exact_match": 0.25,
+            "examples": 8,
+            "matches": 20
+          },
+          "all": {
+            "byte_accuracy": 0.9243589743589744,
+            "bytes": 780,
+            "exact": 117,
+            "exact_match": 0.9,
+            "examples": 130,
+            "matches": 721
+          }
+        },
+        "failures": [
+          {
+            "actual": "323334353637",
+            "expected": "313233343536",
+            "prompt": "UP:7890>"
+          },
+          {
+            "actual": "353637383930",
+            "expected": "333435363738",
+            "prompt": "UP:789012>"
+          },
+          {
+            "actual": "323334353635",
+            "expected": "323334353637",
+            "prompt": "UP:78901>"
+          },
+          {
+            "actual": "4a494a494a4a",
+            "expected": "4a494a494a49",
+            "prompt": "ALT:JIJI>"
+          },
+          {
+            "actual": "353433323130",
+            "expected": "333231303938",
+            "prompt": "DN:3210987654>"
+          },
+          {
+            "actual": "393837363534",
+            "expected": "303938373635",
+            "prompt": "DN:321>"
+          },
+          {
+            "actual": "4a4a494a4a49",
+            "expected": "4a494a494a49",
+            "prompt": "ALT:JIJIJIJI>"
+          },
+          {
+            "actual": "363534333231",
+            "expected": "383736353433",
+            "prompt": "DN:32109>"
+          }
+        ],
+        "loss": 5.048800093134098,
+        "teacher_forced_accuracy": 0.46525096525096526
+      }
+    },
+    "unigram": {
+      "extrapolation": {
+        "byte_perplexity": null,
+        "continuation": {
+          "CPY": {
+            "byte_accuracy": 0.09523809523809523,
+            "bytes": 252,
+            "exact": 0,
+            "exact_match": 0.0,
+            "examples": 42,
+            "matches": 24
+          },
+          "REP": {
+            "byte_accuracy": 0.09523809523809523,
+            "bytes": 504,
+            "exact": 0,
+            "exact_match": 0.0,
+            "examples": 84,
+            "matches": 48
+          },
+          "all": {
+            "byte_accuracy": 0.09523809523809523,
+            "bytes": 756,
+            "exact": 0,
+            "exact_match": 0.0,
+            "examples": 126,
+            "matches": 72
+          }
+        },
+        "failures": [
+          {
+            "actual": "676767676767",
+            "expected": "656668656668",
+            "prompt": "CPY:efh>"
+          },
+          {
+            "actual": "676767676767",
+            "expected": "616468616468",
+            "prompt": "CPY:adh>"
+          },
+          {
+            "actual": "676767676767",
+            "expected": "636268636268",
+            "prompt": "REP:cbhcbh>"
+          },
+          {
+            "actual": "676767676767",
+            "expected": "666568666568",
+            "prompt": "REP:fehfeh>"
+          },
+          {
+            "actual": "676767676767",
+            "expected": "646568646568",
+            "prompt": "CPY:deh>"
+          },
+          {
+            "actual": "676767676767",
+            "expected": "626368626368",
+            "prompt": "REP:bchbchbch>"
+          },
+          {
+            "actual": "676767676767",
+            "expected": "626468626468",
+            "prompt": "REP:bdhbdh>"
+          },
+          {
+            "actual": "676767676767",
+            "expected": "646168646168",
+            "prompt": "CPY:dah>"
+          }
+        ],
+        "loss": null,
+        "teacher_forced_accuracy": null
+      },
+      "test": {
+        "byte_perplexity": null,
+        "continuation": {
+          "ALT": {
+            "byte_accuracy": 0.0,
+            "bytes": 162,
+            "exact": 0,
+            "exact_match": 0.0,
+            "examples": 27,
+            "matches": 0
+          },
+          "CPY": {
+            "byte_accuracy": 0.13793103448275862,
+            "bytes": 174,
+            "exact": 0,
+            "exact_match": 0.0,
+            "examples": 29,
+            "matches": 24
+          },
+          "DN": {
+            "byte_accuracy": 0.0,
+            "bytes": 48,
+            "exact": 0,
+            "exact_match": 0.0,
+            "examples": 8,
+            "matches": 0
+          },
+          "REP": {
+            "byte_accuracy": 0.14942528735632185,
+            "bytes": 348,
+            "exact": 0,
+            "exact_match": 0.0,
+            "examples": 58,
+            "matches": 52
+          },
+          "UP": {
+            "byte_accuracy": 0.0,
+            "bytes": 48,
+            "exact": 0,
+            "exact_match": 0.0,
+            "examples": 8,
+            "matches": 0
+          },
+          "all": {
+            "byte_accuracy": 0.09743589743589744,
+            "bytes": 780,
+            "exact": 0,
+            "exact_match": 0.0,
+            "examples": 130,
+            "matches": 76
+          }
+        },
+        "failures": [
+          {
+            "actual": "676767676767",
+            "expected": "636562636562",
+            "prompt": "REP:cebcebceb>"
+          },
+          {
+            "actual": "676767676767",
+            "expected": "414541454145",
+            "prompt": "ALT:AEAE>"
+          },
+          {
+            "actual": "676767676767",
+            "expected": "646267646267",
+            "prompt": "REP:dbgdbg>"
+          },
+          {
+            "actual": "676767676767",
+            "expected": "686263686263",
+            "prompt": "REP:hbchbchbc>"
+          },
+          {
+            "actual": "676767676767",
+            "expected": "686267686267",
+            "prompt": "CPY:hbg>"
+          },
+          {
+            "actual": "676767676767",
+            "expected": "656267656267",
+            "prompt": "CPY:ebg>"
+          },
+          {
+            "actual": "676767676767",
+            "expected": "383736353433",
+            "prompt": "DN:5432109>"
+          },
+          {
+            "actual": "676767676767",
+            "expected": "636166636166",
+            "prompt": "REP:cafcafcaf>"
+          }
+        ],
+        "loss": null,
+        "teacher_forced_accuracy": null
+      },
+      "train": {
+        "byte_perplexity": null,
+        "continuation": {
+          "ALT": {
+            "byte_accuracy": 0.0,
+            "bytes": 1296,
+            "exact": 0,
+            "exact_match": 0.0,
+            "examples": 216,
+            "matches": 0
+          },
+          "CPY": {
+            "byte_accuracy": 0.13135593220338984,
+            "bytes": 1416,
+            "exact": 0,
+            "exact_match": 0.0,
+            "examples": 236,
+            "matches": 186
+          },
+          "DN": {
+            "byte_accuracy": 0.0,
+            "bytes": 384,
+            "exact": 0,
+            "exact_match": 0.0,
+            "examples": 64,
+            "matches": 0
+          },
+          "REP": {
+            "byte_accuracy": 0.1327683615819209,
+            "bytes": 2832,
+            "exact": 0,
+            "exact_match": 0.0,
+            "examples": 472,
+            "matches": 376
+          },
+          "UP": {
+            "byte_accuracy": 0.0,
+            "bytes": 384,
+            "exact": 0,
+            "exact_match": 0.0,
+            "examples": 64,
+            "matches": 0
+          },
+          "all": {
+            "byte_accuracy": 0.08903675538656527,
+            "bytes": 6312,
+            "exact": 0,
+            "exact_match": 0.0,
+            "examples": 1052,
+            "matches": 562
+          }
+        },
+        "failures": [
+          {
+            "actual": "676767676767",
+            "expected": "676264676264",
+            "prompt": "REP:gbdgbdgbd>"
+          },
+          {
+            "actual": "676767676767",
+            "expected": "626364626364",
+            "prompt": "REP:bcdbcd>"
+          },
+          {
+            "actual": "676767676767",
+            "expected": "4a414a414a41",
+            "prompt": "ALT:JAJA>"
+          },
+          {
+            "actual": "676767676767",
+            "expected": "646661646661",
+            "prompt": "REP:dfadfadfa>"
+          },
+          {
+            "actual": "676767676767",
+            "expected": "676463676463",
+            "prompt": "CPY:gdc>"
+          },
+          {
+            "actual": "676767676767",
+            "expected": "686561686561",
+            "prompt": "REP:heaheahea>"
+          },
+          {
+            "actual": "676767676767",
+            "expected": "313039383736",
+            "prompt": "DN:65432>"
+          },
+          {
+            "actual": "676767676767",
+            "expected": "636667636667",
+            "prompt": "CPY:cfg>"
+          }
+        ],
+        "loss": null,
+        "teacher_forced_accuracy": null
+      },
+      "validation": {
+        "byte_perplexity": null,
+        "continuation": {
+          "ALT": {
+            "byte_accuracy": 0.0,
+            "bytes": 162,
+            "exact": 0,
+            "exact_match": 0.0,
+            "examples": 27,
+            "matches": 0
+          },
+          "CPY": {
+            "byte_accuracy": 0.10344827586206896,
+            "bytes": 174,
+            "exact": 0,
+            "exact_match": 0.0,
+            "examples": 29,
+            "matches": 18
+          },
+          "DN": {
+            "byte_accuracy": 0.0,
+            "bytes": 48,
+            "exact": 0,
+            "exact_match": 0.0,
+            "examples": 8,
+            "matches": 0
+          },
+          "REP": {
+            "byte_accuracy": 0.08045977011494253,
+            "bytes": 348,
+            "exact": 0,
+            "exact_match": 0.0,
+            "examples": 58,
+            "matches": 28
+          },
+          "UP": {
+            "byte_accuracy": 0.0,
+            "bytes": 48,
+            "exact": 0,
+            "exact_match": 0.0,
+            "examples": 8,
+            "matches": 0
+          },
+          "all": {
+            "byte_accuracy": 0.05897435897435897,
+            "bytes": 780,
+            "exact": 0,
+            "exact_match": 0.0,
+            "examples": 130,
+            "matches": 46
+          }
+        },
+        "failures": [
+          {
+            "actual": "676767676767",
+            "expected": "444944494449",
+            "prompt": "ALT:DIDIDI>"
+          },
+          {
+            "actual": "676767676767",
+            "expected": "626366626366",
+            "prompt": "REP:bcfbcf>"
+          },
+          {
+            "actual": "676767676767",
+            "expected": "434a434a434a",
+            "prompt": "ALT:CJCJCJCJ>"
+          },
+          {
+            "actual": "676767676767",
+            "expected": "636466636466",
+            "prompt": "REP:cdfcdf>"
+          },
+          {
+            "actual": "676767676767",
+            "expected": "313233343536",
+            "prompt": "UP:7890>"
+          },
+          {
+            "actual": "676767676767",
+            "expected": "686463686463",
+            "prompt": "CPY:hdc>"
+          },
+          {
+            "actual": "676767676767",
+            "expected": "616463616463",
+            "prompt": "REP:adcadcadc>"
+          },
+          {
+            "actual": "676767676767",
+            "expected": "686163686163",
+            "prompt": "CPY:hac>"
+          }
+        ],
+        "loss": null,
+        "teacher_forced_accuracy": null
+      }
+    }
+  },
+  "profile": "nano64"
+}

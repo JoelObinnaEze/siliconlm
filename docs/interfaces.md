@@ -3,13 +3,13 @@
 Internal reset is active high and synchronous. Start/busy/done operations
 sample input on an idle start edge and raise done for one cycle. Storage
 reads sample an address on the enabled rising edge and update output on
-that edge. The consumer reads the output on the next rising edge. KV
-cache uses separate byte-addressed K and V banks and disallows concurrent
-read and write. Cache addresses are layer-major, position-major, then
-channel. Reset invalidates metadata and leaves data RAM intact.
+that edge. The consumer reads the output on the next rising edge. The KV
+cache uses separate K and V stores and disallows concurrent read and write.
+Cache write addresses are layer-major, position-major, then channel.
+Reset invalidates metadata and leaves data RAM intact.
 
-The sign backend accepts one byte address and produces one packed group of
-eight signs. The output is held until accepted. The logical address is
+The sign backend accepts a byte address and produces a packed group of
+eight or sixteen signs. The output is held until accepted. The logical address is
 derived from layer, matrix, row and word by the token scheduler.
 The fixed tile receives the activation vector and a canonical scale row
 ID, and provides a combinational sum and hit. Its caller registers the
@@ -45,3 +45,18 @@ have one core period before the next SDR rising edge. Unmasked x32 data
 uses little-endian word lanes. The controller initializes after 200 µs,
 uses CAS 3, four-beat sequential bursts, auto-precharge and periodic
 refresh. Setup and recovery cycles are visible in `sdram_controller.sv`.
+
+## Configurable lane interfaces
+
+Sign addresses remain byte offsets. One response contains either one sign
+byte or an aligned pair, depending on the compiled binary issue width.
+Widths below eight hold the response until every group has been consumed.
+The resident counter counts ROM word reads, so each read represents two
+bytes in a 16-lane image. SDRAM counters continue to count four-beat bursts.
+
+Dense issue width controls QK and the output projection. An embedding ROM
+word holds consecutive channels in little-endian byte order. Lookup selects
+one byte from the word and the projection consumes the whole word. The key
+cache splits channels across banks, writes the addressed byte and reads one
+aligned group per issue. The value cache uses a single byte port. All reads
+keep the existing one-cycle synchronous latency.
