@@ -31,11 +31,11 @@ export PYTHONPATH := src
 
 .PHONY: setup setup-training doctor test test-python test-rtl test-full probe dataset train eval export sim compare
 setup:
-	$(UV) venv --python 3.11
-	$(UV) pip sync requirements-lock.txt
+	$(UV) venv --python 3.11.17
+	$(UV) pip sync --python .venv/bin/python requirements-lock.txt
 
 setup-training:
-	$(UV) pip install -r requirements-training-lock.txt --index https://download.pytorch.org/whl/cpu --default-index https://pypi.org/simple
+	$(UV) pip install --python .venv/bin/python -r requirements-training-lock.txt --index https://download.pytorch.org/whl/cpu --default-index https://pypi.org/simple
 
 doctor:
 	$(PYTHON) scripts/doctor.py

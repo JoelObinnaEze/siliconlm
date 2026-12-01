@@ -103,3 +103,15 @@ The source specification is retained verbatim as `creation.md`.
   The task exact count on the FPGA was 117/130. The completion-only
   resident image `5197b9f80e1a1697` / `b2f1fa27e7f1ce2b` is in volatile
   SRAM on the board. [Model card](model_card.md) · [Held-out board run](../results/board-completion-heldout.json)
+
+## Public release
+
+- The downloadable resident model export matches the board manifest and
+  includes the compiler payload hashes and golden vectors. The archive
+  passed all 34 simulator self-tests and returned `cebceb` for
+  `REP:cebcebceb>`. [Model bundle and checksum](https://github.com/JoelObinnaEze/siliconlm/releases/tag/v1.0.1)
+- The OSS CAD Suite environment sets its own `VIRTUAL_ENV`. The first
+  public-clone quickstart exposed that this redirected `uv pip sync` to
+  the toolchain. Setup now selects CPython 3.11.17 and targets
+  `.venv/bin/python` explicitly. The fixed quickstart passed from a fresh
+  clone, and Actions runs the same setup command.

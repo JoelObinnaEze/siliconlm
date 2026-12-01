@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "siliconlm"
-version = "0.1.0"
+version = "1.0.1"
 description = "Bit-exact byte transformer for the Tang Nano 20K"
 requires-python = ">=3.11"
 dependencies = ["numpy==2.2.6", "pyserial==3.5"]
