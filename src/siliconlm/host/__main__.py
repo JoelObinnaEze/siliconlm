@@ -5,6 +5,7 @@ from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from ..config import BACKENDS, PROFILES
 from .protocol import Device, ProtocolError
 from .transport import SerialTransport, SimTransport
 
@@ -31,8 +32,8 @@ def main():
     parser.add_argument("--timeout", type=float, default=10)
     parser.add_argument("--expected-model")
     parser.add_argument("--expected-build")
-    parser.add_argument("--expected-profile", choices=("micro16", "nano64"))
-    parser.add_argument("--expected-backend", choices=("resident", "hybrid", "external"))
+    parser.add_argument("--expected-profile", choices=PROFILES)
+    parser.add_argument("--expected-backend", choices=BACKENDS)
     parser.add_argument("--port-alias", default="tangnano20k")
     parser.add_argument("--json", type=Path, dest="json_output")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -44,6 +45,7 @@ def main():
     raw.add_argument("--prompt")
     raw.add_argument("--hex", dest="hex_prompt")
     generate.add_argument("--count", type=int, required=True)
+    generate.add_argument("--activity", action="store_true", help="Read counters from an instrumented v2 image")
     for name in ("selftest", "benchmark"):
         action = sub.add_parser(name)
         action.add_argument("--model-dir", type=Path, required=True)
@@ -82,9 +84,11 @@ def main():
                     raise ProtocolError("device did not set provisioning readiness")
                 print("Sign image verified")
             elif args.command == "generate":
-                prompt = args.prompt.encode("utf-8") if args.prompt is not None else bytes.fromhex(args.hex_prompt)
+                profile = PROFILES[info.profile]
+                prompt = profile.encode(args.prompt) if args.prompt is not None else bytes.fromhex(args.hex_prompt)
                 result = device.generate(prompt, args.count, info,
-                                         lambda b: print(escape_byte(b), end="", flush=True))
+                                         lambda b: print(escape_byte(profile.display_byte(b)), end="", flush=True),
+                                         activity=args.activity)
                 print()
                 print(json.dumps(result["counters"], sort_keys=True, indent=2))
             else:

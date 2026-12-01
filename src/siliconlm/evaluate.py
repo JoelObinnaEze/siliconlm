@@ -18,18 +18,20 @@ def integer_logits(engine, inputs):
         yield [v / 256 for v in trace["logits"]]
 
 
-def evaluate_quality(examples, logits=None, generate=None):
+def evaluate_quality(examples, logits=None, generate=None, *, encode=str.encode, completion_only=False):
     samples = defaultdict(Counter)
     entropy = 0.0
     predictions = correct = 0
     failures = []
     for example in examples:
-        prompt = example.prompt.encode("ascii")
-        expected = example.completion.encode("ascii")
+        prompt = encode(example.prompt)
+        expected = encode(example.completion)
         seq = prompt + expected
         if logits is not None:
-            for row, target in zip(logits(seq[:-1]), seq[1:], strict=True):
-                winner = max(range(256), key=row.__getitem__)
+            for index, (row, target) in enumerate(zip(logits(seq[:-1]), seq[1:], strict=True)):
+                if completion_only and index < len(prompt) - 1:
+                    continue
+                winner = max(range(len(row)), key=row.__getitem__)
                 peak = row[winner]
                 entropy += peak - row[target] + math.log(sum(math.exp(v - peak) for v in row))
                 predictions += 1
@@ -54,10 +56,10 @@ def evaluate_quality(examples, logits=None, generate=None):
     }
 
 
-def ngram(train, order=4):
+def ngram(train, order=4, *, encode=str.encode):
     counts = defaultdict(Counter)
     for example in train:
-        seq = (example.prompt + example.completion).encode("ascii")
+        seq = encode(example.prompt + example.completion)
         for j, token in enumerate(seq):
             for size in range(min(j, order) + 1):
                 counts[seq[j-size:j]][token] += 1
@@ -121,15 +123,16 @@ def main():
         "float": torch_inference(args.checkpoints / "float.pt", profile),
         "binary": torch_inference(args.checkpoints / "binary.pt", profile),
         "integer": (lambda seq: integer_logits(engine, seq), engine.generate),
-        "unigram": (None, ngram(train, 0)),
-        "4gram": (None, ngram(train)),
+        "unigram": (None, ngram(train, 0, encode=profile.encode)),
+        "4gram": (None, ngram(train, encode=profile.encode)),
     }
     for name, (logits, generate) in modes.items():
         result["models"][name] = {}
         for split, examples in data.items():
             if args.limit:
                 examples = examples[:args.limit]
-            quality = evaluate_quality(examples, logits, generate)
+            quality = evaluate_quality(examples, logits, generate, encode=profile.encode,
+                                       completion_only=bool(profile.alphabet))
             result["models"][name][split] = quality
             print(name, split, quality["continuation"]["all"], flush=True)
     args.output.parent.mkdir(parents=True, exist_ok=True)

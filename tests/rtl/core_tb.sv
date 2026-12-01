@@ -18,6 +18,7 @@ module core_tb;
     wire [7:0] output_data, error_code;
     wire [15:0] output_index, generated_count, result_id;
     wire [767:0] counters;
+    wire [639:0] activity_counters;
     wire external_request, external_accept, external_ready, external_cancel;
     wire [AW-1:0] external_address;
     wire external_valid, read_command, provision_finished;
@@ -76,9 +77,21 @@ module core_tb;
         begin_request(65535, 65535);
         if (!result_valid || error_code != 7) $fatal(1, "malformed request accepted");
         finish_request();
+        if (`MODEL_VOCAB < 256) begin
+            begin_request(2, 1);
+            prompt_valid = 1;
+            prompt_data = 255;
+            @(negedge clk);
+            if (!prompt_ready) $fatal(1, "invalid prompt must drain its remaining bytes");
+            prompt_data = 0;
+            @(negedge clk);
+            prompt_valid = 0;
+            if (!result_valid || error_code != 7) $fatal(1, "invalid token accepted");
+            finish_request();
+        end
         begin_request(1, 1);
         prompt_valid = 1;
-        prompt_data = 255;
+        prompt_data = 8'(`MODEL_VOCAB-1);
         @(negedge clk);
         prompt_valid = 0;
         repeat (170) @(negedge clk);
@@ -122,6 +135,13 @@ module core_tb;
                 cases, counters[0+:64], counters[64+:64], counters[128+:64], counters[192+:64],
                 counters[256+:64], counters[320+:64], counters[384+:64], counters[448+:64],
                 counters[512+:64], counters[576+:64], counters[640+:64], counters[704+:64]);
+`ifdef MODEL_ACTIVITY
+            $display("ACTIVITY %0d %0d %0d %0d %0d %0d %0d %0d %0d %0d",
+                activity_counters[0+:64], activity_counters[64+:64], activity_counters[128+:64],
+                activity_counters[192+:64], activity_counters[256+:64], activity_counters[320+:64],
+                activity_counters[384+:64], activity_counters[448+:64], activity_counters[512+:64],
+                activity_counters[576+:64]);
+`endif
             finish_request();
             cases = cases + 1;
         end

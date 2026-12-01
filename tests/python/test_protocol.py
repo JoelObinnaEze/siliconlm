@@ -2,7 +2,7 @@ import io
 
 import pytest
 
-from siliconlm.host.protocol import DeviceInfo, Frame, ProtocolError, crc16, read_frame
+from siliconlm.host.protocol import INFO_LAYOUT, DeviceInfo, Frame, ProtocolError, crc16, read_frame
 
 
 def test_crc_and_frame_wire_format():
@@ -20,3 +20,9 @@ def test_info_wire_format_and_dimensions():
     assert DeviceInfo.decode(info).clock_hz == 27000000
     with pytest.raises(ProtocolError, match="dimensions"):
         DeviceInfo.decode(info[:2] + b"\0" + info[3:])
+
+
+def test_hardwired_profile_preserves_info_frame_layout():
+    wire = INFO_LAYOUT.pack(2, 3, 8, 1, 1, 16, 32, 27000000, b"12345678", b"87654321", 1)
+    info = DeviceInfo.decode(wire)
+    assert (info.profile, info.backend, info.vocab) == ("hardwired8", "hardwired", 32)

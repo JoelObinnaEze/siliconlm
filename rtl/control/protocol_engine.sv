@@ -57,6 +57,11 @@ module protocol_engine #(
     wire [7:0] output_data, core_error;
     wire [15:0] output_index, generated, result_id;
     wire [767:0] counters;
+    wire [639:0] activity_counters;
+`ifdef MODEL_ACTIVITY
+    localparam logic [7:0] GET_ACTIVITY = 8'h12, ACTIVITY = 8'h85;
+    logic activity_valid;
+`endif
 
     logic tx_start;
     wire tx_idle;
@@ -112,6 +117,7 @@ module protocol_engine #(
         .output_valid(output_valid), .output_ready(output_ready), .output_data(output_data),
         .output_index(output_index), .result_valid(result_valid), .result_ready(result_ready),
         .result_id(result_id), .generated_count(generated), .error_code(core_error), .counters(counters),
+        .activity_counters(activity_counters),
         .external_request(external_request), .external_ready(external_ready),
         .external_address(external_address), .external_valid(external_valid),
         .external_accept(external_accept), .external_cancel(external_cancel), .external_data(external_data),
@@ -141,6 +147,9 @@ module protocol_engine #(
                 if (payload_index < 2) response_data = response_short[8*payload_index[0]+:8];
                 else response_data = snapshot[8*(payload_index-7'd2)+:8];
             end
+`ifdef MODEL_ACTIVITY
+            ACTIVITY: response_data = activity_counters[8*payload_index+:8];
+`endif
             default: response_data = response_short[8*payload_index[1:0]+:8];
         endcase
     end
@@ -162,6 +171,9 @@ module protocol_engine #(
             state <= IDLE;
             tx_start <= 0;
             error <= 0;
+`ifdef MODEL_ACTIVITY
+            activity_valid <= 0;
+`endif
         end else begin
             tx_start <= 0;
             case (state)
@@ -171,7 +183,12 @@ module protocol_engine #(
                         GET_INFO, RESET_CONTEXT: begin
                             if (frame_length != 0) send(ERROR, frame_id, 3, {frame_length, 8'd2});
                             else if (opcode == GET_INFO) send(INFO, frame_id, 31, {23'b0, provisioned});
-                            else send(ACK, frame_id, 1, {16'b0, RESET_CONTEXT});
+                            else begin
+                                send(ACK, frame_id, 1, {16'b0, RESET_CONTEXT});
+`ifdef MODEL_ACTIVITY
+                                activity_valid <= 0;
+`endif
+                            end
                         end
                         GENERATE: begin
                             if (!matching_length) send(ERROR, frame_id, 3, {frame_length, 8'd2});
@@ -181,6 +198,9 @@ module protocol_engine #(
                                 prompt_index <= 0;
                                 error <= 0;
                                 state <= CORE_REQUEST;
+`ifdef MODEL_ACTIVITY
+                                activity_valid <= 0;
+`endif
                             end
                         end
                         LOAD_SIGNS, VERIFY_SIGNS: begin
@@ -190,6 +210,13 @@ module protocol_engine #(
                                 send(ERROR, frame_id, 3, {chunk_len, 8'd7});
                             else send(ERROR, frame_id, 3, {frame_length, 8'd2});
                         end
+`ifdef MODEL_ACTIVITY
+                        GET_ACTIVITY: begin
+                            if (frame_length != 0) send(ERROR, frame_id, 3, {frame_length, 8'd2});
+                            else if (!activity_valid) send(ERROR, frame_id, 3, {16'b0, 8'd6});
+                            else send(ACTIVITY, frame_id, 80, '0);
+                        end
+`endif
                         default: send(ERROR, frame_id, 3, {8'b0, opcode, 8'd4});
                     endcase
                 end
@@ -205,7 +232,12 @@ module protocol_engine #(
                     else if (result_valid && result_ready) begin
                         snapshot <= counters;
                         if (core_error != 0) send(ERROR, result_id, 3, {16'b0, core_error});
-                        else send(DONE, result_id, 98, {8'b0, generated});
+                        else begin
+                            send(DONE, result_id, 98, {8'b0, generated});
+`ifdef MODEL_ACTIVITY
+                            activity_valid <= 1;
+`endif
+                        end
                         state <= IDLE;
                     end else if (busy_reply) send(ERROR, frame_id, 3,
                         {16'b0, rx_error != 0 ? rx_error : 8'd5});

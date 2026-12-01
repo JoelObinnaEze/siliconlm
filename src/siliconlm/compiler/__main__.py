@@ -4,6 +4,7 @@ from pathlib import Path
 
 from ..config import PROFILES
 from .export import BACKENDS, compile_model, fixture, load_checkpoint
+from .fixed_codegen import FIXED_STRATEGIES
 
 
 def main():
@@ -17,6 +18,8 @@ def main():
     parser.add_argument("--specialize", action="append", metavar="LAYER:MATRIX:ROW")
     parser.add_argument("--binary-lanes", type=int, choices=(1, 2, 4, 8, 16), default=8)
     parser.add_argument("--dense-lanes", type=int, choices=(1, 2, 4, 8), default=1)
+    parser.add_argument("--fixed-strategy", choices=FIXED_STRATEGIES, default="direct")
+    parser.add_argument("--constant-parameters", action="store_true")
     args = parser.parse_args()
     profile = PROFILES[args.profile]
     try:
@@ -30,7 +33,8 @@ def main():
             tensors = load_checkpoint(args.checkpoint, profile)
             origin = {"kind": "trained", "checkpoint_sha256": sha256(args.checkpoint.read_bytes()).hexdigest()}
         print(compile_model(profile, tensors, args.backend, args.output, rows, origin,
-                            binary_lanes=args.binary_lanes, dense_lanes=args.dense_lanes).as_posix())
+                            binary_lanes=args.binary_lanes, dense_lanes=args.dense_lanes,
+                            fixed_strategy=args.fixed_strategy, constant_parameters=args.constant_parameters).as_posix())
     except (OSError, ValueError) as error:
         parser.error(str(error))
 

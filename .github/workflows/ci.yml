@@ -22,4 +22,4 @@ jobs:
       - name: Check RTL, reference and Gowin memory inference
         run: |
           source "$RUNNER_TEMP/oss-cad-suite/environment"
-          make setup doctor test-full test-lanes lint probe
+          make setup doctor test-full test-lanes test-hardwired lint probe

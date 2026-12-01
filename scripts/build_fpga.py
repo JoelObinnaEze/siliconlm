@@ -6,6 +6,7 @@ import subprocess
 from pathlib import Path
 
 from siliconlm.compiler.export import BACKENDS, compile_model, fixture, load_artifacts, load_checkpoint
+from siliconlm.compiler.fixed_codegen import FIXED_STRATEGIES
 from siliconlm.config import PROFILES
 from verify_rtl import ROOT, run, sources, write_micro_vectors
 
@@ -41,15 +42,19 @@ def model_artifact(args):
         tensors = fixture(profile, args.seed)
         origin = {"kind": "test-fixture", "seed": args.seed}
     source = compile_model(profile, tensors, args.backend, args.build.resolve() / "generated", provenance=origin,
-                           binary_lanes=args.binary_lanes, dense_lanes=args.dense_lanes)
+                           binary_lanes=args.binary_lanes, dense_lanes=args.dense_lanes,
+                           fixed_strategy=args.fixed_strategy, constant_parameters=args.constant_parameters)
     return source, json.loads((source / "model_manifest.json").read_bytes())
 
 
-def synthesize(cwd, top, rtl, clock_hz, parameters=()):
+def synthesize(cwd, top, rtl, clock_hz, parameters=(), parameter_storage=None):
     config = " ".join(f"-G {name}={value}" for name, value in (("CLOCK_HZ", clock_hz), *parameters))
     cmd = (f"read_slang -D SYNTHESIS -I{cwd} -I{ROOT / 'rtl/common'} -I{ROOT / 'rtl/io'} "
-           f"--top {top} {config} " + " ".join(rtl) +
-           f"; synth_gowin -top {top} -family gw2a -json synth.json; check -assert; stat")
+           f"--top {top} {config} " + " ".join(rtl))
+    if parameter_storage is not None:
+        cmd += ("; design -save elaborated; proc; memory_collect; write_json premap.json;"
+                " design -load elaborated")
+    cmd += f"; synth_gowin -top {top} -family gw2a -json synth.json; check -assert; stat"
     run(["yosys", "-Q", "-m", "slang", "-p", cmd], cwd, "yosys.log")
     netlist = json.loads((cwd / "synth.json").read_text())["modules"][top]
     bad = [name for name, cell in netlist["cells"].items()
@@ -59,6 +64,19 @@ def synthesize(cwd, top, rtl, clock_hz, parameters=()):
     if top == "tangnano20k" and set(netlist["ports"]) != {
             "clk", "reset_button", "uart_rx_pin", "uart_tx_pin", "led"}:
         raise ValueError("resident netlist has unexpected physical ports")
+    if parameter_storage is not None:
+        cells = json.loads((cwd / "premap.json").read_bytes())["modules"][top]["cells"]
+        memories = {name: {f.lower(): int(cell["parameters"][f], 2) for f in ("WIDTH", "SIZE")}
+                    for name, cell in cells.items() if cell["type"] == "$mem_v2"}
+        memory_tags = (".embedding.", ".positions.", ".gains.", ".scales.")
+        learned = {name: fields for name, fields in memories.items() if any(tag in name for tag in memory_tags)}
+        if any("weight" in name and ".attn." not in name for name in memories):
+            raise ValueError("hardwired build unexpectedly contains a sign store")
+        if bool(learned) != bool(parameter_storage["rom_nonbinary"]):
+            raise ValueError(f"elaborated learned memories do not match manifest: {learned}")
+        summary = dict(all_memories=memories, learned_memories=learned)
+        (cwd / "memory-audit.json").write_text(json.dumps(summary, indent=2, sort_keys=True) + "\n",
+                                                encoding="utf-8", newline="\n")
 
 
 def route(cwd, cst, clock_mhz, seed):
@@ -113,6 +131,7 @@ def build(args):
         settings["tool_versions"] = versions
     parameters = ()
     micro_assets = []
+    parameter_storage = None
     if args.micro:
         source = None
         micro_dir = args.build.resolve() / "micro-kernel"
@@ -140,12 +159,16 @@ def build(args):
                      "backend": args.backend, "profile": args.profile}
         if "hardware" in manifest:
             settings["hardware"] = manifest["hardware"]
+        parameter_storage = manifest.get("parameter_storage")
         top = "tangnano20k_external" if args.backend == "external" else "tangnano20k"
         rtl = sources("rtl/compute", "rtl/memory", "rtl/model", "rtl/control",
                       "rtl/io", "rtl/board/tangnano20k")
         rtl = [name for name in rtl if not name.endswith("/storage_probe.sv")]
         rtl.append(str(source / "fixed_tile.sv"))
         path = args.build.resolve() / "fpga" / args.profile / manifest["model_id"] / args.backend
+        if args.baud != 115200:
+            settings["baud"] = args.baud
+            parameters = [("BAUD", args.baud)]
     cst = BOARD / "tangnano20k.cst"
     sdram_cst = BOARD / "sdram.cst"
     assets = [Path(file) for file in rtl]
@@ -183,7 +206,7 @@ def build(args):
     elif args.toolchain == "gowin":
         gowin_build(cwd, top, rtl, cst, args, parameters)
     else:
-        synthesize(cwd, top, rtl, clock_hz, parameters)
+        synthesize(cwd, top, rtl, clock_hz, parameters, parameter_storage)
         if args.step in ("pnr", "bitstream", "flash"):
             route(cwd, cst, args.clock, args.seed)
         if args.step in ("bitstream", "flash"):
@@ -205,7 +228,10 @@ def main():
     parser.add_argument("--model-dir", type=Path)
     parser.add_argument("--binary-lanes", type=int, choices=(1, 2, 4, 8, 16), default=8)
     parser.add_argument("--dense-lanes", type=int, choices=(1, 2, 4, 8), default=1)
+    parser.add_argument("--fixed-strategy", choices=FIXED_STRATEGIES, default="direct")
+    parser.add_argument("--constant-parameters", action="store_true")
     parser.add_argument("--clock", type=float, default=27)
+    parser.add_argument("--baud", type=int, choices=(115200, 460800), default=115200)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--toolchain", choices=("oss", "gowin"), default="oss")
     parser.add_argument("--gowin", default="gw_sh")

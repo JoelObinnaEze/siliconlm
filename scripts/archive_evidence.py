@@ -25,7 +25,7 @@ def archive(fpga, output, generated=None):
     bitstream = fpga / "siliconlm.fs"
     if bitstream.exists():
         metadata["bitstream_sha256"] = hashlib.sha256(bitstream.read_bytes()).hexdigest()
-    for name in ("timing.json", "timing.sdc", "nextpnr.log", "pack.log"):
+    for name in ("timing.json", "timing.sdc", "nextpnr.log", "pack.log", "memory-audit.json"):
         path = fpga / name
         if path.exists():
             copy(name, path.read_text(encoding="utf-8"))
