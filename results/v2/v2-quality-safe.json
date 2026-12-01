@@ -1,0 +1,1427 @@
+{
+  "limit_per_split": null,
+  "models": {
+    "4gram": {
+      "extrapolation": {
+        "byte_perplexity": null,
+        "continuation": {
+          "ADC": {
+            "byte_accuracy": 0.0,
+            "bytes": 40,
+            "exact": 0,
+            "exact_match": 0.0,
+            "examples": 10,
+            "matches": 0
+          },
+          "BUS": {
+            "byte_accuracy": 1.0,
+            "bytes": 40,
+            "exact": 10,
+            "exact_match": 1.0,
+            "examples": 10,
+            "matches": 40
+          },
+          "CLK": {
+            "byte_accuracy": 0.0,
+            "bytes": 40,
+            "exact": 0,
+            "exact_match": 0.0,
+            "examples": 10,
+            "matches": 0
+          },
+          "PIN": {
+            "byte_accuracy": 0.25,
+            "bytes": 40,
+            "exact": 0,
+            "exact_match": 0.0,
+            "examples": 10,
+            "matches": 10
+          },
+          "all": {
+            "byte_accuracy": 0.3125,
+            "bytes": 160,
+            "exact": 10,
+            "exact_match": 0.25,
+            "examples": 40,
+            "matches": 50
+          }
+        },
+        "failures": [
+          {
+            "actual": "0f14120d",
+            "expected": "160e0a0d",
+            "prompt": "PIN:D003>"
+          },
+          {
+            "actual": "0f14120d",
+            "expected": "171c130c",
+            "prompt": "CLK:B001>"
+          },
+          {
+            "actual": "0f14120d",
+            "expected": "171c130c",
+            "prompt": "CLK:N009>"
+          },
+          {
+            "actual": "0f14120d",
+            "expected": "180e1718",
+            "prompt": "ADC:C002>"
+          },
+          {
+            "actual": "0f14120d",
+            "expected": "171c130c",
+            "prompt": "CLK:C002>"
+          },
+          {
+            "actual": "0f14120d",
+            "expected": "171c130c",
+            "prompt": "CLK:D003>"
+          },
+          {
+            "actual": "0f14120d",
+            "expected": "160e0a0d",
+            "prompt": "PIN:I006>"
+          },
+          {
+            "actual": "0f14120d",
+            "expected": "160e0a0d",
+            "prompt": "PIN:E004>"
+          }
+        ],
+        "loss": null,
+        "teacher_forced_accuracy": null
+      },
+      "test": {
+        "byte_perplexity": null,
+        "continuation": {
+          "ADC": {
+            "byte_accuracy": 0.0,
+            "bytes": 40,
+            "exact": 0,
+            "exact_match": 0.0,
+            "examples": 10,
+            "matches": 0
+          },
+          "BUS": {
+            "byte_accuracy": 1.0,
+            "bytes": 40,
+            "exact": 10,
+            "exact_match": 1.0,
+            "examples": 10,
+            "matches": 40
+          },
+          "CLK": {
+            "byte_accuracy": 0.0,
+            "bytes": 40,
+            "exact": 0,
+            "exact_match": 0.0,
+            "examples": 10,
+            "matches": 0
+          },
+          "PIN": {
+            "byte_accuracy": 0.25,
+            "bytes": 40,
+            "exact": 0,
+            "exact_match": 0.0,
+            "examples": 10,
+            "matches": 10
+          },
+          "all": {
+            "byte_accuracy": 0.3125,
+            "bytes": 160,
+            "exact": 10,
+            "exact_match": 0.25,
+            "examples": 40,
+            "matches": 50
+          }
+        },
+        "failures": [
+          {
+            "actual": "0f14120d",
+            "expected": "180e1718",
+            "prompt": "ADC:A3>"
+          },
+          {
+            "actual": "0f14120d",
+            "expected": "180e1718",
+            "prompt": "ADC:B4>"
+          },
+          {
+            "actual": "0f14120d",
+            "expected": "171c130c",
+            "prompt": "CLK:L6>"
+          },
+          {
+            "actual": "0f14120d",
+            "expected": "160e0a0d",
+            "prompt": "PIN:D1>"
+          },
+          {
+            "actual": "0f14120d",
+            "expected": "171c130c",
+            "prompt": "CLK:N4>"
+          },
+          {
+            "actual": "0f14120d",
+            "expected": "171c130c",
+            "prompt": "CLK:A3>"
+          },
+          {
+            "actual": "0f14120d",
+            "expected": "171c130c",
+            "prompt": "CLK:C8>"
+          },
+          {
+            "actual": "0f14120d",
+            "expected": "171c130c",
+            "prompt": "CLK:D5>"
+          }
+        ],
+        "loss": null,
+        "teacher_forced_accuracy": null
+      },
+      "train": {
+        "byte_perplexity": null,
+        "continuation": {
+          "ADC": {
+            "byte_accuracy": 0.0,
+            "bytes": 320,
+            "exact": 0,
+            "exact_match": 0.0,
+            "examples": 80,
+            "matches": 0
+          },
+          "BUS": {
+            "byte_accuracy": 1.0,
+            "bytes": 320,
+            "exact": 80,
+            "exact_match": 1.0,
+            "examples": 80,
+            "matches": 320
+          },
+          "CLK": {
+            "byte_accuracy": 0.0,
+            "bytes": 320,
+            "exact": 0,
+            "exact_match": 0.0,
+            "examples": 80,
+            "matches": 0
+          },
+          "PIN": {
+            "byte_accuracy": 0.25,
+            "bytes": 320,
+            "exact": 0,
+            "exact_match": 0.0,
+            "examples": 80,
+            "matches": 80
+          },
+          "all": {
+            "byte_accuracy": 0.3125,
+            "bytes": 1280,
+            "exact": 80,
+            "exact_match": 0.25,
+            "examples": 320,
+            "matches": 400
+          }
+        },
+        "failures": [
+          {
+            "actual": "0f14120d",
+            "expected": "180e1718",
+            "prompt": "ADC:B0>"
+          },
+          {
+            "actual": "0f14120d",
+            "expected": "180e1718",
+            "prompt": "ADC:N8>"
+          },
+          {
+            "actual": "0f14120d",
+            "expected": "180e1718",
+            "prompt": "ADC:D6>"
+          },
+          {
+            "actual": "0f14120d",
+            "expected": "171c130c",
+            "prompt": "CLK:N1>"
+          },
+          {
+            "actual": "0f14120d",
+            "expected": "171c130c",
+            "prompt": "CLK:C5>"
+          },
+          {
+            "actual": "0f14120d",
+            "expected": "160e0a0d",
+            "prompt": "PIN:E4>"
+          },
+          {
+            "actual": "0f14120d",
+            "expected": "180e1718",
+            "prompt": "ADC:K8>"
+          },
+          {
+            "actual": "0f14120d",
+            "expected": "180e1718",
+            "prompt": "ADC:N2>"
+          }
+        ],
+        "loss": null,
+        "teacher_forced_accuracy": null
+      },
+      "validation": {
+        "byte_perplexity": null,
+        "continuation": {
+          "ADC": {
+            "byte_accuracy": 0.0,
+            "bytes": 40,
+            "exact": 0,
+            "exact_match": 0.0,
+            "examples": 10,
+            "matches": 0
+          },
+          "BUS": {
+            "byte_accuracy": 1.0,
+            "bytes": 40,
+            "exact": 10,
+            "exact_match": 1.0,
+            "examples": 10,
+            "matches": 40
+          },
+          "CLK": {
+            "byte_accuracy": 0.0,
+            "bytes": 40,
+            "exact": 0,
+            "exact_match": 0.0,
+            "examples": 10,
+            "matches": 0
+          },
+          "PIN": {
+            "byte_accuracy": 0.25,
+            "bytes": 40,
+            "exact": 0,
+            "exact_match": 0.0,
+            "examples": 10,
+            "matches": 10
+          },
+          "all": {
+            "byte_accuracy": 0.3125,
+            "bytes": 160,
+            "exact": 10,
+            "exact_match": 0.25,
+            "examples": 40,
+            "matches": 50
+          }
+        },
+        "failures": [
+          {
+            "actual": "0f14120d",
+            "expected": "180e1718",
+            "prompt": "ADC:N7>"
+          },
+          {
+            "actual": "0f14120d",
+            "expected": "171c130c",
+            "prompt": "CLK:L8>"
+          },
+          {
+            "actual": "0f14120d",
+            "expected": "180e1718",
+            "prompt": "ADC:I9>"
+          },
+          {
+            "actual": "0f14120d",
+            "expected": "160e0a0d",
+            "prompt": "PIN:H4>"
+          },
+          {
+            "actual": "0f14120d",
+            "expected": "180e1718",
+            "prompt": "ADC:A4>"
+          },
+          {
+            "actual": "0f14120d",
+            "expected": "160e0a0d",
+            "prompt": "PIN:C7>"
+          },
+          {
+            "actual": "0f14120d",
+            "expected": "171c130c",
+            "prompt": "CLK:K5>"
+          },
+          {
+            "actual": "0f14120d",
+            "expected": "180e1718",
+            "prompt": "ADC:I4>"
+          }
+        ],
+        "loss": null,
+        "teacher_forced_accuracy": null
+      }
+    },
+    "binary": {
+      "extrapolation": {
+        "byte_perplexity": 4.016968391762283,
+        "continuation": {
+          "ADC": {
+            "byte_accuracy": 0.05,
+            "bytes": 40,
+            "exact": 0,
+            "exact_match": 0.0,
+            "examples": 10,
+            "matches": 2
+          },
+          "BUS": {
+            "byte_accuracy": 0.225,
+            "bytes": 40,
+            "exact": 0,
+            "exact_match": 0.0,
+            "examples": 10,
+            "matches": 9
+          },
+          "CLK": {
+            "byte_accuracy": 0.25,
+            "bytes": 40,
+            "exact": 0,
+            "exact_match": 0.0,
+            "examples": 10,
+            "matches": 10
+          },
+          "PIN": {
+            "byte_accuracy": 0.75,
+            "bytes": 40,
+            "exact": 0,
+            "exact_match": 0.0,
+            "examples": 10,
+            "matches": 30
+          },
+          "all": {
+            "byte_accuracy": 0.31875,
+            "bytes": 160,
+            "exact": 0,
+            "exact_match": 0.0,
+            "examples": 40,
+            "matches": 51
+          }
+        },
+        "failures": [
+          {
+            "actual": "160e0a0a",
+            "expected": "160e0a0d",
+            "prompt": "PIN:D003>"
+          },
+          {
+            "actual": "0f0f0f0f",
+            "expected": "0f14120d",
+            "prompt": "BUS:A000>"
+          },
+          {
+            "actual": "0f0f0f0f",
+            "expected": "0f14120d",
+            "prompt": "BUS:B001>"
+          },
+          {
+            "actual": "17181718",
+            "expected": "171c130c",
+            "prompt": "CLK:B001>"
+          },
+          {
+            "actual": "17181718",
+            "expected": "171c130c",
+            "prompt": "CLK:N009>"
+          },
+          {
+            "actual": "0f0f0f0f",
+            "expected": "0f14120d",
+            "prompt": "BUS:L008>"
+          },
+          {
+            "actual": "17180e17",
+            "expected": "180e1718",
+            "prompt": "ADC:C002>"
+          },
+          {
+            "actual": "17180e0a",
+            "expected": "171c130c",
+            "prompt": "CLK:C002>"
+          }
+        ],
+        "loss": 1.3905274867283839,
+        "teacher_forced_accuracy": 0.65625
+      },
+      "test": {
+        "byte_perplexity": 1.003522886861204,
+        "continuation": {
+          "ADC": {
+            "byte_accuracy": 1.0,
+            "bytes": 40,
+            "exact": 10,
+            "exact_match": 1.0,
+            "examples": 10,
+            "matches": 40
+          },
+          "BUS": {
+            "byte_accuracy": 1.0,
+            "bytes": 40,
+            "exact": 10,
+            "exact_match": 1.0,
+            "examples": 10,
+            "matches": 40
+          },
+          "CLK": {
+            "byte_accuracy": 1.0,
+            "bytes": 40,
+            "exact": 10,
+            "exact_match": 1.0,
+            "examples": 10,
+            "matches": 40
+          },
+          "PIN": {
+            "byte_accuracy": 1.0,
+            "bytes": 40,
+            "exact": 10,
+            "exact_match": 1.0,
+            "examples": 10,
+            "matches": 40
+          },
+          "all": {
+            "byte_accuracy": 1.0,
+            "bytes": 160,
+            "exact": 40,
+            "exact_match": 1.0,
+            "examples": 40,
+            "matches": 160
+          }
+        },
+        "failures": [],
+        "loss": 0.0035166960307552154,
+        "teacher_forced_accuracy": 1.0
+      },
+      "train": {
+        "byte_perplexity": 1.0034536328506065,
+        "continuation": {
+          "ADC": {
+            "byte_accuracy": 1.0,
+            "bytes": 320,
+            "exact": 80,
+            "exact_match": 1.0,
+            "examples": 80,
+            "matches": 320
+          },
+          "BUS": {
+            "byte_accuracy": 1.0,
+            "bytes": 320,
+            "exact": 80,
+            "exact_match": 1.0,
+            "examples": 80,
+            "matches": 320
+          },
+          "CLK": {
+            "byte_accuracy": 1.0,
+            "bytes": 320,
+            "exact": 80,
+            "exact_match": 1.0,
+            "examples": 80,
+            "matches": 320
+          },
+          "PIN": {
+            "byte_accuracy": 1.0,
+            "bytes": 320,
+            "exact": 80,
+            "exact_match": 1.0,
+            "examples": 80,
+            "matches": 320
+          },
+          "all": {
+            "byte_accuracy": 1.0,
+            "bytes": 1280,
+            "exact": 320,
+            "exact_match": 1.0,
+            "examples": 320,
+            "matches": 1280
+          }
+        },
+        "failures": [],
+        "loss": 0.0034476827563648263,
+        "teacher_forced_accuracy": 1.0
+      },
+      "validation": {
+        "byte_perplexity": 1.0033975632432157,
+        "continuation": {
+          "ADC": {
+            "byte_accuracy": 1.0,
+            "bytes": 40,
+            "exact": 10,
+            "exact_match": 1.0,
+            "examples": 10,
+            "matches": 40
+          },
+          "BUS": {
+            "byte_accuracy": 1.0,
+            "bytes": 40,
+            "exact": 10,
+            "exact_match": 1.0,
+            "examples": 10,
+            "matches": 40
+          },
+          "CLK": {
+            "byte_accuracy": 1.0,
+            "bytes": 40,
+            "exact": 10,
+            "exact_match": 1.0,
+            "examples": 10,
+            "matches": 40
+          },
+          "PIN": {
+            "byte_accuracy": 1.0,
+            "bytes": 40,
+            "exact": 10,
+            "exact_match": 1.0,
+            "examples": 10,
+            "matches": 40
+          },
+          "all": {
+            "byte_accuracy": 1.0,
+            "bytes": 160,
+            "exact": 40,
+            "exact_match": 1.0,
+            "examples": 40,
+            "matches": 160
+          }
+        },
+        "failures": [],
+        "loss": 0.003391804565181953,
+        "teacher_forced_accuracy": 1.0
+      }
+    },
+    "float": {
+      "extrapolation": {
+        "byte_perplexity": 3.9451134941832664,
+        "continuation": {
+          "ADC": {
+            "byte_accuracy": 1.0,
+            "bytes": 40,
+            "exact": 10,
+            "exact_match": 1.0,
+            "examples": 10,
+            "matches": 40
+          },
+          "BUS": {
+            "byte_accuracy": 0.025,
+            "bytes": 40,
+            "exact": 0,
+            "exact_match": 0.0,
+            "examples": 10,
+            "matches": 1
+          },
+          "CLK": {
+            "byte_accuracy": 0.25,
+            "bytes": 40,
+            "exact": 0,
+            "exact_match": 0.0,
+            "examples": 10,
+            "matches": 10
+          },
+          "PIN": {
+            "byte_accuracy": 0.0,
+            "bytes": 40,
+            "exact": 0,
+            "exact_match": 0.0,
+            "examples": 10,
+            "matches": 0
+          },
+          "all": {
+            "byte_accuracy": 0.31875,
+            "bytes": 160,
+            "exact": 10,
+            "exact_match": 0.25,
+            "examples": 40,
+            "matches": 51
+          }
+        },
+        "failures": [
+          {
+            "actual": "0c0c0c0c",
+            "expected": "160e0a0d",
+            "prompt": "PIN:D003>"
+          },
+          {
+            "actual": "180e0a0a",
+            "expected": "0f14120d",
+            "prompt": "BUS:A000>"
+          },
+          {
+            "actual": "180e0a0a",
+            "expected": "0f14120d",
+            "prompt": "BUS:B001>"
+          },
+          {
+            "actual": "17180e0a",
+            "expected": "171c130c",
+            "prompt": "CLK:B001>"
+          },
+          {
+            "actual": "17180e0a",
+            "expected": "171c130c",
+            "prompt": "CLK:N009>"
+          },
+          {
+            "actual": "180e0a0a",
+            "expected": "0f14120d",
+            "prompt": "BUS:L008>"
+          },
+          {
+            "actual": "17180e0a",
+            "expected": "171c130c",
+            "prompt": "CLK:C002>"
+          },
+          {
+            "actual": "17180e17",
+            "expected": "171c130c",
+            "prompt": "CLK:D003>"
+          }
+        ],
+        "loss": 1.3724777230052478,
+        "teacher_forced_accuracy": 0.75
+      },
+      "test": {
+        "byte_perplexity": 1.00119752912126,
+        "continuation": {
+          "ADC": {
+            "byte_accuracy": 1.0,
+            "bytes": 40,
+            "exact": 10,
+            "exact_match": 1.0,
+            "examples": 10,
+            "matches": 40
+          },
+          "BUS": {
+            "byte_accuracy": 1.0,
+            "bytes": 40,
+            "exact": 10,
+            "exact_match": 1.0,
+            "examples": 10,
+            "matches": 40
+          },
+          "CLK": {
+            "byte_accuracy": 1.0,
+            "bytes": 40,
+            "exact": 10,
+            "exact_match": 1.0,
+            "examples": 10,
+            "matches": 40
+          },
+          "PIN": {
+            "byte_accuracy": 1.0,
+            "bytes": 40,
+            "exact": 10,
+            "exact_match": 1.0,
+            "examples": 10,
+            "matches": 40
+          },
+          "all": {
+            "byte_accuracy": 1.0,
+            "bytes": 160,
+            "exact": 40,
+            "exact_match": 1.0,
+            "examples": 40,
+            "matches": 160
+          }
+        },
+        "failures": [],
+        "loss": 0.0011968126551975425,
+        "teacher_forced_accuracy": 1.0
+      },
+      "train": {
+        "byte_perplexity": 1.0011976239121814,
+        "continuation": {
+          "ADC": {
+            "byte_accuracy": 1.0,
+            "bytes": 320,
+            "exact": 80,
+            "exact_match": 1.0,
+            "examples": 80,
+            "matches": 320
+          },
+          "BUS": {
+            "byte_accuracy": 1.0,
+            "bytes": 320,
+            "exact": 80,
+            "exact_match": 1.0,
+            "examples": 80,
+            "matches": 320
+          },
+          "CLK": {
+            "byte_accuracy": 1.0,
+            "bytes": 320,
+            "exact": 80,
+            "exact_match": 1.0,
+            "examples": 80,
+            "matches": 320
+          },
+          "PIN": {
+            "byte_accuracy": 1.0,
+            "bytes": 320,
+            "exact": 80,
+            "exact_match": 1.0,
+            "examples": 80,
+            "matches": 320
+          },
+          "all": {
+            "byte_accuracy": 1.0,
+            "bytes": 1280,
+            "exact": 320,
+            "exact_match": 1.0,
+            "examples": 320,
+            "matches": 1280
+          }
+        },
+        "failures": [],
+        "loss": 0.0011969073327352375,
+        "teacher_forced_accuracy": 1.0
+      },
+      "validation": {
+        "byte_perplexity": 1.0011949141376177,
+        "continuation": {
+          "ADC": {
+            "byte_accuracy": 1.0,
+            "bytes": 40,
+            "exact": 10,
+            "exact_match": 1.0,
+            "examples": 10,
+            "matches": 40
+          },
+          "BUS": {
+            "byte_accuracy": 1.0,
+            "bytes": 40,
+            "exact": 10,
+            "exact_match": 1.0,
+            "examples": 10,
+            "matches": 40
+          },
+          "CLK": {
+            "byte_accuracy": 1.0,
+            "bytes": 40,
+            "exact": 10,
+            "exact_match": 1.0,
+            "examples": 10,
+            "matches": 40
+          },
+          "PIN": {
+            "byte_accuracy": 1.0,
+            "bytes": 40,
+            "exact": 10,
+            "exact_match": 1.0,
+            "examples": 10,
+            "matches": 40
+          },
+          "all": {
+            "byte_accuracy": 1.0,
+            "bytes": 160,
+            "exact": 40,
+            "exact_match": 1.0,
+            "examples": 40,
+            "matches": 160
+          }
+        },
+        "failures": [],
+        "loss": 0.0011942007959177652,
+        "teacher_forced_accuracy": 1.0
+      }
+    },
+    "integer": {
+      "extrapolation": {
+        "byte_perplexity": 4.016968391762283,
+        "continuation": {
+          "ADC": {
+            "byte_accuracy": 0.05,
+            "bytes": 40,
+            "exact": 0,
+            "exact_match": 0.0,
+            "examples": 10,
+            "matches": 2
+          },
+          "BUS": {
+            "byte_accuracy": 0.225,
+            "bytes": 40,
+            "exact": 0,
+            "exact_match": 0.0,
+            "examples": 10,
+            "matches": 9
+          },
+          "CLK": {
+            "byte_accuracy": 0.25,
+            "bytes": 40,
+            "exact": 0,
+            "exact_match": 0.0,
+            "examples": 10,
+            "matches": 10
+          },
+          "PIN": {
+            "byte_accuracy": 0.75,
+            "bytes": 40,
+            "exact": 0,
+            "exact_match": 0.0,
+            "examples": 10,
+            "matches": 30
+          },
+          "all": {
+            "byte_accuracy": 0.31875,
+            "bytes": 160,
+            "exact": 0,
+            "exact_match": 0.0,
+            "examples": 40,
+            "matches": 51
+          }
+        },
+        "failures": [
+          {
+            "actual": "160e0a0a",
+            "expected": "160e0a0d",
+            "prompt": "PIN:D003>"
+          },
+          {
+            "actual": "0f0f0f0f",
+            "expected": "0f14120d",
+            "prompt": "BUS:A000>"
+          },
+          {
+            "actual": "0f0f0f0f",
+            "expected": "0f14120d",
+            "prompt": "BUS:B001>"
+          },
+          {
+            "actual": "17181718",
+            "expected": "171c130c",
+            "prompt": "CLK:B001>"
+          },
+          {
+            "actual": "17181718",
+            "expected": "171c130c",
+            "prompt": "CLK:N009>"
+          },
+          {
+            "actual": "0f0f0f0f",
+            "expected": "0f14120d",
+            "prompt": "BUS:L008>"
+          },
+          {
+            "actual": "17180e17",
+            "expected": "180e1718",
+            "prompt": "ADC:C002>"
+          },
+          {
+            "actual": "17180e0a",
+            "expected": "171c130c",
+            "prompt": "CLK:C002>"
+          }
+        ],
+        "loss": 1.3905274867283839,
+        "teacher_forced_accuracy": 0.65625
+      },
+      "test": {
+        "byte_perplexity": 1.003522886861204,
+        "continuation": {
+          "ADC": {
+            "byte_accuracy": 1.0,
+            "bytes": 40,
+            "exact": 10,
+            "exact_match": 1.0,
+            "examples": 10,
+            "matches": 40
+          },
+          "BUS": {
+            "byte_accuracy": 1.0,
+            "bytes": 40,
+            "exact": 10,
+            "exact_match": 1.0,
+            "examples": 10,
+            "matches": 40
+          },
+          "CLK": {
+            "byte_accuracy": 1.0,
+            "bytes": 40,
+            "exact": 10,
+            "exact_match": 1.0,
+            "examples": 10,
+            "matches": 40
+          },
+          "PIN": {
+            "byte_accuracy": 1.0,
+            "bytes": 40,
+            "exact": 10,
+            "exact_match": 1.0,
+            "examples": 10,
+            "matches": 40
+          },
+          "all": {
+            "byte_accuracy": 1.0,
+            "bytes": 160,
+            "exact": 40,
+            "exact_match": 1.0,
+            "examples": 40,
+            "matches": 160
+          }
+        },
+        "failures": [],
+        "loss": 0.0035166960307552154,
+        "teacher_forced_accuracy": 1.0
+      },
+      "train": {
+        "byte_perplexity": 1.0034536328506065,
+        "continuation": {
+          "ADC": {
+            "byte_accuracy": 1.0,
+            "bytes": 320,
+            "exact": 80,
+            "exact_match": 1.0,
+            "examples": 80,
+            "matches": 320
+          },
+          "BUS": {
+            "byte_accuracy": 1.0,
+            "bytes": 320,
+            "exact": 80,
+            "exact_match": 1.0,
+            "examples": 80,
+            "matches": 320
+          },
+          "CLK": {
+            "byte_accuracy": 1.0,
+            "bytes": 320,
+            "exact": 80,
+            "exact_match": 1.0,
+            "examples": 80,
+            "matches": 320
+          },
+          "PIN": {
+            "byte_accuracy": 1.0,
+            "bytes": 320,
+            "exact": 80,
+            "exact_match": 1.0,
+            "examples": 80,
+            "matches": 320
+          },
+          "all": {
+            "byte_accuracy": 1.0,
+            "bytes": 1280,
+            "exact": 320,
+            "exact_match": 1.0,
+            "examples": 320,
+            "matches": 1280
+          }
+        },
+        "failures": [],
+        "loss": 0.0034476827563648263,
+        "teacher_forced_accuracy": 1.0
+      },
+      "validation": {
+        "byte_perplexity": 1.0033975632432157,
+        "continuation": {
+          "ADC": {
+            "byte_accuracy": 1.0,
+            "bytes": 40,
+            "exact": 10,
+            "exact_match": 1.0,
+            "examples": 10,
+            "matches": 40
+          },
+          "BUS": {
+            "byte_accuracy": 1.0,
+            "bytes": 40,
+            "exact": 10,
+            "exact_match": 1.0,
+            "examples": 10,
+            "matches": 40
+          },
+          "CLK": {
+            "byte_accuracy": 1.0,
+            "bytes": 40,
+            "exact": 10,
+            "exact_match": 1.0,
+            "examples": 10,
+            "matches": 40
+          },
+          "PIN": {
+            "byte_accuracy": 1.0,
+            "bytes": 40,
+            "exact": 10,
+            "exact_match": 1.0,
+            "examples": 10,
+            "matches": 40
+          },
+          "all": {
+            "byte_accuracy": 1.0,
+            "bytes": 160,
+            "exact": 40,
+            "exact_match": 1.0,
+            "examples": 40,
+            "matches": 160
+          }
+        },
+        "failures": [],
+        "loss": 0.003391804565181953,
+        "teacher_forced_accuracy": 1.0
+      }
+    },
+    "unigram": {
+      "extrapolation": {
+        "byte_perplexity": null,
+        "continuation": {
+          "ADC": {
+            "byte_accuracy": 0.0,
+            "bytes": 40,
+            "exact": 0,
+            "exact_match": 0.0,
+            "examples": 10,
+            "matches": 0
+          },
+          "BUS": {
+            "byte_accuracy": 0.0,
+            "bytes": 40,
+            "exact": 0,
+            "exact_match": 0.0,
+            "examples": 10,
+            "matches": 0
+          },
+          "CLK": {
+            "byte_accuracy": 0.0,
+            "bytes": 40,
+            "exact": 0,
+            "exact_match": 0.0,
+            "examples": 10,
+            "matches": 0
+          },
+          "PIN": {
+            "byte_accuracy": 0.0,
+            "bytes": 40,
+            "exact": 0,
+            "exact_match": 0.0,
+            "examples": 10,
+            "matches": 0
+          },
+          "all": {
+            "byte_accuracy": 0.0,
+            "bytes": 160,
+            "exact": 0,
+            "exact_match": 0.0,
+            "examples": 40,
+            "matches": 0
+          }
+        },
+        "failures": [
+          {
+            "actual": "1e1e1e1e",
+            "expected": "160e0a0d",
+            "prompt": "PIN:D003>"
+          },
+          {
+            "actual": "1e1e1e1e",
+            "expected": "0f14120d",
+            "prompt": "BUS:A000>"
+          },
+          {
+            "actual": "1e1e1e1e",
+            "expected": "0f14120d",
+            "prompt": "BUS:B001>"
+          },
+          {
+            "actual": "1e1e1e1e",
+            "expected": "171c130c",
+            "prompt": "CLK:B001>"
+          },
+          {
+            "actual": "1e1e1e1e",
+            "expected": "171c130c",
+            "prompt": "CLK:N009>"
+          },
+          {
+            "actual": "1e1e1e1e",
+            "expected": "0f14120d",
+            "prompt": "BUS:L008>"
+          },
+          {
+            "actual": "1e1e1e1e",
+            "expected": "180e1718",
+            "prompt": "ADC:C002>"
+          },
+          {
+            "actual": "1e1e1e1e",
+            "expected": "171c130c",
+            "prompt": "CLK:C002>"
+          }
+        ],
+        "loss": null,
+        "teacher_forced_accuracy": null
+      },
+      "test": {
+        "byte_perplexity": null,
+        "continuation": {
+          "ADC": {
+            "byte_accuracy": 0.0,
+            "bytes": 40,
+            "exact": 0,
+            "exact_match": 0.0,
+            "examples": 10,
+            "matches": 0
+          },
+          "BUS": {
+            "byte_accuracy": 0.0,
+            "bytes": 40,
+            "exact": 0,
+            "exact_match": 0.0,
+            "examples": 10,
+            "matches": 0
+          },
+          "CLK": {
+            "byte_accuracy": 0.0,
+            "bytes": 40,
+            "exact": 0,
+            "exact_match": 0.0,
+            "examples": 10,
+            "matches": 0
+          },
+          "PIN": {
+            "byte_accuracy": 0.0,
+            "bytes": 40,
+            "exact": 0,
+            "exact_match": 0.0,
+            "examples": 10,
+            "matches": 0
+          },
+          "all": {
+            "byte_accuracy": 0.0,
+            "bytes": 160,
+            "exact": 0,
+            "exact_match": 0.0,
+            "examples": 40,
+            "matches": 0
+          }
+        },
+        "failures": [
+          {
+            "actual": "1e1e1e1e",
+            "expected": "0f14120d",
+            "prompt": "BUS:B4>"
+          },
+          {
+            "actual": "1e1e1e1e",
+            "expected": "180e1718",
+            "prompt": "ADC:A3>"
+          },
+          {
+            "actual": "1e1e1e1e",
+            "expected": "180e1718",
+            "prompt": "ADC:B4>"
+          },
+          {
+            "actual": "1e1e1e1e",
+            "expected": "171c130c",
+            "prompt": "CLK:L6>"
+          },
+          {
+            "actual": "1e1e1e1e",
+            "expected": "0f14120d",
+            "prompt": "BUS:L1>"
+          },
+          {
+            "actual": "1e1e1e1e",
+            "expected": "0f14120d",
+            "prompt": "BUS:B3>"
+          },
+          {
+            "actual": "1e1e1e1e",
+            "expected": "160e0a0d",
+            "prompt": "PIN:D1>"
+          },
+          {
+            "actual": "1e1e1e1e",
+            "expected": "171c130c",
+            "prompt": "CLK:N4>"
+          }
+        ],
+        "loss": null,
+        "teacher_forced_accuracy": null
+      },
+      "train": {
+        "byte_perplexity": null,
+        "continuation": {
+          "ADC": {
+            "byte_accuracy": 0.0,
+            "bytes": 320,
+            "exact": 0,
+            "exact_match": 0.0,
+            "examples": 80,
+            "matches": 0
+          },
+          "BUS": {
+            "byte_accuracy": 0.0,
+            "bytes": 320,
+            "exact": 0,
+            "exact_match": 0.0,
+            "examples": 80,
+            "matches": 0
+          },
+          "CLK": {
+            "byte_accuracy": 0.0,
+            "bytes": 320,
+            "exact": 0,
+            "exact_match": 0.0,
+            "examples": 80,
+            "matches": 0
+          },
+          "PIN": {
+            "byte_accuracy": 0.0,
+            "bytes": 320,
+            "exact": 0,
+            "exact_match": 0.0,
+            "examples": 80,
+            "matches": 0
+          },
+          "all": {
+            "byte_accuracy": 0.0,
+            "bytes": 1280,
+            "exact": 0,
+            "exact_match": 0.0,
+            "examples": 320,
+            "matches": 0
+          }
+        },
+        "failures": [
+          {
+            "actual": "1e1e1e1e",
+            "expected": "180e1718",
+            "prompt": "ADC:B0>"
+          },
+          {
+            "actual": "1e1e1e1e",
+            "expected": "180e1718",
+            "prompt": "ADC:N8>"
+          },
+          {
+            "actual": "1e1e1e1e",
+            "expected": "0f14120d",
+            "prompt": "BUS:I7>"
+          },
+          {
+            "actual": "1e1e1e1e",
+            "expected": "180e1718",
+            "prompt": "ADC:D6>"
+          },
+          {
+            "actual": "1e1e1e1e",
+            "expected": "0f14120d",
+            "prompt": "BUS:C1>"
+          },
+          {
+            "actual": "1e1e1e1e",
+            "expected": "0f14120d",
+            "prompt": "BUS:D3>"
+          },
+          {
+            "actual": "1e1e1e1e",
+            "expected": "171c130c",
+            "prompt": "CLK:N1>"
+          },
+          {
+            "actual": "1e1e1e1e",
+            "expected": "171c130c",
+            "prompt": "CLK:C5>"
+          }
+        ],
+        "loss": null,
+        "teacher_forced_accuracy": null
+      },
+      "validation": {
+        "byte_perplexity": null,
+        "continuation": {
+          "ADC": {
+            "byte_accuracy": 0.0,
+            "bytes": 40,
+            "exact": 0,
+            "exact_match": 0.0,
+            "examples": 10,
+            "matches": 0
+          },
+          "BUS": {
+            "byte_accuracy": 0.0,
+            "bytes": 40,
+            "exact": 0,
+            "exact_match": 0.0,
+            "examples": 10,
+            "matches": 0
+          },
+          "CLK": {
+            "byte_accuracy": 0.0,
+            "bytes": 40,
+            "exact": 0,
+            "exact_match": 0.0,
+            "examples": 10,
+            "matches": 0
+          },
+          "PIN": {
+            "byte_accuracy": 0.0,
+            "bytes": 40,
+            "exact": 0,
+            "exact_match": 0.0,
+            "examples": 10,
+            "matches": 0
+          },
+          "all": {
+            "byte_accuracy": 0.0,
+            "bytes": 160,
+            "exact": 0,
+            "exact_match": 0.0,
+            "examples": 40,
+            "matches": 0
+          }
+        },
+        "failures": [
+          {
+            "actual": "1e1e1e1e",
+            "expected": "180e1718",
+            "prompt": "ADC:N7>"
+          },
+          {
+            "actual": "1e1e1e1e",
+            "expected": "171c130c",
+            "prompt": "CLK:L8>"
+          },
+          {
+            "actual": "1e1e1e1e",
+            "expected": "180e1718",
+            "prompt": "ADC:I9>"
+          },
+          {
+            "actual": "1e1e1e1e",
+            "expected": "0f14120d",
+            "prompt": "BUS:B1>"
+          },
+          {
+            "actual": "1e1e1e1e",
+            "expected": "160e0a0d",
+            "prompt": "PIN:H4>"
+          },
+          {
+            "actual": "1e1e1e1e",
+            "expected": "180e1718",
+            "prompt": "ADC:A4>"
+          },
+          {
+            "actual": "1e1e1e1e",
+            "expected": "160e0a0d",
+            "prompt": "PIN:C7>"
+          },
+          {
+            "actual": "1e1e1e1e",
+            "expected": "0f14120d",
+            "prompt": "BUS:C9>"
+          }
+        ],
+        "loss": null,
+        "teacher_forced_accuracy": null
+      }
+    }
+  },
+  "profile": "hardwired8"
+}

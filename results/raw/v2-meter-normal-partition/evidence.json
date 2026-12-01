@@ -1,0 +1,63 @@
+{
+  "backend": "hardwired",
+  "bitstream_sha256": "a3a2f100462fc95ab3dbe306abb0fae8a2916bec3a788d2be8905171023475c6",
+  "build_id": "fe8e5503eca269257ad4a13226111b41cd89c4d946f9e26a3e3f67dfe6e99bd5",
+  "clock_hz": 27000000,
+  "configuration_dir": "68cc30f019219f38",
+  "device": "GW2AR-LV18QN88C8/I7",
+  "family": "GW2A-18C",
+  "fixed_tile_cells": {
+    "ALU": 1155,
+    "DFFE": 56,
+    "DFFRE": 6,
+    "LUT1": 1,
+    "LUT3": 1
+  },
+  "flat_cells": {
+    "ALU": 2720,
+    "DFF": 56,
+    "DFFE": 686,
+    "DFFR": 6,
+    "DFFRE": 935,
+    "DFFS": 2,
+    "DFFSE": 39,
+    "GND": 1,
+    "IBUF": 3,
+    "LUT1": 235,
+    "LUT2": 425,
+    "LUT3": 1234,
+    "LUT4": 1934,
+    "MULT18X18": 4,
+    "MULT9X9": 1,
+    "MUX2_LUT5": 417,
+    "MUX2_LUT6": 50,
+    "MUX2_LUT7": 14,
+    "MUX2_LUT8": 1,
+    "OBUF": 2,
+    "RAM16SDP4": 52,
+    "VCC": 1
+  },
+  "hardware": {
+    "binary_lanes": 8,
+    "constant_parameters": false,
+    "dense_lanes": 1,
+    "fixed_strategy": "partition"
+  },
+  "model_id": "f49f6a3830fd7b04a3e6f69e762130c3ddef66ed38d37e409038430996ff2387",
+  "ports": [
+    "clk",
+    "led",
+    "reset_button",
+    "uart_rx_pin",
+    "uart_tx_pin"
+  ],
+  "profile": "hardwired8",
+  "sanity": false,
+  "seed": 42,
+  "sign_rom_cells": {},
+  "tool_versions": {
+    "nextpnr-himbaechel": "\"nextpnr-himbaechel\" -- Next Generation Place and Route (Version nextpnr-0.11.1-134-ge8cf7979)",
+    "yosys": "Yosys 0.71+140 (git sha1 0aea618d4, Release, Clang /usr/bin/clang++ 21.1.8)"
+  },
+  "toolchain": "oss"
+}

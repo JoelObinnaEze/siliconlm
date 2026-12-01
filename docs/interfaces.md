@@ -60,3 +60,30 @@ one byte from the word and the projection consumes the whole word. The key
 cache splits channels across banks, writes the addressed byte and reads one
 aligned group per issue. The value cache uses a single byte port. All reads
 keep the existing one-cycle synchronous latency.
+
+## V2 activity counters
+
+V2 adds GET_ACTIVITY (`0x12`) with an empty payload. The reply (`0x85`)
+contains ten little-endian uint64 fields for the last successful generation.
+It is cleared by reset, RESET_CONTEXT, and acceptance of a new generation.
+The original INFO, TOKEN and DONE sizes stay stable.
+
+| Offset | Field |
+|--:|---|
+| 0 | Nonbinary learned ROM issues |
+| 8 | Immutable constant-selector issues |
+| 16 | Logical specialized coefficient uses |
+| 24 | K/V read issues |
+| 32 | K/V scalar writes |
+| 40 | Compute-classified cycles |
+| 48 | Sign memory wait cycles |
+| 56 | Other control cycles |
+| 64 | Cycles issuing one or more logical activation accesses |
+| 72 | Prefill core cycles before the first output projection |
+
+The compute, memory-wait and control categories partition the original core
+counter. Part of compute includes the attention schedule and its deterministic
+cache access latency. Sign memory wait counts unmet ready or valid handshakes.
+The activation count measures issue cycles. It is distinct from bytes or
+transistor activity. The host validates coefficient, KV, parameter and prefill
+counts against the manifest and records UART time to first token separately.

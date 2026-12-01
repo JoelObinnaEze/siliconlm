@@ -1,0 +1,188 @@
+{
+  "distinct_signals": 1128,
+  "known_bit_transitions": 8317627,
+  "most_active": [
+    {
+      "names": [
+        "core_tb.activity_counters",
+        "core_tb.dut.activity_counters"
+      ],
+      "toggles": 427032,
+      "width": 640
+    },
+    {
+      "names": [
+        "core_tb.counters",
+        "core_tb.dut.counters"
+      ],
+      "toggles": 333746,
+      "width": 768
+    },
+    {
+      "names": [
+        "core_tb.dut.token_engine.norm_math.source"
+      ],
+      "toggles": 274514,
+      "width": 32
+    },
+    {
+      "names": [
+        "core_tb.dut.token_engine.head_sum",
+        "core_tb.dut.token_engine.head_terms.sum"
+      ],
+      "toggles": 268766,
+      "width": 32
+    },
+    {
+      "names": [
+        "core_tb.clk",
+        "core_tb.dut.clk",
+        "core_tb.dut.token_engine.clk",
+        "core_tb.dut.token_engine.constants.clk",
+        "core_tb.dut.token_engine.norm_math.clk",
+        "core_tb.dut.token_engine.cache.clk",
+        "core_tb.dut.token_engine.attn.clk",
+        "core_tb.dut.token_engine.attn.exponential.clk",
+        "core_tb.dut.token_engine.attn.divider.clk"
+      ],
+      "toggles": 221108,
+      "width": 1
+    },
+    {
+      "names": [
+        "core_tb.dut.watchdog_count"
+      ],
+      "toggles": 221058,
+      "width": 25
+    },
+    {
+      "names": [
+        "core_tb.dut.core_cycles"
+      ],
+      "toggles": 220819,
+      "width": 25
+    },
+    {
+      "names": [
+        "core_tb.dut.compute_cycles"
+      ],
+      "toggles": 186921,
+      "width": 25
+    },
+    {
+      "names": [
+        "core_tb.dut.token_engine.attn.score_term",
+        "core_tb.dut.token_engine.attn.score_terms.sum"
+      ],
+      "toggles": 152628,
+      "width": 32
+    },
+    {
+      "names": [
+        "core_tb.dut.token_engine.head_terms.product[0]"
+      ],
+      "toggles": 133678,
+      "width": 16
+    },
+    {
+      "names": [
+        "core_tb.dut.prefill_cycles"
+      ],
+      "toggles": 107529,
+      "width": 25
+    },
+    {
+      "names": [
+        "core_tb.dut.token_engine.norm_math.shifted"
+      ],
+      "toggles": 106447,
+      "width": 20
+    },
+    {
+      "names": [
+        "core_tb.dut.decode_cycles"
+      ],
+      "toggles": 105668,
+      "width": 25
+    },
+    {
+      "names": [
+        "core_tb.dut.token_engine.norm_math.residual"
+      ],
+      "toggles": 102117,
+      "width": 20
+    },
+    {
+      "names": [
+        "core_tb.dut.token_engine.attn.divider.source"
+      ],
+      "toggles": 101754,
+      "width": 32
+    },
+    {
+      "names": [
+        "core_tb.dut.token_engine.stage_ticks[1]"
+      ],
+      "toggles": 95755,
+      "width": 32
+    },
+    {
+      "names": [
+        "core_tb.dut.token_engine.norm_math.remainder"
+      ],
+      "toggles": 94567,
+      "width": 20
+    },
+    {
+      "names": [
+        "core_tb.dut.token_engine.logit"
+      ],
+      "toggles": 85288,
+      "width": 32
+    },
+    {
+      "names": [
+        "core_tb.dut.token_engine.norm_math.remaining"
+      ],
+      "toggles": 82944,
+      "width": 6
+    },
+    {
+      "names": [
+        "core_tb.dut.token_engine.attn.score_terms.product[0]"
+      ],
+      "toggles": 74468,
+      "width": 16
+    },
+    {
+      "names": [
+        "core_tb.dut.token_engine.attn.value_term"
+      ],
+      "toggles": 64263,
+      "width": 22
+    },
+    {
+      "names": [
+        "core_tb.dut.token_engine.stage_ticks[3]"
+      ],
+      "toggles": 62776,
+      "width": 32
+    },
+    {
+      "names": [
+        "core_tb.dut.token_engine.fixed_sum",
+        "core_tb.dut.token_engine.g_fixed.tile.sum"
+      ],
+      "toggles": 61510,
+      "width": 32
+    },
+    {
+      "names": [
+        "core_tb.dut.token_engine.state"
+      ],
+      "toggles": 55224,
+      "width": 5
+    }
+  ],
+  "observation_ticks": 1105540
+}

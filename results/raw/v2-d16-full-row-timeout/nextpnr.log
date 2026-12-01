@@ -1,0 +1,355 @@
+Info: Using uarch 'gowin' for device 'GW2AR-LV18QN88C8/I7'
+Info: constraining clock net 'clk' to 27.00 MHz
+
+Info: Cell O_sdram_clk not found
+Info: Cell O_sdram_cke not found
+Info: Cell O_sdram_cs_n not found
+Info: Cell O_sdram_cas_n not found
+Info: Cell O_sdram_ras_n not found
+Info: Cell O_sdram_wen_n not found
+Info: Cell O_sdram_dqm[0] not found
+Info: Cell O_sdram_dqm[1] not found
+Info: Cell O_sdram_dqm[2] not found
+Info: Cell O_sdram_dqm[3] not found
+Info: Cell O_sdram_addr[0] not found
+Info: Cell O_sdram_addr[1] not found
+Info: Cell O_sdram_addr[2] not found
+Info: Cell O_sdram_addr[3] not found
+Info: Cell O_sdram_addr[4] not found
+Info: Cell O_sdram_addr[5] not found
+Info: Cell O_sdram_addr[6] not found
+Info: Cell O_sdram_addr[7] not found
+Info: Cell O_sdram_addr[8] not found
+Info: Cell O_sdram_addr[9] not found
+Info: Cell O_sdram_addr[10] not found
+Info: Cell O_sdram_ba[0] not found
+Info: Cell O_sdram_ba[1] not found
+Info: Cell IO_sdram_dq[0] not found
+Info: Cell IO_sdram_dq[1] not found
+Info: Cell IO_sdram_dq[2] not found
+Info: Cell IO_sdram_dq[3] not found
+Info: Cell IO_sdram_dq[4] not found
+Info: Cell IO_sdram_dq[5] not found
+Info: Cell IO_sdram_dq[6] not found
+Info: Cell IO_sdram_dq[7] not found
+Info: Cell IO_sdram_dq[8] not found
+Info: Cell IO_sdram_dq[9] not found
+Info: Cell IO_sdram_dq[10] not found
+Info: Cell IO_sdram_dq[11] not found
+Info: Cell IO_sdram_dq[12] not found
+Info: Cell IO_sdram_dq[13] not found
+Info: Cell IO_sdram_dq[14] not found
+Info: Cell IO_sdram_dq[15] not found
+Info: Cell IO_sdram_dq[16] not found
+Info: Cell IO_sdram_dq[17] not found
+Info: Cell IO_sdram_dq[18] not found
+Info: Cell IO_sdram_dq[19] not found
+Info: Cell IO_sdram_dq[20] not found
+Info: Cell IO_sdram_dq[21] not found
+Info: Cell IO_sdram_dq[22] not found
+Info: Cell IO_sdram_dq[23] not found
+Info: Cell IO_sdram_dq[24] not found
+Info: Cell IO_sdram_dq[25] not found
+Info: Cell IO_sdram_dq[26] not found
+Info: Cell IO_sdram_dq[27] not found
+Info: Cell IO_sdram_dq[28] not found
+Info: Cell IO_sdram_dq[29] not found
+Info: Cell IO_sdram_dq[30] not found
+Info: Cell IO_sdram_dq[31] not found
+Info: Reading constraints...
+Info: Create constant nets...
+Info: Modify LUTs...
+Info: Pack IOBs...
+Info: Pack I3C IOs...
+Info: Pack MIPI IOs...
+Info: Pack diff IOBs...
+Info: Pack FFs into IO cells...
+Info: Pack IODELAY...
+Info: Pack Input Edge Monitors...
+Info: Pack IO logic...
+Info: Pack DESER16 logic...
+Info: Pack GSR...
+Info: Pack HCLK cells...
+Info: Pack DLLDLYs...
+Info: Pack wide LUTs...
+Info: Packed MUX2_LUT8:47, MUX2_LU7:30, MUX2_LUT6:103, MUX2_LUT5:1019
+Info: Pack ALUs...
+Info: Pack SSRAMs...
+Info: Constrained 465 LUTFF pairs.
+Info: Pack PLL...
+Info: Pack ADC...
+Info: Pack GW JTAG...
+Info: Pack BSRAMs...
+Info: Pack DSP...
+Info: Pack INV...
+Info: Pack buffered nets...
+Info: Pack EMCU and UserFlash cells...
+Info: Pack UserFlash cells...
+Info: Pack DQCE cells...
+Info: Pack DCS cells...
+Info: Checksum: 0x7781bce5
+
+Info: Device utilisation:
+Info: 	                 VCC:       1/      1   100%
+Info: 	                 IOB:       5/     66     7%
+Info: 	                LUT4:   13896/  20736    67%
+Info: 	            IOLOGICI:       0/    384     0%
+Info: 	            IOLOGICO:       0/    384     0%
+Info: 	           MUX2_LUT5:    1721/  10368    16%
+Info: 	           MUX2_LUT6:     351/   5184     6%
+Info: 	           MUX2_LUT7:     124/   2592     4%
+Info: 	           MUX2_LUT8:      47/   2592     1%
+Info: 	                 ALU:    4538/  15552    29%
+Info: 	                 GND:       1/      1   100%
+Info: 	                 DFF:    2018/  15552    12%
+Info: 	           RAM16SDP4:      20/    648     3%
+Info: 	               BSRAM:       2/     46     4%
+Info: 	              ALU54D:       0/     24     0%
+Info: 	     MULTADDALU18X18:       0/     24     0%
+Info: 	        MULTALU18X18:       0/     24     0%
+Info: 	        MULTALU36X18:       0/     24     0%
+Info: 	           MULT36X36:       0/     12     0%
+Info: 	           MULT18X18:       4/     48     8%
+Info: 	             MULT9X9:       1/     96     1%
+Info: 	              PADD18:       0/     48     0%
+Info: 	               PADD9:       0/     96     0%
+Info: 	                 GSR:       1/      1   100%
+Info: 	                 OSC:       0/      1     0%
+Info: 	                rPLL:       0/      2     0%
+Info: 	             GW_JTAG:       0/      1     0%
+Info: 	                BUFG:       1/     24     4%
+Info: 	                DQCE:       0/     24     0%
+Info: 	                 DCS:       0/      8     0%
+Info: 	               DHCEN:       0/     24     0%
+Info: 	              CLKDIV:       0/      8     0%
+Info: 	             CLKDIV2:       0/     16     0%
+
+Info: Running custom HCLK placer...
+Info: Placed 0 cells based on constraints.
+Info: Creating initial analytic placement for 8747 cells, random placement wirelen = 600586.
+Info:     at initial placer iter 0, wirelen = 5102
+Info:     at initial placer iter 1, wirelen = 3676
+Info:     at initial placer iter 2, wirelen = 3630
+Info:     at initial placer iter 3, wirelen = 3549
+Info: Running main analytical placer, max placement attempts per cell = 64683938.
+Info:     at iteration #1, type ALL: wirelen solved = 3447, spread = 194699, legal = 370956; time = 12.38s
+Info:     at iteration #2, type ALL: wirelen solved = 7250, spread = 157883, legal = 307859; time = 4.60s
+Info:     at iteration #3, type ALL: wirelen solved = 11510, spread = 134410, legal = 257891; time = 3.54s
+Info:     at iteration #4, type ALL: wirelen solved = 14088, spread = 123642, legal = 259051; time = 3.55s
+Info:     at iteration #5, type ALL: wirelen solved = 16065, spread = 130275, legal = 253080; time = 3.37s
+Info:     at iteration #6, type ALL: wirelen solved = 19928, spread = 127581, legal = 250243; time = 3.64s
+Info:     at iteration #7, type ALL: wirelen solved = 21399, spread = 128199, legal = 247110; time = 3.98s
+Info:     at iteration #8, type ALL: wirelen solved = 27354, spread = 130102, legal = 232236; time = 3.55s
+Info:     at iteration #9, type ALL: wirelen solved = 30564, spread = 139789, legal = 238562; time = 3.48s
+Info:     at iteration #10, type ALL: wirelen solved = 35938, spread = 137953, legal = 199527; time = 2.74s
+Info:     at iteration #11, type ALL: wirelen solved = 36604, spread = 122405, legal = 199762; time = 2.88s
+Info:     at iteration #12, type ALL: wirelen solved = 39896, spread = 138408, legal = 211108; time = 3.13s
+Info:     at iteration #13, type ALL: wirelen solved = 42305, spread = 116638, legal = 181462; time = 1.94s
+Info:     at iteration #14, type ALL: wirelen solved = 44004, spread = 131675, legal = 199212; time = 3.38s
+Info:     at iteration #15, type ALL: wirelen solved = 44419, spread = 124240, legal = 167206; time = 2.27s
+Info:     at iteration #16, type ALL: wirelen solved = 45640, spread = 133895, legal = 198506; time = 3.69s
+Info:     at iteration #17, type ALL: wirelen solved = 51053, spread = 120205, legal = 163490; time = 1.55s
+Info:     at iteration #18, type ALL: wirelen solved = 49217, spread = 122591, legal = 191007; time = 3.34s
+Info:     at iteration #19, type ALL: wirelen solved = 56511, spread = 115981, legal = 167486; time = 2.24s
+Info:     at iteration #20, type ALL: wirelen solved = 57970, spread = 113828, legal = 160643; time = 2.43s
+Info:     at iteration #21, type ALL: wirelen solved = 56039, spread = 124871, legal = 207660; time = 5.45s
+Info:     at iteration #22, type ALL: wirelen solved = 60203, spread = 111908, legal = 169046; time = 2.73s
+Info:     at iteration #23, type ALL: wirelen solved = 61003, spread = 120920, legal = 171897; time = 3.21s
+Info:     at iteration #24, type ALL: wirelen solved = 59329, spread = 113174, legal = 174456; time = 2.96s
+Info:     at iteration #25, type ALL: wirelen solved = 63232, spread = 113434, legal = 170218; time = 2.81s
+Info: HeAP Placer Time: 96.51s
+Info:   of which solving equations: 11.11s
+Info:   of which spreading cells: 2.08s
+Info:   of which strict legalisation: 77.18s
+
+Info: Running simulated annealing placer for refinement.
+Info:   at iteration #1: temp = 0.000000, timing cost = 2352, wirelen = 160643
+Info:   at iteration #5: temp = 0.000000, timing cost = 2520, wirelen = 109830
+Info:   at iteration #10: temp = 0.000000, timing cost = 2715, wirelen = 100790
+Info:   at iteration #15: temp = 0.000000, timing cost = 2710, wirelen = 97540
+Info:   at iteration #20: temp = 0.000000, timing cost = 2681, wirelen = 95494
+Info:   at iteration #25: temp = 0.000000, timing cost = 2648, wirelen = 94517
+Info:   at iteration #30: temp = 0.000000, timing cost = 2644, wirelen = 94232
+Info:   at iteration #35: temp = 0.000000, timing cost = 2620, wirelen = 94133
+Info:   at iteration #40: temp = 0.000000, timing cost = 2633, wirelen = 94091
+Info:   at iteration #42: temp = 0.000000, timing cost = 2625, wirelen = 94086
+Info: SA placement time 148.60s
+
+Info: Max frequency for clock 'controller.clk': 44.03 MHz (PASS at 27.00 MHz)
+
+Info: Slack histogram:
+Info:  legend: times are in ps
+Info:          * represents 9 endpoint(s)
+Info:          + represents [1,9) endpoint(s)
+Info: [ 14324,  15447) |+
+Info: [ 15447,  16570) |+
+Info: [ 16570,  17693) |+
+Info: [ 17693,  18816) |+
+Info: [ 18816,  19939) |+
+Info: [ 19939,  21062) |****************+
+Info: [ 21062,  22185) |**********************************+
+Info: [ 22185,  23308) |**********************+
+Info: [ 23308,  24431) |*************************+
+Info: [ 24431,  25554) |**************************************+
+Info: [ 25554,  26677) |*****************+
+Info: [ 26677,  27800) |**************************+
+Info: [ 27800,  28923) |********************+
+Info: [ 28923,  30046) |*********************+
+Info: [ 30046,  31169) |******************************************+
+Info: [ 31169,  32292) |********************************+
+Info: [ 32292,  33415) |************************************************************
+Info: [ 33415,  34538) |****************************************+
+Info: [ 34538,  35661) |*************************************************+
+Info: [ 35661,  36784) |*********************************************+
+Info: Checksum: 0x24c2d953
+Info: Routing globals...
+Info:     'controller.clk' net was routed.
+Info:     'controller.core.token_engine.constants.scales_data_DFFE_Q_2_D_LUT4_F_I3_LUT4_F_2_I3_LUT4_I3_F_LUT4_F_1_I3_LUT4_F_I3_LUT2_I1_F_ALU_SUM_1_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_1_COUT_ALU_CIN_SUM_ALU_SUM_COUT_ALU_CIN_SUM_ALU_SUM_1_CIN_ALU_COUT_SUM_ALU_SUM_COUT_ALU_CIN_SUM_ALU_SUM_1_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_SUM[1]' is routed using segments.
+Info:     'controller.core.token_engine.constants.scales_data_DFFE_Q_2_D_LUT4_F_I3_LUT4_F_2_I3_LUT4_I3_F_LUT4_F_1_I3_LUT4_F_I3_LUT2_I1_F_ALU_SUM_1_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_COUT_ALU_CIN_SUM_ALU_SUM_1_COUT_ALU_CIN_COUT_ALU_CIN_SUM_ALU_SUM_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_SUM_ALU_SUM_COUT_ALU_CIN_SUM_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_SUM[1]' is routed using segments.
+Info:     'controller.core.token_engine.constants.scales_data_DFFE_Q_2_D_LUT4_F_I3_LUT4_F_2_I3_LUT4_I3_F_LUT4_F_1_I3_LUT4_F_I3_LUT2_I1_F_ALU_SUM_1_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_1_COUT_ALU_CIN_SUM_ALU_SUM_COUT_ALU_CIN_SUM_ALU_SUM_1_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_SUM_ALU_SUM_COUT_ALU_CIN_SUM_LUT4_F_I1[3]' is routed using segments.
+Info:     'controller.core.token_engine.constants.scales_data_DFFE_Q_2_D_LUT4_F_I3_LUT4_F_2_I3_LUT4_I3_F_LUT4_F_1_I3_LUT4_F_I3_LUT2_I1_F_ALU_SUM_1_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_1_COUT_ALU_CIN_SUM_ALU_SUM_COUT_ALU_CIN_SUM_ALU_SUM_1_CIN_ALU_COUT_SUM_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_SUM[1]' is routed using segments.
+Info:     'controller.core.token_engine.constants.scales_data_DFFE_Q_2_D_LUT4_F_I3_LUT4_F_2_I3_LUT4_I3_F_LUT4_F_1_I3_LUT4_F_I3_LUT2_I1_F_ALU_SUM_1_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_1_COUT_ALU_CIN_SUM_ALU_SUM_COUT_ALU_CIN_SUM_ALU_SUM_1_CIN_ALU_COUT_SUM_ALU_SUM_COUT_ALU_CIN_SUM_ALU_SUM_1_COUT_ALU_CIN_SUM_ALU_SUM_CIN_ALU_COUT_SUM_ALU_SUM_COUT_ALU_CIN_SUM_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_SUM[1]' is routed using segments.
+Info:     'controller.core.token_engine.constants.scales_data_DFFE_Q_2_D_LUT4_F_I3_LUT4_F_2_I3_LUT4_I3_F_LUT4_F_1_I3_LUT4_F_I3_LUT2_I1_F_ALU_SUM_1_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_1_COUT_ALU_CIN_SUM_ALU_SUM_COUT_ALU_CIN_SUM_ALU_SUM_1_CIN_ALU_COUT_SUM_ALU_SUM_COUT_ALU_CIN_SUM_ALU_SUM_1_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_SUM[2]' is routed using segments.
+Info:     'controller.core.token_engine.constants.scales_data_DFFE_Q_2_D_LUT4_F_I3_LUT4_F_2_I3_LUT4_I3_F_LUT4_F_1_I3_LUT4_F_I3_LUT2_I1_F_ALU_SUM_1_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_1_COUT_ALU_CIN_SUM_ALU_SUM_COUT_ALU_CIN_SUM_ALU_SUM_1_CIN_ALU_COUT_SUM_ALU_SUM_COUT_ALU_CIN_SUM_ALU_SUM_1_COUT_ALU_CIN_SUM_ALU_SUM_CIN_ALU_COUT_SUM_ALU_SUM_COUT_ALU_CIN_SUM_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_SUM[1]' is routed using segments.
+Info:     'controller.core.token_engine.constants.scales_data_DFFE_Q_2_D_LUT4_F_I3_LUT4_F_2_I3_LUT4_I3_F_LUT4_F_1_I3_LUT4_F_I3_LUT2_I1_F_ALU_SUM_1_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_1_COUT_ALU_CIN_SUM_ALU_SUM_COUT_ALU_CIN_SUM_ALU_SUM_1_CIN_ALU_COUT_SUM_ALU_SUM_COUT_ALU_CIN_SUM_ALU_SUM_1_COUT_ALU_CIN_SUM_ALU_SUM_CIN_ALU_COUT_SUM_ALU_SUM_COUT_ALU_CIN_SUM_ALU_SUM_COUT_ALU_CIN_SUM[1]' is routed using segments.
+Info:     'controller.core.token_engine.constants.scales_data_DFFE_Q_2_D_LUT4_F_I3_LUT4_F_2_I3_LUT4_I3_F_LUT4_F_1_I3_LUT4_F_I3_LUT2_I1_F_ALU_SUM_1_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_1_COUT_ALU_CIN_SUM_ALU_SUM_COUT_ALU_CIN_SUM_ALU_SUM_1_CIN_ALU_COUT_SUM_ALU_SUM_COUT_ALU_CIN_SUM_ALU_SUM_1_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_SUM[1]' is routed using segments.
+Info:     'controller.core.token_engine.constants.scales_data_DFFE_Q_2_D_LUT4_F_I3_LUT4_F_2_I3_LUT4_I3_F_LUT4_F_1_I3_LUT4_F_I3_LUT2_I1_F_ALU_SUM_1_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_1_COUT_ALU_CIN_SUM_ALU_SUM_COUT_ALU_CIN_SUM_ALU_SUM_1_CIN_ALU_COUT_SUM_ALU_SUM_COUT_ALU_CIN_SUM_ALU_SUM_1_COUT_ALU_CIN_SUM_ALU_SUM_1_CIN_ALU_COUT_CIN_ALU_COUT_SUM' is routed using segments.
+Info:     'controller.core.token_engine.constants.scales_data_DFFE_Q_2_D_LUT4_F_I3_LUT4_F_2_I3_LUT4_I3_F_LUT4_F_1_I3_LUT4_F_I3_LUT2_I1_F_ALU_SUM_1_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_1_COUT_ALU_CIN_SUM_ALU_SUM_COUT_ALU_CIN_SUM_ALU_SUM_1_CIN_ALU_COUT_SUM_ALU_SUM_COUT_ALU_CIN_SUM_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_SUM[0]' is routed using segments.
+Info:     'controller.core.token_engine.constants.scales_data_DFFE_Q_2_D_LUT4_F_I3_LUT4_F_2_I3_LUT4_I3_F_LUT4_F_1_I3_LUT4_F_I3_LUT2_I1_F_ALU_SUM_1_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_1_COUT_ALU_CIN_SUM_ALU_SUM_COUT_ALU_CIN_SUM_ALU_SUM_1_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_SUM[2]' is routed using segments.
+Info:     'controller.core.token_engine.constants.scales_data_DFFE_Q_2_D_LUT4_F_I3_LUT4_F_2_I3_LUT4_I3_F_LUT4_F_1_I3_LUT4_F_I3_LUT2_I1_F_ALU_SUM_1_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_1_COUT_ALU_CIN_SUM_ALU_SUM_COUT_ALU_CIN_SUM_ALU_SUM_1_COUT_ALU_CIN_SUM_ALU_SUM_CIN_ALU_COUT_SUM_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_SUM[1]' is routed using segments.
+Info:     'controller.core.token_engine.constants.scales_data_DFFE_Q_2_D_LUT4_F_I3_LUT4_F_2_I3_LUT4_I3_F_LUT4_F_1_I3_LUT4_F_I3_LUT2_I1_F_ALU_SUM_1_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_1_COUT_ALU_CIN_SUM_ALU_SUM_COUT_ALU_CIN_SUM_ALU_SUM_1_CIN_ALU_COUT_SUM_ALU_SUM_COUT_ALU_CIN_SUM_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_SUM[2]' is routed using segments.
+Info:     'controller.core.token_engine.constants.scales_data_DFFE_Q_2_D_LUT4_F_I3_LUT4_F_2_I3_LUT4_I3_F_LUT4_F_1_I3_LUT4_F_I3_LUT2_I1_F_ALU_SUM_1_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_COUT_ALU_CIN_SUM_ALU_SUM_1_COUT_ALU_CIN_COUT_ALU_CIN_SUM_ALU_SUM_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_SUM[0]' is routed using segments.
+Info:     'controller.core.token_engine.constants.scales_data_DFFE_Q_2_D_LUT4_F_I3_LUT4_F_2_I3_LUT4_I3_F_LUT4_F_1_I3_LUT4_F_I3_LUT2_I1_F_ALU_SUM_1_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_1_COUT_ALU_CIN_SUM_ALU_SUM_COUT_ALU_CIN_SUM_ALU_SUM_1_CIN_ALU_COUT_SUM_ALU_SUM_COUT_ALU_CIN_SUM_ALU_SUM_1_COUT_ALU_CIN_SUM_ALU_SUM_CIN_ALU_COUT_SUM_ALU_SUM_COUT_ALU_CIN_SUM_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_SUM[0]' is routed using segments.
+Info:     'reset_unit.reset_pipe_LUT1_I0_F' is routed using segments.
+Info:     'controller.core.token_engine.constants.scales_data_DFFE_Q_2_D_LUT4_F_I3_LUT4_F_2_I3_LUT4_I3_F_LUT4_F_1_I3_LUT4_F_I3_LUT2_I1_F_ALU_SUM_1_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_1_COUT_ALU_CIN_SUM_ALU_SUM_COUT_ALU_CIN_SUM_ALU_SUM_1_CIN_ALU_COUT_SUM_ALU_SUM_COUT_ALU_CIN_SUM_ALU_SUM_1_COUT_ALU_CIN_SUM[2]' is routed using segments.
+Info:     'controller.core.token_engine.constants.scales_data_DFFE_Q_2_D_LUT4_F_I3_LUT4_F_2_I3_LUT4_I3_F_LUT4_F_1_I3_LUT4_F_I3_LUT2_I1_F_ALU_SUM_1_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_COUT_ALU_CIN_SUM_ALU_SUM_1_COUT_ALU_CIN_COUT_ALU_CIN_SUM_ALU_SUM_CIN_ALU_COUT_SUM_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_SUM_ALU_SUM_2_COUT_ALU_CIN_COUT_ALU_CIN_SUM[5]' is routed using segments.
+Info:     'controller.core.token_engine.constants.scales_data_DFFE_Q_2_D_LUT4_F_I3_LUT4_F_2_I3_LUT4_I3_F_LUT4_F_1_I3_LUT4_F_I3_LUT2_I1_F_ALU_SUM_1_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_1_COUT_ALU_CIN_SUM_ALU_SUM_COUT_ALU_CIN_SUM_ALU_SUM_1_CIN_ALU_COUT_SUM_ALU_SUM_COUT_ALU_CIN_SUM_ALU_SUM_1_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_SUM_ALU_SUM_1_COUT_ALU_CIN_SUM[3]' is routed using segments.
+Info:     'controller.core.token_engine.constants.scales_data_DFFE_Q_2_D_LUT4_F_I3_LUT4_F_2_I3_LUT4_I3_F_LUT4_F_1_I3_LUT4_F_I3_LUT2_I1_F_ALU_SUM_1_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_COUT_ALU_CIN_SUM_ALU_SUM_1_COUT_ALU_CIN_COUT_ALU_CIN_SUM_ALU_SUM_CIN_ALU_COUT_SUM_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_SUM_ALU_SUM_1_COUT_ALU_CIN_COUT_ALU_CIN_SUM[3]' is routed using segments.
+Info:     'controller.receiver.wrong_version_DFFE_Q_D_MUX2_LUT5_O_S0_LUT3_F_I2_LUT4_I2_F_LUT3_I2_F_LUT2_I1_F_LUT3_I2_F_LUT2_F_I1_LUT2_I1_F[2]' is routed using segments.
+Info:     'controller.core.token_engine.constants.scales_data_DFFE_Q_2_D_LUT4_F_I3_LUT4_F_2_I3_LUT4_I3_F_LUT4_F_1_I3_LUT4_F_I3_LUT2_I1_F_ALU_SUM_1_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_1_COUT_ALU_CIN_SUM_ALU_SUM_COUT_ALU_CIN_SUM_ALU_SUM_1_CIN_ALU_COUT_SUM_ALU_SUM_COUT_ALU_CIN_SUM_ALU_SUM_1_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_SUM_ALU_SUM_2_COUT_ALU_CIN_SUM[0]' is routed using segments.
+Info:     'controller.core.token_engine.constants.scales_data_DFFE_Q_2_D_LUT4_F_I3_LUT4_F_2_I3_LUT4_I3_F_LUT4_F_1_I3_LUT4_F_I3_LUT2_I1_F_ALU_SUM_1_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_1_COUT_ALU_CIN_SUM_ALU_SUM_COUT_ALU_CIN_SUM_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_SUM_ALU_SUM_COUT_ALU_CIN_SUM_ALU_SUM_COUT_ALU_CIN_SUM[3]' is routed using segments.
+Info:     'controller.core.token_engine.constants.scales_data_DFFE_Q_2_D_LUT4_F_I3_LUT4_F_2_I3_LUT4_I3_F_LUT4_F_1_I3_LUT4_F_I3_LUT2_I1_F_ALU_SUM_1_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_1_COUT_ALU_CIN_SUM_ALU_SUM_COUT_ALU_CIN_SUM_ALU_SUM_1_CIN_ALU_COUT_SUM_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_SUM[1]' is routed using segments.
+Info:     'controller.core.token_engine.constants.scales_data_DFFE_Q_2_D_LUT4_F_I3_LUT4_F_2_I3_LUT4_I3_F_LUT4_F_1_I3_LUT4_F_I3_LUT2_I1_F_ALU_SUM_1_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_1_COUT_ALU_CIN_SUM_ALU_SUM_COUT_ALU_CIN_SUM_ALU_SUM_1_CIN_ALU_COUT_SUM_ALU_SUM_COUT_ALU_CIN_SUM_ALU_SUM_1_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_SUM[2]' is routed using segments.
+Info:     'controller.core.token_engine.norm_math.busy_LUT4_I0_F[1]' is routed using segments.
+Info:     'controller.core.token_engine.constants.scales_data_DFFE_Q_2_D_LUT4_F_I3_LUT4_F_2_I3_LUT4_I3_F_LUT4_F_1_I3_LUT4_F_I3_LUT2_I1_F_ALU_SUM_1_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_1_COUT_ALU_CIN_SUM_ALU_SUM_COUT_ALU_CIN_SUM_ALU_SUM_1_COUT_ALU_CIN_SUM_ALU_SUM_CIN_ALU_COUT_SUM_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_SUM[2]' is routed using segments.
+Info:     'controller.core.token_engine.constants.scales_data_DFFE_Q_2_D_LUT4_F_I3_LUT4_F_2_I3_LUT4_I3_F_LUT4_F_1_I3_LUT4_F_I3_LUT2_I1_F_ALU_SUM_1_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_COUT_ALU_CIN_SUM_ALU_SUM_1_COUT_ALU_CIN_COUT_ALU_CIN_SUM_ALU_SUM_CIN_ALU_COUT_SUM_ALU_SUM_1_CIN_ALU_COUT_SUM_ALU_SUM_2_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_SUM_ALU_SUM_COUT_ALU_CIN_SUM[1]' is routed using segments.
+Info:     'controller.core.token_engine.constants.scales_data_DFFE_Q_2_D_LUT4_F_I3_LUT4_F_2_I3_LUT4_I3_F_LUT4_F_1_I3_LUT4_F_I3_LUT2_I1_F_ALU_SUM_1_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_1_COUT_ALU_CIN_SUM_ALU_SUM_COUT_ALU_CIN_SUM_ALU_SUM_1_CIN_ALU_COUT_SUM_ALU_SUM_COUT_ALU_CIN_SUM_ALU_SUM_1_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_SUM[1]' is routed using segments.
+Info:     'controller.receiver.byte_data[1]' is routed using segments.
+Info:     'controller.receiver.byte_data[6]' is routed using segments.
+Info:     'controller.error_DFFRE_Q_CE[0]' is routed using segments.
+Info:     'controller.core.token_engine.attn.divider.numerator[26]' is routed using segments.
+Info:     'controller.core.token_engine.norm_phase_LUT4_I0_1_F_MUX2_LUT5_I1_O' is routed using segments.
+Info:     'controller.core.token_engine.best_DFFSE_Q_SET[2]' is routed using segments.
+Info:     'controller.core.token_engine.attn.math_busy' is routed using segments.
+Info:     'serial_out.shift_DFFE_Q_1_D_LUT3_F_I2_LUT4_F_I3_LUT4_F_1_I3_LUT4_F_1_I1_LUT4_I1_F_LUT4_F_I2[1]' is routed using segments.
+Info:     'controller.core.token_engine.attn.done_LUT4_I0_F_MUX2_LUT5_I1_O_LUT2_I0_F' is routed using segments.
+Info:     'controller.core.token_engine.state_DFFRE_Q_1_D_LUT4_F_I2_LUT4_I3_F_LUT3_I2_F' is routed using segments.
+Info:     'controller.core.token_engine.constants.scales_address[6]' is routed using segments.
+Info:     'controller.core.token_engine.constants.scales_data_DFFE_Q_2_D_LUT4_F_I3_LUT4_F_2_I3_LUT4_I3_F_LUT4_F_1_I3_LUT4_F_I3_LUT2_I1_F_ALU_SUM_1_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_COUT_ALU_CIN_SUM_ALU_SUM_1_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_COUT_ALU_CIN_SUM_ALU_SUM_1_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_SUM[1]' is routed using segments.
+Info:     'serial_in.valid' is routed using segments.
+Info:     'controller.core.token_engine.constants.scales_data_DFFE_Q_2_D_LUT4_F_I3_LUT4_F_2_I3_LUT4_I3_F_LUT4_F_1_I3_LUT4_F_I3_LUT2_I1_F_ALU_SUM_1_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_COUT_ALU_CIN_SUM_ALU_SUM_1_COUT_ALU_CIN_COUT_ALU_CIN_SUM_ALU_SUM_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_SUM[0]' is routed using segments.
+Info:     'controller.core.token_engine.cache.data_in_DFFSE_Q_5_D_LUT2_F_I0_LUT3_F_I2[1]' is routed using segments.
+Info:     'controller.core.token_engine.constants.scales_data_DFFE_Q_2_D_LUT4_F_I3_LUT4_F_2_I3_LUT4_I3_F_LUT4_F_1_I3_LUT4_F_I3_LUT2_I1_F_ALU_SUM_1_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_1_COUT_ALU_CIN_SUM_ALU_SUM_COUT_ALU_CIN_SUM_ALU_SUM_1_CIN_ALU_COUT_SUM_ALU_SUM_COUT_ALU_CIN_SUM_ALU_SUM_1_COUT_ALU_CIN_SUM_ALU_SUM_CIN_ALU_COUT_SUM_ALU_SUM_COUT_ALU_CIN_SUM_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_SUM[0]' is routed using segments.
+Info:     'controller.core.token_engine.constants.scales_data_DFFE_Q_2_D_LUT4_F_I3_LUT4_F_2_I3_LUT4_I3_F_LUT4_F_1_I3_LUT4_F_I3_LUT2_I1_F_ALU_SUM_1_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_COUT_ALU_CIN_SUM_ALU_SUM_1_COUT_ALU_CIN_COUT_ALU_CIN_SUM_ALU_SUM_CIN_ALU_COUT_SUM_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_SUM_ALU_SUM_COUT_ALU_CIN_SUM[2]' is routed using segments.
+Info:     'controller.core.token_engine.constants.scales_data_DFFE_Q_2_D_LUT4_F_I3_LUT4_F_2_I3_LUT4_I3_F_LUT4_F_1_I3_LUT4_F_I3_LUT2_I1_F_ALU_SUM_1_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_SUM[1]' is routed using segments.
+
+Info: Routing..
+Info: Setting up routing queue.
+Info: Routing 58199 arcs.
+Info:            |   (re-)routed arcs  |   delta    | remaining|       time spent     |
+Info:    IterCnt |  w/ripup   wo/ripup |  w/r  wo/r |      arcs| batch(sec) total(sec)|
+Info:       1000 |      265        734 |  265   734 |     57658|       1.87       1.87|
+Info:       2000 |      554       1445 |  289   711 |     57276|       1.35       3.22|
+Info:       3000 |      878       2121 |  324   676 |     56996|       2.43       5.66|
+Info:       4000 |     1120       2879 |  242   758 |     56545|       2.05       7.71|
+Info:       5000 |     1383       3616 |  263   737 |     56205|       2.21       9.92|
+Info:       6000 |     1650       4349 |  267   733 |     55881|       2.06      11.98|
+Info:       7000 |     1936       5063 |  286   714 |     55641|       2.65      14.63|
+Info:       8000 |     2214       5785 |  278   722 |     55310|       3.43      18.05|
+Info:       9000 |     2487       6512 |  273   727 |     55010|       2.72      20.78|
+Info:      10000 |     2743       7256 |  256   744 |     54686|       2.27      23.04|
+Info:      11000 |     2992       8007 |  249   751 |     54311|       2.37      25.41|
+Info:      12000 |     3301       8698 |  309   691 |     54125|       2.82      28.23|
+Info:      13000 |     3594       9405 |  293   707 |     53807|       2.69      30.92|
+Info:      14000 |     3893      10106 |  299   701 |     53509|       3.27      34.19|
+Info:      15000 |     4208      10791 |  315   685 |     53368|       4.06      38.25|
+Info:      16000 |     4489      11510 |  281   719 |     53167|       3.12      41.37|
+Info:      17000 |     4776      12223 |  287   713 |     52847|       2.42      43.79|
+Info:      18000 |     5059      12940 |  283   717 |     52727|       4.01      47.80|
+Info:      19000 |     5376      13623 |  317   683 |     52530|       4.33      52.13|
+Info:      20000 |     5607      14392 |  231   769 |     52101|       5.17      57.29|
+Info:      21000 |     5852      15147 |  245   755 |     51687|       4.96      62.26|
+Info:      22000 |     6101      15898 |  249   751 |     51276|       3.48      65.74|
+Info:      23000 |     6315      16684 |  214   786 |     50774|       2.29      68.03|
+Info:      24000 |     6591      17408 |  276   724 |     50464|       3.35      71.38|
+Info:      25000 |     6861      18138 |  270   730 |     50106|       3.18      74.57|
+Info:      26000 |     7167      18832 |  306   694 |     49875|       3.09      77.66|
+Info:      27000 |     7467      19532 |  300   700 |     49638|       3.50      81.16|
+Info:      28000 |     7743      20256 |  276   724 |     49385|       2.51      83.67|
+Info:      29000 |     7994      21005 |  251   749 |     48947|       2.26      85.92|
+Info:      30000 |     8194      21805 |  200   800 |     48367|       1.28      87.20|
+Info:      31000 |     8473      22526 |  279   721 |     47943|       2.28      89.47|
+Info:      32000 |     8807      23192 |  334   666 |     47724|       2.70      92.17|
+Info:      33000 |     9063      23936 |  256   744 |     47367|       2.78      94.96|
+Info:      34000 |     9336      24663 |  273   727 |     46870|       2.91      97.87|
+Info:      35000 |     9641      25358 |  305   695 |     46623|       2.46     100.33|
+Info:      36000 |     9972      26027 |  331   669 |     46438|       2.92     103.25|
+Info:      37000 |    10294      26705 |  322   678 |     46168|       2.48     105.73|
+Info:      38000 |    10575      27424 |  281   719 |     45737|       1.70     107.43|
+Info:      39000 |    10886      28113 |  311   689 |     45471|       2.49     109.93|
+Info:      40000 |    11195      28804 |  309   691 |     45175|       2.99     112.91|
+Info:      41000 |    11519      29480 |  324   676 |     44833|       2.99     115.90|
+Info:      42000 |    11884      30115 |  365   635 |     44559|       2.07     117.97|
+Info:      43000 |    12183      30816 |  299   701 |     44177|       1.72     119.69|
+Info:      44000 |    12511      31488 |  328   672 |     43962|       3.16     122.85|
+Info:      45000 |    12827      32172 |  316   684 |     43692|       2.76     125.62|
+Info:      46000 |    13154      32845 |  327   673 |     43273|       2.98     128.59|
+Info:      47000 |    13486      33513 |  332   668 |     43068|       2.60     131.19|
+Info:      48000 |    13837      34162 |  351   649 |     42947|       2.50     133.69|
+Info:      49000 |    14252      34747 |  415   585 |     42897|       4.01     137.69|
+Info:      50000 |    14611      35388 |  359   641 |     42606|       2.76     140.45|
+Info:      51000 |    14919      36080 |  308   692 |     42290|       3.50     143.95|
+Info:      52000 |    15272      36727 |  353   647 |     42010|       2.45     146.40|
+Info:      53000 |    15709      37290 |  437   563 |     41993|       4.45     150.85|
+Info:      54000 |    16011      37988 |  302   698 |     41567|       1.67     152.51|
+Info:      55000 |    16405      38594 |  394   606 |     41394|       3.41     155.92|
+Info:      56000 |    16823      39176 |  418   582 |     41178|       3.31     159.23|
+Info:      57000 |    17142      39857 |  319   681 |     40801|       3.16     162.39|
+Info:      58000 |    17497      40502 |  355   645 |     40497|       1.92     164.32|
+Info:      59000 |    17853      41146 |  356   644 |     40216|       2.80     167.11|
+Info:      60000 |    18219      41780 |  366   634 |     40072|       3.23     170.34|
+Info:      61000 |    18573      42426 |  354   646 |     39705|       3.28     173.62|
+Info:      62000 |    18913      43086 |  340   660 |     39364|       2.72     176.35|
+Info:      63000 |    19258      43741 |  345   655 |     39089|       2.63     178.98|
+Info:      64000 |    19594      44405 |  336   664 |     38796|       1.62     180.60|
+Info:      65000 |    19942      45057 |  348   652 |     38444|       1.86     182.45|
+Info:      66000 |    20326      45673 |  384   616 |     38190|       3.22     185.68|
+Info:      67000 |    20749      46250 |  423   577 |     38075|       3.21     188.88|
+Info:      68000 |    21137      46862 |  388   612 |     37881|       2.37     191.25|
+Info:      69000 |    21490      47509 |  353   647 |     37756|       1.84     193.10|
+Info:      70000 |    21865      48134 |  375   625 |     37578|       2.43     195.52|
+Info:      71000 |    22212      48787 |  347   653 |     37324|       1.32     196.84|
+Info:      72000 |    22618      49381 |  406   594 |     37252|       1.73     198.57|
+Info:      73000 |    23019      49980 |  401   599 |     37052|       1.37     199.94|
+Info:      74000 |    23452      50547 |  433   567 |     37023|       3.06     203.00|
+Info:      75000 |    23799      51200 |  347   653 |     36692|       1.19     204.19|
+Info:      76000 |    24124      51875 |  325   675 |     36301|       0.97     205.15|
+Info:      77000 |    24458      52541 |  334   666 |     35925|       1.09     206.24|
+Info:      78000 |    24855      53144 |  397   603 |     35647|       1.43     207.67|
+Info:      79000 |    25255      53744 |  400   600 |     35363|       3.93     211.60|
+Info:      80000 |    25620      54379 |  365   635 |     35034|       3.77     215.37|
+Info:      81000 |    26048      54951 |  428   572 |     34773|       2.65     218.02|
+Info:      82000 |    26495      55504 |  447   553 |     34723|       6.64     224.66|
+Info:      83000 |    26895      56104 |  400   600 |     34583|       3.93     228.59|
+Info:      84000 |    27321      56678 |  426   574 |     34299|       2.35     230.94|
+Info:      85000 |    27730      57269 |  409   591 |     34036|       2.31     233.24|
+Info:      86000 |    28130      57869 |  400   600 |     33718|       1.89     235.14|
+Info:      87000 |    28564      58435 |  434   566 |     33478|       2.41     237.54|
+Info:      88000 |    28968      59031 |  404   596 |     33403|       3.49     241.03|
+Info:      89000 |    29411      59588 |  443   557 |     33111|       2.23     243.26|
+Info:      90000 |    29767      60232 |  356   644 |     32760|       1.14     244.41|
+Info:      91000 |    30161      60838 |  394   606 |     32385|       1.54     245.94|
+Info:      92000 |    30548      61451 |  387   613 |     32026|       2.09     248.03|
+Info:      93000 |    30973      62026 |  425   575 |     31706|       2.28     250.31|
+
+Timed out after 600 seconds

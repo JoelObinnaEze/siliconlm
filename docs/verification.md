@@ -38,3 +38,19 @@ Isolated micro-kernel fixtures use synthetic signs, while full-model
 benchmark evidence identifies the trained checkpoint hash and model ID.
 The physical demo compares bytes. The per-stage values and logits were
 observed in Verilator, where the trace ports are compiled in.
+
+## V2
+
+`make test-hardwired` compares stages and logits on all four D8 backends.
+It also runs arithmetic extremes through shared constant logic, partitioned
+arithmetic and the four-lane tiled backend. The testbench exercises invalid
+vocabulary IDs, reset during a request, ready/valid stalls, repeat requests
+and both context boundaries.
+
+`scripts/check_hardwired_uart.py` sends raw weight-write and verify frames
+to actual hardwired targets. Both must return BAD_OPCODE. It then checks
+an invalid token frame and repeats generation to confirm exact outputs
+and traffic counts. This tests the wire protocol past the host-side
+argument checks. The compiler hashes the row logic, generates CPU golden
+traces, and rejects any hardwired synthesis inventory inconsistent with
+the declared specialization.

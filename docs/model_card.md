@@ -51,3 +51,57 @@ PYTHONPATH=src python -m siliconlm.train --profile nano64 \
 PYTHONPATH=src python -m siliconlm.evaluate --profile nano64 \
   --checkpoints checkpoints/nano64-completion --output results/quality-nano64-completion.json
 ```
+
+## Diagnostic command policy
+
+The v2 models learn to generate a four-character diagnostic command after
+an ASCII category and station address. The normal policy maps ADC, BUS,
+PIN, and CLK prompts to TEST, SCAN, READ, and SYNC. The safety policy changes
+the BUS label to HOLD. Only the dataset generator uses this mapping.
+Inference is the existing transformer on the FPGA.
+
+Each policy uses the same 100 two-character station addresses. It holds
+out all prompts for ten addresses for validation and ten more for testing.
+The longer-format split uses ten four-character addresses. The splits have
+320, 40, 40 and 40 prompts with balanced labels. A 32-symbol, checkpoint-bound
+alphabet converts displayed ASCII to wire token IDs.
+
+| Integer model | Held-out exact | Longer-format exact |
+|---|---:|---:|
+| D8 normal | 40/40 | 13/40 |
+| D8 safety | 40/40 | 0/40 |
+| D16 normal | 40/40 | 17/40 |
+| D32 normal | 40/40 | 29/40 |
+
+For normal D8 the 4-gram baseline scored 10/40 on the held-out split.
+The D8 models independently reached the same held-out score on the
+physical board. On the identical prompt `BUS:B4>` their board outputs
+were `SCAN` and `HOLD`. The different model IDs, generated HDL hashes and
+bitstream digests distinguish the programmed implementations.
+[Normal quality](../results/v2/v2-quality-normal.json) · [Safety quality](../results/v2/v2-quality-safe.json)
+· [D16 quality](../results/v2/v2-quality-large.json)
+· [D32 quality](../results/v2/v2-quality-wide.json)
+
+The original sequence checkpoint got 87/87 on in-distribution CPY and REP
+prompts, including 50/50 expected `h` bytes. On the longer-standing unseen
+motif split it first diverged at byte index 2 or 3 in 125 of 126 cases.
+It matched 115 of 252 expected `h` bytes there. The issue is sensitive to
+motif structure and position. The symbol itself was familiar.
+[V1 motif error slice](../results/v2/v1-motif-error-analysis.json)
+
+```bash
+export PYTHONPATH=src
+python -m siliconlm.generate_dataset --task diagnostics --seed 42 --output data/v2-normal
+python -m siliconlm.train --profile hardwired8 --data data/v2-normal \
+  --output checkpoints/v2-normal --seed 42 --epochs 180 --patience 18 \
+  --batch-size 32 --threads 1 --exact-validation 16 --float-lr 0.003 \
+  --binary-lr 0.0006 --completion-only
+python -m siliconlm.evaluate --profile hardwired8 --data data/v2-normal \
+  --checkpoints checkpoints/v2-normal --output results/v2/v2-quality-normal.json
+```
+
+For the safety model use dataset task `diagnostics-safe`, the same dataset
+seed and training seed 137. Use the normal data and training seed 42 for D16,
+with the `hardwired16` profile and a 140-epoch limit. Training settings and
+histories are preserved in [results/v2](../results/v2/). D32 uses the
+same normal corpus and seed with the `hardwired32` profile and 120 epochs.

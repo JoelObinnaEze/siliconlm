@@ -1,0 +1,23 @@
+{
+  "build_id": "287eaa1a18d2f1c963bd822b82a4d45a405aa5d2db1697e5196f09b5e8778d71",
+  "counters": {
+    "core_cycles": 16876,
+    "decode_cycles": 6981,
+    "external_read_bytes": 0,
+    "external_read_transactions": 0,
+    "external_write_bytes": 0,
+    "external_write_transactions": 0,
+    "first_token_cycles": 9895,
+    "output_projections": 4,
+    "sign_rom_reads": 0,
+    "specialized_rows": 560,
+    "transformer_steps": 10,
+    "uart_stall_cycles": 81977
+  },
+  "load_signs": "BAD_OPCODE",
+  "measurement_kind": "board",
+  "model_id": "81d933869305586de7082f1ec1ef49b9fc15a7afdfa9d870bb8943d6bd332f0f",
+  "output": "HOLD",
+  "prompt": "BUS:B4>",
+  "verify_signs": "BAD_OPCODE"
+}

@@ -1,10 +1,43 @@
 # SiliconLM
 
-[![SiliconLM verification](https://github.com/JoelObinnaEze/siliconlm/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/JoelObinnaEze/siliconlm/actions/workflows/ci.yml)
+[![SiliconLM verification](https://github.com/JoelObinnaEze/siliconlm/actions/workflows/ci.yml/badge.svg?branch=v2%2Fmodel-specialization)](https://github.com/JoelObinnaEze/siliconlm/actions/workflows/ci.yml?query=branch%3Av2%2Fmodel-specialization)
 
 SiliconLM runs a trained byte-level transformer end to end on a Sipeed Tang
 Nano 20K. It includes the training and quantization pipeline, a deterministic
 model compiler, synthesizable SystemVerilog, and a UART host.
+
+## V2 model specialization
+
+The hardwired backend turns every binary projection in the diagnostic
+transformer into fixed arithmetic. A second mode compiles the remaining
+learned parameters into immutable logic selectors. The Tang Nano 20K
+returned `SCAN` and `HOLD` for the same `BUS:B4>` prompt under two separately
+trained and programmed bitstreams. Both matched their integer references,
+with zero binary-weight traffic.
+
+The largest verified build has **8,192 fixed binary coefficients** and
+**zero learned-parameter ROM reads**. It uses 8,383 LUT4 sites and two
+block RAMs for dynamic state. It scored 40/40 on held-out prompts and
+29/40 on longer unseen addresses.
+
+[Research report](docs/research_report.md) · [Specialization and evidence](docs/specialization.md)
+· [Matched FPGA results](docs/design_space.md) · [V2 gate audit](docs/progress.md#v2-implementation-order)
+
+![The real board returns SCAN and HOLD after programming separate trained bitstreams](results/v2/respecialization.gif)
+
+[V2 release bundles](https://github.com/JoelObinnaEze/siliconlm/releases/tag/v2.0.0-rc.1)
+include the trained model exports and verified SRAM bitstreams.
+For a hardware-free diagnostic demo, verify and extract the normal D8
+archive, follow the setup below, then point `MODEL_DIR` at its `model/` directory.
+
+```bash
+make sim-transport MODEL_DIR="$MODEL_DIR"
+PYTHONPATH=src .venv/bin/python -m siliconlm.host \
+  --simulate "$MODEL_DIR/obj_protocol/Vsim_protocol_top" \
+  generate --prompt 'BUS:B4>' --count 4 --activity
+```
+
+## V1 benchmark and demo
 
 **52% more core throughput with identical outputs at 27 MHz.** Widening the
 resident datapath from 8/1 to 16/4 binary/dense lanes raised median throughput

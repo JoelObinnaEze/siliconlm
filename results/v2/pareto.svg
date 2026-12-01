@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="420" viewBox="0 0 740 420">
+<title>Matched-FPGA datapaths and the area, speed, specialization frontier</title>
+<rect width="740" height="420" fill="#fff"/>
+<g fill="#17342e" font-family="system-ui,sans-serif" font-size="12">
+<text x="22" y="29" font-size="19" font-weight="700">Matched FPGA datapaths at 27 MHz</text>
+<text x="22" y="53">Outlined markers lie on the area, core rate and fixed-sign frontier.</text>
+<path d="M74 75V350H685" fill="none" stroke="#7b928b"/>
+<text x="320" y="401">Routed LUT4 cells</text><text x="22" y="72">Core tok/s</text>
+<circle cx="487.6" cy="322.4" r="6" fill="#3f5ba2" stroke="none" stroke-width="2"/>
+<text x="495.6" y="314.4" text-anchor="start">external · 5082 / 5108</text>
+<circle cx="179.0" cy="228.6" r="6" fill="#3f5ba2" stroke="none" stroke-width="2"/>
+<text x="187.0" y="234.6" text-anchor="start">resident · 3950 / 5447</text>
+<circle cx="379.1" cy="221.9" r="6" fill="#a66923" stroke="none" stroke-width="2"/>
+<text x="387.1" y="241.9" text-anchor="start">hybrid · 4684 / 5471</text>
+<circle cx="116.9" cy="180.4" r="6" fill="#157465" stroke="#111" stroke-width="2"/>
+<text x="124.9" y="172.4" text-anchor="start">tiled · 3722 / 5622</text>
+<circle cx="629.1" cy="113.6" r="6" fill="#157465" stroke="none" stroke-width="2"/>
+<text x="621.1" y="119.6" text-anchor="end">hardwired · 5601 / 5864</text>
+<circle cx="421.4" cy="113.6" r="6" fill="#157465" stroke="none" stroke-width="2"/>
+<text x="429.4" y="133.6" text-anchor="start">partition · 4839 / 5864</text>
+<circle cx="395.8" cy="113.6" r="6" fill="#157465" stroke="none" stroke-width="2"/>
+<text x="403.8" y="105.6" text-anchor="start">fast · 4745 / 5864</text>
+<circle cx="364.4" cy="113.6" r="6" fill="#157465" stroke="none" stroke-width="2"/>
+<text x="372.4" y="119.6" text-anchor="start">shared · 4630 / 5864</text>
+<circle cx="358.7" cy="113.6" r="6" fill="#157465" stroke="#111" stroke-width="2"/>
+<text x="366.7" y="133.6" text-anchor="start">constants · 4609 / 5864</text>
+</g></svg>

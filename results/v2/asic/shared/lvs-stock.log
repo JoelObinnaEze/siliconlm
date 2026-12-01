@@ -1,0 +1,31 @@
+make: Entering directory '/home/<user>/.local/share/siliconlm-tools/asic/orfs/flow'
+/home/<user>/.local/share/siliconlm-tools/asic/python-venv/bin/python3 /home/<user>/.local/share/siliconlm-tools/asic/orfs/flow/scripts/run_command.py --log ./build/v2-sky130/flow/logs/sky130hd/siliconlm_shared/base/6_1_merge.log --tee -- \
+        /home/<user>/.local/share/siliconlm-tools/asic/orfs/flow/scripts/klayout.sh -zz -rd design_name=siliconlm_dot \
+        -rd in_def=./build/v2-sky130/flow/results/sky130hd/siliconlm_shared/base/6_final.def \
+        -rd in_files="/home/<user>/.local/share/siliconlm-tools/asic/orfs/flow/platforms/sky130hd/gds/sky130_fd_sc_hd.gds  " \
+        -rd seal_file="" \
+        -rd out_file=./build/v2-sky130/flow/results/sky130hd/siliconlm_shared/base/6_1_merged.gds \
+        -rd tech_file=./build/v2-sky130/flow/objects/sky130hd/siliconlm_shared/base/klayout.lyt \
+        -rd layer_map= \
+        -r /home/<user>/.local/share/siliconlm-tools/asic/orfs/flow/util/def2stream.py
+KLayout 0.28.16
+[INFO] Reporting cells prior to loading DEF ...
+	/home/<user>/.local/share/siliconlm-tools/asic/orfs/flow/platforms/sky130hd/gds/sky130_fd_sc_hd.gds
+[INFO] All LEF cells have matching GDS/OAS cells
+[INFO] No orphan cells in the final layout
+Elapsed time: 0:01.10[h:]min:sec. CPU time: user 0.91 sys 0.12 (93%). Peak memory: 387652KB.
+cp ./build/v2-sky130/flow/results/sky130hd/siliconlm_shared/base/6_1_merged.gds ./build/v2-sky130/flow/results/sky130hd/siliconlm_shared/base/6_final.gds
+/home/<user>/.local/share/siliconlm-tools/asic/python-venv/bin/python3 /home/<user>/.local/share/siliconlm-tools/asic/orfs/flow/scripts/run_command.py --log ./build/v2-sky130/flow/logs/sky130hd/siliconlm_shared/base/6_lvs.log --tee -- \
+        /home/<user>/.local/share/siliconlm-tools/asic/orfs/flow/scripts/klayout.sh -b -rd in_gds="./build/v2-sky130/flow/results/sky130hd/siliconlm_shared/base/6_final.gds" \
+        -rd cdl_file=./build/v2-sky130/flow/objects/sky130hd/siliconlm_shared/base/6_final_concat.cdl \
+        -rd report_file=./build/v2-sky130/flow/results/sky130hd/siliconlm_shared/base/6_lvs.lvsdb \
+        -r /home/<user>/.local/share/siliconlm-tools/asic/orfs/flow/platforms/sky130hd/lvs/sky130hd.lylvs
+KLayout 0.28.16
+ERROR: In /home/<user>/.local/share/siliconlm-tools/asic/orfs/flow/platforms/sky130hd/lvs/sky130hd.lylvs: Pin count mismatch between circuit definition and circuit call: 6 expected, got 7 in ./build/v2-sky130/flow/objects/sky130hd/siliconlm_shared/base/6_final_concat.cdl, line 13372 in Netlist::read
+ERROR: RuntimeError: Pin count mismatch between circuit definition and circuit call: 6 expected, got 7 in ./build/v2-sky130/flow/objects/sky130hd/siliconlm_shared/base/6_final_concat.cdl, line 13372 in Netlist::read in Executable::execute
+  /home/<user>/.local/share/siliconlm-tools/asic/orfs/flow/platforms/sky130hd/lvs/sky130hd.lylvs:19:in `execute'
+  :/built-in-macros/lvs_interpreters.lym:31:in `instance_eval'
+  :/built-in-macros/lvs_interpreters.lym:31:in `execute'
+Elapsed time: 0:01.18[h:]min:sec. CPU time: user 0.94 sys 0.20 (96%). Peak memory: 379384KB.
+make: *** [Makefile:731: ./build/v2-sky130/flow/results/sky130hd/siliconlm_shared/base/6_lvs.lvsdb] Error 1
+make: Leaving directory '/home/<user>/.local/share/siliconlm-tools/asic/orfs/flow'

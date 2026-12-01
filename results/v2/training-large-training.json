@@ -1,0 +1,73 @@
+{
+  "batch_size": 32,
+  "binary_lr": 0.0006,
+  "completion_only": true,
+  "dataset": {
+    "seed": 42,
+    "sha256": "da26b99d4e209fd705b5bddf219d66450b9d51506962331fadca20325604d0c2",
+    "splits": {
+      "extrapolation": {
+        "count": 40,
+        "sha256": "82e8de0f361d0461dfed6913620e506bc96519cae77fb18a78fcfaa3f189f239",
+        "tasks": {
+          "ADC": 10,
+          "BUS": 10,
+          "CLK": 10,
+          "PIN": 10
+        },
+        "total_lengths": {
+          "13": 40
+        }
+      },
+      "test": {
+        "count": 40,
+        "sha256": "f54a0dbb59984f3a364d2949c1cdaded068e3a86e71325380738961e1b9d4220",
+        "tasks": {
+          "ADC": 10,
+          "BUS": 10,
+          "CLK": 10,
+          "PIN": 10
+        },
+        "total_lengths": {
+          "11": 40
+        }
+      },
+      "train": {
+        "count": 320,
+        "sha256": "56fab736474a3d7b596c418e32c85c419e748c1636530e687992ac88f1a0c731",
+        "tasks": {
+          "ADC": 80,
+          "BUS": 80,
+          "CLK": 80,
+          "PIN": 80
+        },
+        "total_lengths": {
+          "11": 320
+        }
+      },
+      "validation": {
+        "count": 40,
+        "sha256": "198b9cebb14d5c644d10645a8387dc0824bf4fa701f9963c9a4b3144e9013538",
+        "tasks": {
+          "ADC": 10,
+          "BUS": 10,
+          "CLK": 10,
+          "PIN": 10
+        },
+        "total_lengths": {
+          "11": 40
+        }
+      }
+    },
+    "task": "diagnostics",
+    "version": 1
+  },
+  "epochs": 140,
+  "exact_validation": 16,
+  "float_lr": 0.003,
+  "patience": 18,
+  "profile": "hardwired16",
+  "seed": 42,
+  "threads": 1,
+  "torch": "2.7.1+cpu"
+}

@@ -32,3 +32,13 @@ Together the three designs isolate the benefit of removing off-fabric
 traffic from the separate area cost of compiling signs into logic. In an
 ASIC, a different cell library, interconnect and physical memory layout
 would change this trade-off. This device is reconfigured through SRAM.
+
+## V2 specialized inference
+
+The same token scheduler implements the D8, D16 and D32 diagnostic profiles.
+The `hardwired` backend removes runtime sign fetches. In its full-row compute
+variants the compiler selects one of the complete matrix row expressions.
+The tiled variant selects precomputed signed sums for four-channel windows
+and accumulates them before applying the same row scale. The level-two
+selector implementation removes the learned embedding, position, gain and
+scale memories while keeping their registered latency. [Specialization](specialization.md)
