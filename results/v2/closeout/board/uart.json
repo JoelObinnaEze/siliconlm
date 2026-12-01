@@ -1,0 +1,33 @@
+{
+  "build_id": "172d8b4f7f78d535c5f386db99359d055451c126217327eb56daa665dc116748",
+  "counters": {
+    "activation_access_cycles": 33280,
+    "compute_cycles": 73874,
+    "constant_selector_issues": 7744,
+    "control_cycles": 10028,
+    "core_cycles": 83902,
+    "decode_cycles": 32586,
+    "external_read_bytes": 0,
+    "external_read_transactions": 0,
+    "external_write_bytes": 0,
+    "external_write_transactions": 0,
+    "first_token_cycles": 51316,
+    "kv_reads": 3520,
+    "kv_writes": 640,
+    "memory_wait_cycles": 0,
+    "nonbinary_rom_reads": 0,
+    "output_projections": 4,
+    "prefill_cycles": 49236,
+    "sign_rom_reads": 0,
+    "specialized_rows": 2240,
+    "specialized_terms": 81920,
+    "transformer_steps": 10,
+    "uart_stall_cycles": 56372
+  },
+  "load_signs": "BAD_OPCODE",
+  "measurement_kind": "board",
+  "model_id": "de28be29aa0a9ab0593fc7542be0c2cc484be8a521c033c0dfb32d47c782ce2d",
+  "output": "SCAN",
+  "prompt": "BUS:B4>",
+  "verify_signs": "BAD_OPCODE"
+}

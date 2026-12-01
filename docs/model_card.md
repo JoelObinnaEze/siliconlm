@@ -105,3 +105,60 @@ seed and training seed 137. Use the normal data and training seed 42 for D16,
 with the `hardwired16` profile and a 140-epoch limit. Training settings and
 histories are preserved in [results/v2](../results/v2/). D32 uses the
 same normal corpus and seed with the `hardwired32` profile and 120 epochs.
+
+## D32 closeout experiments
+
+The evaluation corpus stayed at dataset seed 42 in every run. The train-only
+augmentation expands each two-character training address into one three- and
+one five-character address, retaining its owner digit at index two. It adds
+640 examples to the original 320. The completion is inherited from its own
+training row. The validation, test and four-character extrapolation files
+are identical byte for byte to the original. They supply no training rows.
+Checkpoint selection uses only the original validation loss.
+
+| Variant | Training seed | Held-out exact | Four-character exact (float / QAT / integer) |
+|---|---:|---:|---:|
+| D32 four heads, completion loss | 42 | 40/40 | 30 / 29 / 29 of 40 |
+| D32 four heads, completion loss | 43 | 40/40 | 30 / 27 / 27 of 40 |
+| D32 four heads, original data, matching update budget | 42 | 40/40 | 24 / 22 / 22 of 40 |
+| D32 two heads, completion loss | 42 | 40/40 | 39 / 30 / 30 of 40 |
+| D32 four heads, full-sequence loss | 42 | 40/40 | 1 / 1 / 1 of 40 |
+| D32 four heads, augmented, completion loss | 42 | 40/40 | 40 / 40 / 40 of 40 |
+| D32 four heads, augmented, completion loss | 43 | 40/40 | 40 / 40 / 40 of 40 |
+| D32 four heads, augmented, full-sequence loss | 42 | 40/40 | 40 / 40 / 40 of 40 |
+| D64 eight heads, original data, completion loss | 42 | 40/40 | 40 / 27 / 27 of 40 |
+
+The two-head variant keeps capacity and the feed-forward width constant.
+Its float improvement mostly disappears after quantization. The augmentation
+result replicated across two model seeds and both objectives on seed 42.
+The main experiment caps training at 120 epochs per phase. An additional
+unaugmented run used 360 epochs and the same 3,600-update cap per phase as
+augmentation. It scored 22/40, so additional optimizer steps by themselves
+did not reproduce the improvement. All results apply to the fixed
+four-command corpus. The target length remains unseen and lies within the
+training range.
+
+The seed-42 augmented checkpoint matched the integer reference on all 80
+board prompts and obtained 40/40 task exact in each split. The original
+checkpoint and physical measurements are preserved separately.
+[Quality metrics and training histories](../results/v2/closeout/quality/)
+· [Augmented board results](../results/v2/closeout/board/)
+
+```bash
+export PYTHONPATH=src
+python -m siliconlm.generate_dataset --task diagnostics --seed 42 \
+  --augment-diagnostic-lengths --output data/v2-normal-augmented
+python -m siliconlm.train --profile hardwired32 --data data/v2-normal-augmented \
+  --output checkpoints/v2-d32-augmented --seed 42 --epochs 120 --patience 18 \
+  --batch-size 32 --threads 1 --exact-validation 16 --float-lr .003 \
+  --binary-lr .0006 --completion-only
+python -m siliconlm.evaluate --profile hardwired32 --data data/v2-normal \
+  --checkpoints checkpoints/v2-d32-augmented --output build/quality-augmented.json
+```
+
+For the paired seed use `--seed 43` in training only. For the objective
+ablation omit `--completion-only`. Use `hardwired32h2` for the two-head
+variant and `hardwired64` for the capacity experiment. Both use the original
+training data. Archive a separate checkpoint directory for each recipe.
+The update-budget control uses the original data with `--epochs 360` and
+`--patience 54`.

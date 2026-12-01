@@ -1,0 +1,7 @@
+Flatten schematic circuit (no layout): SKY130_FD_SC_HD__XOR3_2
+Flatten schematic circuit (no layout): SKY130_FD_SC_HD__XOR3_4
+Writing netlist: ./build/v2-closeout/lvs-controls/runtime-disconnected-power.cir ..
+Writing LVS database: ./build/v2-closeout/lvs-controls/runtime-disconnected-power.lvsdb ..
+Total elapsed: 1.140s  Memory: 466.00M
+Top port count: 146 declared, 146 connected, 0 checked isolated.
+ERROR : Netlists don't match
