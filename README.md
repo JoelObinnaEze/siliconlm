@@ -66,7 +66,7 @@ the board. Verilator runs the project’s SystemVerilog and UART protocol.
 ```bash
 make setup
 bundle=siliconlm-nano64-resident-16x4
-release=https://github.com/JoelObinnaEze/siliconlm/releases/download/v1.0.0
+release=https://github.com/JoelObinnaEze/siliconlm/releases/download/v1.0.1
 mkdir -p build/release
 (
   set -e
@@ -84,7 +84,7 @@ PYTHONPATH=src .venv/bin/python -m siliconlm.host \
 ```
 
 The model returns `cebceb`, followed by its cycle and memory counters.
-[Release and model provenance](https://github.com/JoelObinnaEze/siliconlm/releases/tag/v1.0.0)
+[Release and model provenance](https://github.com/JoelObinnaEze/siliconlm/releases/tag/v1.0.1)
 
 ## Build and test
 
