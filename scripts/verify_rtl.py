@@ -1,4 +1,5 @@
 import argparse
+import json
 import math
 import random
 import subprocess
@@ -240,10 +241,18 @@ def main():
     elif args.test == "storage-probe":
         storage_probe(build, args.seed)
     else:
+        hardware = dict(binary_lanes=args.binary_lanes, dense_lanes=args.dense_lanes)
         for backend in BACKENDS if args.test == "compare" else (args.backend,):
             artifact = args.model_dir
             if artifact and args.test == "compare":
                 artifact = artifact / backend
+                if (args.binary_lanes, args.dense_lanes) != (8, 1):
+                    matches = [path.parent for path in artifact.glob("*/model_manifest.json")
+                               if json.loads(path.read_bytes()).get("hardware") == hardware]
+                    if len(matches) != 1:
+                        parser.error(f"expected one {backend} export for {hardware} under {artifact}, "
+                                     f"found {len(matches)}")
+                    artifact = matches[0]
             core(build, args.seed, PROFILES[args.profile], backend, args.checkpoint, args.full,
                  artifact, args.edge, args.binary_lanes, args.dense_lanes)
 

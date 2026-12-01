@@ -79,7 +79,7 @@ sim:
 	$(PYTHON) scripts/verify_rtl.py core --build "$(BUILD_DIR)" --seed $(SEED) --profile $(PROFILE) --backend $(BACKEND) --full $(if $(MODEL_DIR),--model-dir "$(MODEL_DIR)",$(LANE_ARGS) $(if $(SIM_CHECKPOINT),--checkpoint "$(SIM_CHECKPOINT)"))
 
 compare:
-	$(PYTHON) scripts/verify_rtl.py compare --build "$(BUILD_DIR)" --seed $(SEED) --profile $(PROFILE) $(if $(MODEL_DIR),--model-dir "$(MODEL_DIR)",$(LANE_ARGS) $(if $(SIM_CHECKPOINT),--checkpoint "$(SIM_CHECKPOINT)"))
+	$(PYTHON) scripts/verify_rtl.py compare --build "$(BUILD_DIR)" --seed $(SEED) --profile $(PROFILE) $(LANE_ARGS) $(if $(MODEL_DIR),--model-dir "$(MODEL_DIR)",$(if $(SIM_CHECKPOINT),--checkpoint "$(SIM_CHECKPOINT)"))
 
 .PHONY: lint synth pnr bitstream flash sanity
 lint:
