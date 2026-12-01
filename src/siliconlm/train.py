@@ -13,13 +13,13 @@ from .integer_ref import IntegerModel
 from .model import Transformer
 
 
-def minibatches(examples, size, rng=None, *, completion_only=False):
+def minibatches(examples, size, rng=None, *, completion_only=False, encode=str.encode):
     indices = list(range(len(examples)))
     if rng is not None:
         rng.shuffle(indices)
     for start in range(0, len(indices), size):
         batch = [examples[i] for i in indices[start:start+size]]
-        seqs = [(example.prompt + example.completion).encode("ascii") for example in batch]
+        seqs = [encode(example.prompt + example.completion) for example in batch]
         length = max(map(len, seqs)) - 1
         inputs = torch.zeros((len(seqs), length), dtype=torch.long)
         targets = torch.full_like(inputs, -100)
@@ -33,7 +33,8 @@ def minibatches(examples, size, rng=None, *, completion_only=False):
 def run_epoch(model, examples, batch_size, optimizer=None, rng=None, *, completion_only=False):
     model.train(optimizer is not None)
     total_loss = count = correct = 0
-    for inputs, targets in minibatches(examples, batch_size, rng, completion_only=completion_only):
+    for inputs, targets in minibatches(examples, batch_size, rng, completion_only=completion_only,
+                                       encode=model.profile.encode):
         with torch.set_grad_enabled(optimizer is not None):
             logits = model(inputs)
             loss = F.cross_entropy(logits.flatten(0, 1), targets.flatten())
@@ -78,8 +79,9 @@ def fit(model, args, train, validation, metadata):
                 save_checkpoint(candidate, model.profile, model, mode, metadata)
                 reference = IntegerModel(model.profile, load_checkpoint(candidate, model.profile))
                 checked = validation[:args.exact_validation]
-                matches = sum(reference.generate(e.prompt.encode(), len(e.completion)) == e.completion.encode()
-                              for e in checked)
+                encode = model.profile.encode
+                expected = [(encode(e.prompt), encode(e.completion)) for e in checked]
+                matches = sum(reference.generate(prompt, len(target)) == target for prompt, target in expected)
                 row["deployment_validation"] = dict(matches=matches, count=len(checked))
             history.append(row)
             log.write(json.dumps(row, sort_keys=True) + "\n")

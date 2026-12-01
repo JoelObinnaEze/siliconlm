@@ -10,7 +10,10 @@ EVAL_ARGS ?=
 SIM_CHECKPOINT ?=
 BINARY_LANES ?= 8
 DENSE_LANES ?= 1
+FIXED_STRATEGY ?= direct
+CONSTANT_PARAMETERS ?= 0
 CLOCK_MHZ ?= 27
+BAUD ?= 115200
 TOOLCHAIN ?= oss
 MODEL_DIR ?=
 PORT ?=
@@ -23,9 +26,10 @@ MICRO_MODE ?= fixed8
 BENCH_ARGS ?=
 PROGRAMMER ?= openFPGALoader
 GOWIN ?= gw_sh
-FPGA_CONFIG = --build "$(BUILD_DIR)" --profile $(PROFILE) --backend $(BACKEND) --clock $(CLOCK_MHZ) --seed $(SEED) --toolchain $(TOOLCHAIN) --gowin "$(GOWIN)"
+FPGA_CONFIG = --build "$(BUILD_DIR)" --profile $(PROFILE) --backend $(BACKEND) --clock $(CLOCK_MHZ) --baud $(BAUD) --seed $(SEED) --toolchain $(TOOLCHAIN) --gowin "$(GOWIN)"
 LANE_ARGS = --binary-lanes $(BINARY_LANES) --dense-lanes $(DENSE_LANES)
-FPGA_ARGS = $(FPGA_CONFIG) $(if $(MODEL_DIR),--model-dir "$(MODEL_DIR)",$(LANE_ARGS) $(if $(wildcard $(CHECKPOINT)),--checkpoint "$(CHECKPOINT)"))
+MODEL_ARGS = $(LANE_ARGS) --fixed-strategy $(FIXED_STRATEGY) $(if $(filter 1,$(CONSTANT_PARAMETERS)),--constant-parameters)
+FPGA_ARGS = $(FPGA_CONFIG) $(if $(MODEL_DIR),--model-dir "$(MODEL_DIR)",$(MODEL_ARGS) $(if $(wildcard $(CHECKPOINT)),--checkpoint "$(CHECKPOINT)"))
 SHELL := /bin/bash
 export PYTHONPATH := src
 
@@ -73,10 +77,10 @@ eval:
 	$(PYTHON) -m siliconlm.evaluate --profile $(PROFILE) --checkpoints checkpoints/$(PROFILE) --output results/quality-$(PROFILE).json $(EVAL_ARGS)
 
 export:
-	$(PYTHON) -m siliconlm.compiler --profile $(PROFILE) --backend $(BACKEND) --checkpoint "$(CHECKPOINT)" --output "$(BUILD_DIR)/generated" $(LANE_ARGS)
+	$(PYTHON) -m siliconlm.compiler --profile $(PROFILE) --backend $(BACKEND) --checkpoint "$(CHECKPOINT)" --output "$(BUILD_DIR)/generated" $(MODEL_ARGS)
 
 sim:
-	$(PYTHON) scripts/verify_rtl.py core --build "$(BUILD_DIR)" --seed $(SEED) --profile $(PROFILE) --backend $(BACKEND) --full $(if $(MODEL_DIR),--model-dir "$(MODEL_DIR)",$(LANE_ARGS) $(if $(SIM_CHECKPOINT),--checkpoint "$(SIM_CHECKPOINT)"))
+	$(PYTHON) scripts/verify_rtl.py core --build "$(BUILD_DIR)" --seed $(SEED) --profile $(PROFILE) --backend $(BACKEND) --full $(if $(MODEL_DIR),--model-dir "$(MODEL_DIR)",$(MODEL_ARGS) $(if $(SIM_CHECKPOINT),--checkpoint "$(SIM_CHECKPOINT)"))
 
 compare:
 	$(PYTHON) scripts/verify_rtl.py compare --build "$(BUILD_DIR)" --seed $(SEED) --profile $(PROFILE) $(LANE_ARGS) $(if $(MODEL_DIR),--model-dir "$(MODEL_DIR)",$(if $(SIM_CHECKPOINT),--checkpoint "$(SIM_CHECKPOINT)"))
@@ -85,7 +89,7 @@ compare:
 lint:
 	$(PYTHON) scripts/build_fpga.py lint $(FPGA_CONFIG) $(if $(MODEL_DIR),--model-dir "$(MODEL_DIR)",$(LANE_ARGS))
 
-.PHONY: test-lanes
+.PHONY: test-lanes test-hardwired
 test-lanes:
 	$(PYTHON) scripts/verify_rtl.py core --build "$(BUILD_DIR)" --seed $(SEED) --binary-lanes 1 --dense-lanes 1
 	$(PYTHON) scripts/verify_rtl.py core --build "$(BUILD_DIR)" --seed $(SEED) --binary-lanes 2 --dense-lanes 2 --backend external
@@ -93,6 +97,12 @@ test-lanes:
 	$(PYTHON) scripts/verify_rtl.py core --build "$(BUILD_DIR)" --seed $(SEED) --binary-lanes 8 --dense-lanes 8
 	$(PYTHON) scripts/verify_rtl.py compare --build "$(BUILD_DIR)" --seed $(SEED) --binary-lanes 16 --dense-lanes 8
 	$(PYTHON) scripts/verify_rtl.py core --build "$(BUILD_DIR)" --seed $(SEED) --binary-lanes 16 --dense-lanes 8 --profile nano64 --full
+
+test-hardwired:
+	$(PYTHON) scripts/verify_rtl.py compare --build "$(BUILD_DIR)" --seed $(SEED) --profile hardwired8 --full
+	$(PYTHON) scripts/verify_rtl.py core --build "$(BUILD_DIR)" --seed $(SEED) --profile hardwired8 --backend hardwired --fixed-strategy shared --constant-parameters --full --edge
+	$(PYTHON) scripts/verify_rtl.py core --build "$(BUILD_DIR)" --seed $(SEED) --profile hardwired8 --backend hardwired --fixed-strategy partition --full --edge
+	$(PYTHON) scripts/verify_rtl.py core --build "$(BUILD_DIR)" --seed $(SEED) --profile hardwired8 --backend hardwired --fixed-strategy tiled --constant-parameters --full --edge
 
 synth pnr bitstream:
 	$(PYTHON) scripts/build_fpga.py $@ $(FPGA_ARGS)
@@ -102,7 +112,7 @@ sanity:
 
 flash:
 	$(PYTHON) scripts/build_fpga.py flash $(FPGA_ARGS) --programmer "$(PROGRAMMER)"
-	$(if $(PORT),$(PYTHON) -m siliconlm.host --port "$(PORT)" --expected-profile $(PROFILE) --expected-backend $(BACKEND) info,true)
+	$(if $(PORT),$(PYTHON) -m siliconlm.host --port "$(PORT)" --baud $(BAUD) --expected-profile $(PROFILE) --expected-backend $(BACKEND) info,true)
 
 .PHONY: micro-bitstream benchmark report clean
 micro-bitstream:
@@ -117,7 +127,7 @@ benchmark:
 	  set -- --simulate "$$sim"; \
 	elif [[ "$(TRANSPORT)" == board && -n "$(PORT)" ]]; then set -- --port "$(PORT)"; \
 	else echo 'Use TRANSPORT=rtl-sim or TRANSPORT=board PORT=<uart port>.'; exit 2; fi; \
-	$(PYTHON) -m siliconlm.host "$$@" --expected-profile $(PROFILE) --expected-backend $(BACKEND) benchmark --model-dir "$(MODEL_DIR)" --workloads "$(WORKLOADS)" $(if $(TIMING),--timing "$(TIMING)") --output "$(RESULTS_DIR)/bench-$(BACKEND)-$(TRANSPORT)" $(BENCH_ARGS)
+	$(PYTHON) -m siliconlm.host "$$@" --baud $(BAUD) --expected-profile $(PROFILE) --expected-backend $(BACKEND) benchmark --model-dir "$(MODEL_DIR)" --workloads "$(WORKLOADS)" $(if $(TIMING),--timing "$(TIMING)") --output "$(RESULTS_DIR)/bench-$(BACKEND)-$(TRANSPORT)" $(BENCH_ARGS)
 
 report:
 	$(PYTHON) scripts/report.py "$(RESULTS_DIR)"

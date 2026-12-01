@@ -29,7 +29,8 @@ module attention #(
 );
     `include "numerics.svh"
     localparam integer HDW = $clog2(DH);
-    localparam integer HW = $clog2(D/DH);
+    localparam integer HEADS = D/DH;
+    localparam integer HW = HEADS > 1 ? $clog2(HEADS) : 1;
     typedef enum logic [3:0] {
         IDLE, SCORE_READ, SCORE_DOT, SCORE_SAVE,
         WEIGHT_SCORE, WEIGHT_LUT, WEIGHT_SAVE, WEIGHT_END,
@@ -57,7 +58,7 @@ module attention #(
     wire divided, math_busy;
     wire signed [31:0] division;
 
-    assign q_channel = {head, channel};
+    assign q_channel = (DW'(head) << HDW) | DW'(channel);
     assign cache_pos = time_index;
     assign cache_read = state == SCORE_READ || state == VALUE_READ;
     assign cache_value = state == VALUE_READ;
@@ -151,7 +152,7 @@ module attention #(
                 if (&channel) begin
                     head <= head + 1'b1;
                     maximum <= -14'sd8192;
-                    state <= (&head) ? FINISH : SCORE_READ;
+                    state <= head == HW'(HEADS-1) ? FINISH : SCORE_READ;
                 end else state <= VALUE_READ;
             end
             FINISH: state <= IDLE;

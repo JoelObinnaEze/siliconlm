@@ -8,7 +8,7 @@ from pathlib import Path
 
 from .compiler.export import load_artifacts
 from .config import PROFILES
-from .host.protocol import COUNTERS, RESET_CONTEXT, ProtocolError
+from .host.protocol import ACTIVITY_COUNTERS, COUNTERS, RESET_CONTEXT, ProtocolError
 from .integer_ref import IntegerModel
 
 SCHEMA = (
@@ -18,6 +18,7 @@ SCHEMA = (
     "core_tokens_per_s", "decode_tokens_per_s", "wall_time_s", "wall_tokens_per_s",
     "exact_match", "lut4", "ff", "bram_blocks", "dsp", "worst_slack_ns", "fmax_mhz",
     "notes", "prompt_hex", "output_hex", "expected_hex", "task_expected_hex", "task_exact_match",
+    *ACTIVITY_COUNTERS, "first_token_wall_s",
 )
 
 
@@ -77,9 +78,12 @@ def validate_traffic(manifest, counters):
     backend = manifest["backend"]
     steps = counters["transformer_steps"]
     signs = manifest["counts"]["binary"]
-    word_bits = manifest["memories"]["signs.mem"]["word_bits"]
+    rom_reads = 0
+    if backend in ("resident", "hybrid"):
+        word_bits = manifest["memories"]["signs.mem"]["word_bits"]
+        rom_reads = (signs - manifest["specialized_signs"]) // word_bits * steps
     expected = (
-        (signs - manifest["specialized_signs"]) // word_bits * steps if backend != "external" else 0,
+        rom_reads,
         len(manifest["specialized_rows"]) * steps,
         signs // 128 * steps if backend == "external" else 0,
         signs // 8 * steps if backend == "external" else 0,
@@ -88,6 +92,29 @@ def validate_traffic(manifest, counters):
     for field, value in zip(COUNTERS[6:], expected, strict=True):
         if counters[field] != value:
             raise ProtocolError(f"{field} was {counters[field]}, expected {value}")
+
+    if manifest.get("activity_version"):
+        profile = PROFILES[manifest["architecture"]["name"]]
+        dim, layers, vocab = profile.dim, profile.layers, profile.vocab
+        dense = manifest.get("hardware", {}).get("dense_lanes", 1)
+        outputs = counters["output_projections"]
+        rows = manifest["counts"]["scale"]
+        issues = (2*dim + 2*layers*dim + rows)*steps + (dim + vocab*dim//dense)*outputs
+        selectors = manifest.get("parameter_storage", {}).get("constant_nonbinary", 0) != 0
+        expected_activity = dict(
+            nonbinary_rom_reads=0 if selectors else issues,
+            constant_selector_issues=issues if selectors else 0,
+            specialized_terms=manifest["specialized_signs"]*steps,
+            kv_reads=layers*(dim//dense + dim)*steps*(steps+1)//2,
+            kv_writes=layers*2*dim*steps,
+            prefill_cycles=counters["first_token_cycles"] - vocab*(2*dim//dense + 1),
+        )
+        for field, value in expected_activity.items():
+            if counters[field] != value:
+                raise ProtocolError(f"{field} was {counters[field]}, expected {value}")
+        partition = sum(counters[k] for k in ("compute_cycles", "memory_wait_cycles", "control_cycles"))
+        if partition != counters["core_cycles"] or not 0 < counters["activation_access_cycles"] <= partition:
+            raise ProtocolError("activity cycles are inconsistent")
 
 
 def measure(args, device, info):
@@ -109,6 +136,7 @@ def measure(args, device, info):
         "repetitions": args.repetitions if benchmarking else 1,
         "warmups": args.warmups if benchmarking else 0, "provisioning_wall_time_s": None,
         "hardware": manifest.get("hardware", {"binary_lanes": 8, "dense_lanes": 1}),
+        "activity_version": manifest.get("activity_version"),
         "started_utc": datetime.now(UTC).isoformat(),
     }
     if info.backend == "external" and (not info.provisioning_ready or benchmarking):
@@ -140,7 +168,7 @@ def measure(args, device, info):
                         raise ValueError("route data does not match the connected build")
                     record["tool_versions"] = config.get("tool_versions")
             try:
-                result = device.generate(prompt, generated, info)
+                result = device.generate(prompt, generated, info, activity=bool(manifest.get("activity_version")))
                 stats = result["counters"]
                 validate_traffic(manifest, stats)
                 wall = result["wall_time_s"]
@@ -151,6 +179,7 @@ def measure(args, device, info):
                               decode_tokens_per_s=(generated - 1) * info.clock_hz / stats["decode_cycles"]
                               if stats["decode_cycles"] else None,
                               wall_time_s=wall, wall_tokens_per_s=generated / wall,
+                              first_token_wall_s=result["first_token_wall_s"],
                               task_exact_match=actual == record["task_expected_hex"]
                               if record["task_expected_hex"] is not None else None)
                 if args.simulate:

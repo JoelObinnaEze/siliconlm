@@ -6,14 +6,14 @@ from tempfile import NamedTemporaryFile
 
 import numpy as np
 
-from ..config import ARITHMETIC_VERSION, PROFILES
+from ..config import ARITHMETIC_VERSION, BACKENDS, PROFILES
 from ..integer_ref import IntegerModel
 from ..quantization import attention_multiplier, exp_lut, quantize
-from .fixed_codegen import fixed_tile
+from .constant_codegen import LEARNED_TABLES, constant_parameters as render_constants
+from .fixed_codegen import FIXED_STRATEGIES, fixed_tile, tiled_tile
 from .manifest import canonical_json, digest
 from .packing import DTYPES, LIMITS, mem_text, pack, unpack
 
-BACKENDS = ("external", "resident", "hybrid")
 SCHEMA_VERSION = 1
 
 
@@ -47,17 +47,33 @@ def load_checkpoint(path, profile):
 
 
 def compile_model(profile, tensors, backend, root, rows=None, provenance=None, *,
-                  binary_lanes=8, dense_lanes=1):
+                  binary_lanes=8, dense_lanes=1, fixed_strategy="direct", constant_parameters=False):
     if backend not in BACKENDS:
         raise ValueError("unknown backend")
     if binary_lanes not in (1, 2, 4, 8, 16) or dense_lanes not in (1, 2, 4, 8):
         raise ValueError("unsupported binary or dense lane count")
+    if binary_lanes > profile.dim:
+        raise ValueError("binary lanes cannot exceed the shortest projection row")
+    if fixed_strategy not in FIXED_STRATEGIES:
+        raise ValueError("unknown fixed-weight arithmetic strategy")
+    if (fixed_strategy != "direct" or constant_parameters) and backend != "hardwired":
+        raise ValueError("specialization options require the hardwired backend")
     hardware = {} if (binary_lanes, dense_lanes) == (8, 1) else {
         "hardware": dict(binary_lanes=binary_lanes, dense_lanes=dense_lanes),
     }
+    if fixed_strategy != "direct" or constant_parameters:
+        hardware.setdefault("hardware", dict(binary_lanes=binary_lanes, dense_lanes=dense_lanes))
+        hardware["hardware"].update(fixed_strategy=fixed_strategy, constant_parameters=constant_parameters)
     if backend != "hybrid" and rows is not None:
         raise ValueError("specialization requires the hybrid backend")
-    selection = [(0, "q", r) for r in range(4)] if backend == "hybrid" and rows is None else list(rows or [])
+    default_selection = [(0, "q", r) for r in range(4)]
+    if backend == "hardwired":
+        selection = [(layer, matrix, row)
+                     for layer in range(profile.layers)
+                     for matrix, (count, _) in profile.shapes().items()
+                     for row in range(count)]
+    else:
+        selection = default_selection if backend == "hybrid" and rows is None else list(rows or [])
     if len(set(selection)) != len(selection):
         raise ValueError("duplicate specialized rows")
     for layer, matrix, row in selection:
@@ -86,11 +102,12 @@ def compile_model(profile, tensors, backend, root, rows=None, provenance=None, *
 
     identity = {"architecture": profile.architecture(), "arithmetic_version": ARITHMETIC_VERSION}
     model_id = digest(canonical_json(identity), *canonical)
+    activity = {"activity_version": 1} if profile.alphabet else {}
     build_id = digest(bytes.fromhex(model_id), canonical_json({
         "backend": backend, "rows": selection, "schema_version": SCHEMA_VERSION,
-    } | hardware))
+    } | hardware | activity))
     target = Path(root) / profile.name / model_id / backend
-    if hardware or (backend == "hybrid" and selection != [(0, "q", r) for r in range(4)]):
+    if hardware or (backend == "hybrid" and selection != default_selection):
         target /= build_id
 
     fixed_rows, selected, compact, row_map = {}, [], bytearray(), []
@@ -109,7 +126,7 @@ def compile_model(profile, tensors, backend, root, rows=None, provenance=None, *
                     row_map.append(len(compact))
                     compact.extend(images["signs"][offset + row * stride:offset + (row + 1) * stride])
 
-    rom_signs = compact if backend == "hybrid" else images["signs"]
+    rom_signs = compact if backend in ("hybrid", "hardwired") else images["signs"]
     sign_bytes = 2 if binary_lanes == 16 and backend != "external" else 1
     memory = {
         "signs.mem": (np.frombuffer(rom_signs, dtype=f"<u{sign_bytes}"), 8 * sign_bytes),
@@ -119,13 +136,21 @@ def compile_model(profile, tensors, backend, root, rows=None, provenance=None, *
         "norm.mem": (np.frombuffer(images["norm"], dtype="<i2"), 16),
         "exp_lut.mem": (exp_lut(), 13),
     }
+    if backend == "hardwired":
+        del memory["signs.mem"]
+    fixed_source = tiled_tile(fixed_rows) if fixed_strategy == "tiled" else fixed_tile(
+        fixed_rows, profile.hidden, strategy=fixed_strategy)
+    if constant_parameters:
+        fixed_source += render_constants(memory)
+        for name in LEARNED_TABLES:
+            del memory[f"{name}.mem"]
     # Four uniform rows use arithmetic addressing. Arbitrary selections use an address map.
-    default_hybrid = backend == "hybrid" and selection == [(0, "q", r) for r in range(4)]
+    default_hybrid = backend == "hybrid" and selection == default_selection
     if backend == "hybrid" and not default_hybrid:
         memory["row_map.mem"] = ([v if v is not None else 65535 for v in row_map], 16)
     crc32 = zlib.crc32(images["signs"])
     constants = {
-        "MODEL_PROFILE": int(profile.name == "nano64"), "MODEL_BACKEND": BACKENDS.index(backend),
+        "MODEL_PROFILE": tuple(PROFILES).index(profile.name), "MODEL_BACKEND": BACKENDS.index(backend),
         "MODEL_LAYERS": profile.layers, "MODEL_DIM": profile.dim, "MODEL_HEADS": profile.heads,
         "MODEL_HEAD_DIM": profile.head_dim, "MODEL_HIDDEN": profile.hidden,
         "MODEL_CONTEXT": profile.context, "MODEL_VOCAB": profile.vocab,
@@ -136,18 +161,24 @@ def compile_model(profile, tensors, backend, root, rows=None, provenance=None, *
     }
     if hardware:
         constants.update(MODEL_BINARY_LANES=binary_lanes, MODEL_DENSE_LANES=dense_lanes)
+    if constant_parameters:
+        constants["MODEL_PARAMETER_LOGIC"] = 1
+    if fixed_strategy == "tiled":
+        constants["MODEL_FIXED_TILED"] = 1
+    if activity:
+        constants["MODEL_ACTIVITY"] = 1
     header = "".join(f"`define {name} {value}\n" for name, value in constants.items())
     header += (f"`define MODEL_ID 64'h{model_id[:16]}\n"
                f"`define MODEL_BUILD_ID 64'h{build_id[:16]}\n"
                f"`define MODEL_SIGN_CRC 32'h{crc32:08x}\n")
     trace = []
-    prompt = b"\x00A\xff"
+    prompt = bytes((0, 65 % profile.vocab, profile.vocab - 1))
     output = IntegerModel(profile, tensors).generate(prompt, 3, trace)
     golden = dict(arithmetic_version=ARITHMETIC_VERSION, prompt=prompt.hex(), count=3,
                   output=output.hex(), steps=trace, model_id=model_id)
     payloads = {
         "model_params.svh": header.encode(), "signs.bin": bytes(images["signs"]),
-        "fixed_tile.sv": fixed_tile(fixed_rows, profile.hidden).encode(),
+        "fixed_tile.sv": fixed_source.encode(),
         "golden_vectors.jsonl": canonical_json(golden) + b"\n",
     }
     for name, (values, bits) in memory.items():
@@ -155,7 +186,7 @@ def compile_model(profile, tensors, backend, root, rows=None, provenance=None, *
     for name in ("embedding", "position", "norm", "scales"):
         payloads[f"{name}.bin"] = bytes(images[name])
     coverage = sum(row["coefficients"] for row in selected)
-    manifest = identity | hardware | {
+    manifest = identity | hardware | activity | {
         "schema_version": SCHEMA_VERSION, "model_id": model_id, "build_id": build_id,
         "backend": backend, "provenance": provenance or {"kind": "test-fixture"},
         "counts": profile.counts(), "tensors": entries, "sign_crc32": crc32,
@@ -169,6 +200,14 @@ def compile_model(profile, tensors, backend, root, rows=None, provenance=None, *
                      for name, (values, bits) in memory.items()},
         "payload_sha256": {name: sha256(data).hexdigest() for name, data in payloads.items()},
     }
+    if backend == "hardwired":
+        nonbinary = sum(count for kind, count in profile.counts().items() if kind != "binary")
+        manifest["parameter_storage"] = {
+            "fixed_binary": coverage, "rom_binary": 0,
+            "rom_nonbinary": 0 if constant_parameters else nonbinary,
+            "constant_nonbinary": nonbinary if constant_parameters else 0,
+        }
+        manifest["fixed_strategy"] = fixed_strategy
     payloads["model_manifest.json"] = canonical_json(manifest) + b"\n"
     target.mkdir(parents=True, exist_ok=True)
     # Publish the manifest last so a partially copied image fails verification.

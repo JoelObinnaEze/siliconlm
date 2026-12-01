@@ -27,6 +27,7 @@ module inference_core #(
     output wire [15:0] generated_count,
     output logic [7:0] error_code,
     output wire [767:0] counters,
+    output wire [639:0] activity_counters,
     output wire external_request,
     input wire external_ready,
     output wire [SAW-1:0] external_address,
@@ -44,6 +45,7 @@ module inference_core #(
     logic [PW-1:0] p_len, g_len, loaded, position, generated;
     logic [7:0] prompt [0:C-1];
     logic [7:0] generated_byte;
+    logic invalid_prompt;
     logic [SW-1:0] watchdog_count;
     // All counters are bounded by the watchdog, reset on acceptance, then held through result.
     logic [SW-1:0] core_cycles, first_cycles, stall_cycles, read_commands;
@@ -63,6 +65,10 @@ module inference_core #(
     wire [SW-1:0] decode_cycles = first_cycles != 0 ? core_cycles - first_cycles : SW'(0);
     wire bad_length = prompt_len == 0 || generate_len == 0 ||
         {1'b0, prompt_len} + {1'b0, generate_len} > 17'(C);
+    wire invalid_token = |(prompt_data >> $clog2(`MODEL_VOCAB));
+    wire read_kv, write_kv, compute_active, memory_wait, activation_access, head_active;
+    wire [1:0] parameter_issues;
+    wire [7:0] fixed_terms;
 
     assign request_ready = state == IDLE;
     assign prompt_ready = state == LOAD;
@@ -75,6 +81,45 @@ module inference_core #(
     assign counters = {64'd0, 64'd0, 64'(read_bytes), 64'(read_commands),
         64'(fixed_rows), 64'(rom_reads), 64'(projections), 64'(steps), 64'(stall_cycles),
         64'(decode_cycles), 64'(first_cycles), 64'(core_cycles)};
+
+`ifdef MODEL_ACTIVITY
+    logic [SW+7:0] fixed_term_count;
+    logic [SW:0] parameter_count;
+    logic [SW-1:0] kv_reads, kv_writes, activation_cycles, compute_cycles, memory_cycles, control_cycles;
+    logic [SW-1:0] prefill_cycles;
+`ifdef MODEL_PARAMETER_LOGIC
+    wire [63:0] learned_reads = 0, selector_issues = 64'(parameter_count);
+`else
+    wire [63:0] learned_reads = 64'(parameter_count), selector_issues = 0;
+`endif
+    assign activity_counters = {64'(prefill_cycles), 64'(activation_cycles), 64'(control_cycles), 64'(memory_cycles),
+        64'(compute_cycles), 64'(kv_writes), 64'(kv_reads), 64'(fixed_term_count), selector_issues, learned_reads};
+    always_ff @(posedge clk) begin
+        if (rst || accept) begin
+            fixed_term_count <= 0;
+            parameter_count <= 0;
+            kv_reads <= 0;
+            kv_writes <= 0;
+            activation_cycles <= 0;
+            compute_cycles <= 0;
+            memory_cycles <= 0;
+            control_cycles <= 0;
+            prefill_cycles <= 0;
+        end else if (core_tick && !expired) begin
+            fixed_term_count <= fixed_term_count + (SW+8)'(fixed_terms);
+            parameter_count <= parameter_count + (SW+1)'(parameter_issues);
+            if (read_kv) kv_reads <= kv_reads + 1'b1;
+            if (write_kv) kv_writes <= kv_writes + 1'b1;
+            if (activation_access) activation_cycles <= activation_cycles + 1'b1;
+            if (generated == 0 && !head_active) prefill_cycles <= prefill_cycles + 1'b1;
+            if (memory_wait) memory_cycles <= memory_cycles + 1'b1;
+            else if (compute_active) compute_cycles <= compute_cycles + 1'b1;
+            else control_cycles <= control_cycles + 1'b1;
+        end
+    end
+`else
+    assign activity_counters = '0;
+`endif
 
     if (BACKEND == 0) begin : g_external
         assign external_request = sign_request;
@@ -108,7 +153,10 @@ module inference_core #(
         .start(state == START), .token_id(token_in), .position(position), .emit_logits(emits),
         .busy(token_busy), .done(token_done), .next_token(token_out),
         .sign_request(sign_request), .sign_ready(sign_ready), .sign_address(sign_address),
-        .sign_valid(sign_valid), .sign_accept(sign_accept), .sign_data(sign_data), .fixed_row(fixed_row)
+        .sign_valid(sign_valid), .sign_accept(sign_accept), .sign_data(sign_data), .fixed_row(fixed_row),
+        .fixed_terms(fixed_terms), .parameter_issues(parameter_issues), .read_kv(read_kv), .write_kv(write_kv),
+        .compute_active(compute_active), .memory_wait(memory_wait), .activation_access(activation_access),
+        .head_active(head_active)
     );
 
     always_ff @(posedge clk) begin
@@ -124,6 +172,7 @@ module inference_core #(
                 loaded <= 0;
                 position <= 0;
                 generated <= 0;
+                invalid_prompt <= 0;
                 watchdog_count <= 0;
                 core_cycles <= 0;
                 first_cycles <= 0;
@@ -152,7 +201,13 @@ module inference_core #(
                     LOAD: if (prompt_valid) begin
                         prompt[loaded] <= prompt_data;
                         loaded <= loaded + 1'b1;
-                        if (loaded + 1'b1 == p_len) state <= START;
+                        invalid_prompt <= invalid_prompt || invalid_token;
+                        if (loaded + 1'b1 == p_len) begin
+                            if (invalid_prompt || invalid_token) begin
+                                error_code <= 8'd7;
+                                state <= RESULT;
+                            end else state <= START;
+                        end
                     end
                     START: if (!token_busy) state <= RUN;
                     RUN: if (token_done) begin

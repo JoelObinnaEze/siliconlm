@@ -56,6 +56,50 @@ def test_compiler_rejects_malformed_tensors(tmp_path):
         load_artifacts(path)
 
 
+def test_hardwired_export_specializes_every_projection(tmp_path):
+    profile = PROFILES["hardwired8"]
+    tensors = fixture(profile, 42)
+    resident = compile_model(profile, tensors, "resident", tmp_path)
+    hardwired = compile_model(profile, tensors, "hardwired", tmp_path)
+    manifest, decoded = load_artifacts(hardwired)
+    assert manifest["model_id"] == load_artifacts(resident)[0]["model_id"]
+    assert manifest["specialized_signs"] == profile.counts()["binary"] == 512
+    assert manifest["specialization_coverage"] == 1
+    assert len(manifest["specialized_rows"]) == profile.counts()["scale"]
+    assert "signs.mem" not in manifest["memories"]
+    assert not (hardwired / "signs.mem").exists()
+    assert "row_map.mem" not in manifest["memories"]
+    assert (hardwired / "fixed_tile.sv").read_bytes() == (
+        compile_model(profile, tensors, "hardwired", tmp_path / "repeat") / "fixed_tile.sv"
+    ).read_bytes()
+    for name, values in tensors.items():
+        np.testing.assert_array_equal(values, decoded[name])
+    flipped = tensors["layers.0.q.weight"].copy()
+    flipped[0, 0] ^= 1
+    changed = compile_model(profile, tensors | {"layers.0.q.weight": flipped}, "hardwired", tmp_path)
+    assert load_artifacts(changed)[0]["payload_sha256"]["fixed_tile.sv"] != manifest["payload_sha256"]["fixed_tile.sv"]
+
+
+@pytest.mark.parametrize("strategy", ["direct", "shared", "partition", "tiled"])
+def test_constant_parameters_eliminate_runtime_learned_memories(tmp_path, strategy):
+    profile = PROFILES["hardwired8"]
+    tensors = fixture(profile, 42)
+    baseline = compile_model(profile, tensors, "hardwired", tmp_path)
+    optimized = compile_model(profile, tensors, "hardwired", tmp_path, fixed_strategy=strategy,
+                              constant_parameters=True, dense_lanes=2)
+    manifest, _ = load_artifacts(optimized)
+    assert manifest["model_id"] == load_artifacts(baseline)[0]["model_id"]
+    assert manifest["build_id"] != load_artifacts(baseline)[0]["build_id"]
+    assert set(manifest["memories"]) == {"exp_lut.mem"}
+    assert set(p.name for p in optimized.glob("*.mem")) == {"exp_lut.mem"}
+    assert manifest["parameter_storage"] == {
+        "fixed_binary": 512, "rom_binary": 0, "rom_nonbinary": 0, "constant_nonbinary": 464,
+    }
+    assert manifest["fixed_strategy"] == strategy
+    logic = (optimized / "fixed_tile.sv").read_text().split("module learned_constants", 1)[1]
+    assert "$readmem" not in logic and "_address[" in logic and "always @(posedge clk)" in logic
+
+
 def test_ties_and_new_requests_use_only_current_cache():
     profile = PROFILES["micro16"]
     tensors = fixture(profile, 42)

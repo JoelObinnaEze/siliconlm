@@ -60,13 +60,34 @@ def make_splits(seed):
     return splits
 
 
+def diagnostic_splits(seed, *, safe=False):
+    actions = {"ADC": "TEST", "BUS": "HOLD" if safe else "SCAN", "PIN": "READ", "CLK": "SYNC"}
+    locations = [f"{bank}{index}" for bank in "ABCDEHIKLN" for index in range(10)]
+    rng = random.Random(seed)
+    rng.shuffle(locations)
+    address_groups = (locations[:80], locations[80:90], locations[90:],
+                      [f"{bank}0{index:02d}" for bank, index in zip("ABCDEHIKLN", range(10), strict=True)])
+    splits = {}
+    for name, addresses in zip(SPLITS, address_groups, strict=True):
+        rows = [Example(task, address, f"{task}:{address}>", action)
+                for address in addresses for task, action in actions.items()]
+        rng.shuffle(rows)
+        splits[name] = rows
+    return splits
+
+
 def serialize(examples):
     return "".join(json.dumps(asdict(item), sort_keys=True, separators=(",", ":")) + "\n"
                    for item in examples).encode()
 
 
-def write_dataset(output, seed):
-    splits = make_splits(seed)
+def write_dataset(output, seed, task="sequences"):
+    if task == "sequences":
+        splits = make_splits(seed)
+    elif task in ("diagnostics", "diagnostics-safe"):
+        splits = diagnostic_splits(seed, safe=task == "diagnostics-safe")
+    else:
+        raise ValueError(f"unknown dataset task {task}")
     output.mkdir(parents=True, exist_ok=True)
     details = {}
     for name, examples in splits.items():
@@ -77,6 +98,8 @@ def write_dataset(output, seed):
                              total_lengths=dict(Counter(len(e.prompt + e.completion) for e in examples)))
     metadata = dict(seed=seed, version=VERSION, splits=details,
                     sha256=sha256(b"".join(serialize(splits[name]) for name in SPLITS)).hexdigest())
+    if task != "sequences":
+        metadata["task"] = task
     (output / "metadata.json").write_bytes(json.dumps(metadata, indent=2, sort_keys=True).encode() + b"\n")
     return metadata
 

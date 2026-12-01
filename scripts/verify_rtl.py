@@ -6,10 +6,13 @@ import subprocess
 import zlib
 from pathlib import Path
 
+from siliconlm.benchmark import validate_traffic
 from siliconlm.compiler.export import BACKENDS, compile_model, fixture, load_artifacts, load_checkpoint
+from siliconlm.compiler.fixed_codegen import FIXED_STRATEGIES
 from siliconlm.compiler.fixed_codegen import fixed_tile
 from siliconlm.compiler.packing import mem_text, pack
 from siliconlm.config import PROFILES
+from siliconlm.host.protocol import ACTIVITY_COUNTERS, COUNTERS
 from siliconlm.integer_ref import IntegerModel, binary_dot, rdiv
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -159,7 +162,7 @@ def check_traces(path, expected, profile, model_id):
 
 
 def core(build, seed, profile, backend, checkpoint, full=False, artifact=None, edge=False,
-         binary_lanes=8, dense_lanes=1):
+         binary_lanes=8, dense_lanes=1, fixed_strategy="direct", constant_parameters=False, activity_trace=False):
     provenance = {"kind": "test-fixture", "seed": seed}
     tensors = fixture(profile, seed) if checkpoint is None else load_checkpoint(checkpoint, profile)
     if edge:
@@ -176,17 +179,20 @@ def core(build, seed, profile, backend, checkpoint, full=False, artifact=None, e
         provenance = {"kind": "trained", "checkpoint_sha256": sha256(checkpoint.read_bytes()).hexdigest()}
     cwd = artifact.resolve() if artifact is not None else compile_model(
         profile, tensors, backend, build / "generated", provenance=provenance,
-        binary_lanes=binary_lanes, dense_lanes=dense_lanes,
+        binary_lanes=binary_lanes, dense_lanes=dense_lanes, fixed_strategy=fixed_strategy,
+        constant_parameters=constant_parameters,
     )
     manifest, tensors = load_artifacts(cwd)
     if manifest["backend"] != backend or manifest["architecture"]["name"] != profile.name:
         raise ValueError("artifact does not match requested core")
     engine = IntegerModel(profile, tensors)
     rng = random.Random(seed)
-    cases = [(b"\x00A\xff", 3), (b"A", 1), (b"\x00A\xff", 3)]
+    prompt = bytes((0, 65 % profile.vocab, profile.vocab - 1))
+    cases = [(prompt, 3), (prompt[1:2], 1), (prompt, 3)]
     if full:
-        cases += [(rng.randbytes(profile.context - 1), 1), (b"\xff", profile.context - 1),
-                  (rng.randbytes(profile.context - 4), 4), (b"\x00A\xff", 3)]
+        long_prompt = bytes(token % profile.vocab for token in rng.randbytes(profile.context - 1))
+        short_prompt = bytes(token % profile.vocab for token in rng.randbytes(profile.context - 4))
+        cases += [(long_prompt, 1), (prompt[-1:], profile.context - 1), (short_prompt, 4), (prompt, 3)]
     traces = []
     with (cwd / "core_vectors.txt").open("w", encoding="utf-8") as file:
         for prompt, count in cases:
@@ -200,20 +206,22 @@ def core(build, seed, profile, backend, checkpoint, full=False, artifact=None, e
     rtl += [str(ROOT / name) for name in ("sim/sdram_model.sv", "tests/rtl/external_fixture.sv")]
     binary = verilate(cwd, "core_tb", rtl, "-DSIM_TRACE")
     trace_path = cwd / "rtl_trace.txt"
+    waveform = (f"+WAVE={cwd / 'request_activity.vcd'}",) if activity_trace else ()
     log = run_tb(binary, cwd, "core_tb.log", f"+TRACE={trace_path}",
-                 f"+STAGE_CYCLES={cwd / 'stage_cycles.txt'}", timeout=240)
+                 f"+STAGE_CYCLES={cwd / 'stage_cycles.txt'}", *waveform, timeout=240)
     check_traces(trace_path, traces, profile, manifest["model_id"])
     stats = [list(map(int, line.split()[1:])) for line in log.splitlines() if line.startswith("COUNTERS ")]
-    for row, (prompt, count) in zip(stats, cases, strict=True):
-        _, total, first, decode, stall, steps, projections, reads, fixed, transactions, ext_bytes, wr, wb = row
+    activity = [list(map(int, line.split()[1:])) for line in log.splitlines() if line.startswith("ACTIVITY ")]
+    if manifest.get("activity_version"):
+        assert len(activity) == len(stats)
+    for index, (row, (prompt, count)) in enumerate(zip(stats, cases, strict=True)):
+        _, total, first, decode, stall, steps, projections = row[:7]
         assert total == first + decode and stall == 3 * count
         assert steps == len(prompt) + count - 1 and projections == count
-        sign_word_bits = manifest["memories"]["signs.mem"]["word_bits"]
-        assert reads == ((profile.counts()["binary"] - manifest["specialized_signs"]) //
-                         sign_word_bits * steps * (backend != "external"))
-        assert fixed == len(manifest["specialized_rows"]) * steps
-        assert transactions == (profile.counts()["binary"] // 128) * steps * (backend == "external")
-        assert ext_bytes == 16 * transactions and not wr and not wb
+        counters = dict(zip(COUNTERS, row[1:], strict=True))
+        if activity:
+            counters.update(zip(ACTIVITY_COUNTERS, activity[index], strict=True))
+        validate_traffic(manifest, counters)
     print(log, end="")
     print(f"Exact every-stage, logit, and byte parity: {profile.name}/{backend} {manifest['model_id']}")
     return stats
@@ -232,6 +240,9 @@ def main():
     parser.add_argument("--edge", action="store_true")
     parser.add_argument("--binary-lanes", type=int, choices=(1, 2, 4, 8, 16), default=8)
     parser.add_argument("--dense-lanes", type=int, choices=(1, 2, 4, 8), default=1)
+    parser.add_argument("--fixed-strategy", choices=FIXED_STRATEGIES, default="direct")
+    parser.add_argument("--constant-parameters", action="store_true")
+    parser.add_argument("--activity-trace", action="store_true", help="Save the full request waveform as a VCD")
     args = parser.parse_args()
     if args.edge and (args.checkpoint or args.model_dir):
         parser.error("edge numerics use a generated fixture")
@@ -242,7 +253,8 @@ def main():
         storage_probe(build, args.seed)
     else:
         hardware = dict(binary_lanes=args.binary_lanes, dense_lanes=args.dense_lanes)
-        for backend in BACKENDS if args.test == "compare" else (args.backend,):
+        compared = BACKENDS if PROFILES[args.profile].alphabet else BACKENDS[:-1]
+        for backend in compared if args.test == "compare" else (args.backend,):
             artifact = args.model_dir
             if artifact and args.test == "compare":
                 artifact = artifact / backend
@@ -254,7 +266,9 @@ def main():
                                      f"found {len(matches)}")
                     artifact = matches[0]
             core(build, args.seed, PROFILES[args.profile], backend, args.checkpoint, args.full,
-                 artifact, args.edge, args.binary_lanes, args.dense_lanes)
+                 artifact, args.edge, args.binary_lanes, args.dense_lanes,
+                 args.fixed_strategy if backend == "hardwired" else "direct",
+                 args.constant_parameters and backend == "hardwired", args.activity_trace)
 
 
 if __name__ == "__main__":

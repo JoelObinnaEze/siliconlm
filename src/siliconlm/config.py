@@ -2,6 +2,8 @@ from dataclasses import asdict, dataclass
 
 MATRICES = ("q", "k", "v", "o", "up", "down")
 ARITHMETIC_VERSION = 1
+BACKENDS = ("external", "resident", "hybrid", "hardwired")
+DIAGNOSTIC_ALPHABET = "0123456789ABCDEHIKLNOPRSTUVXYZ:>"
 
 
 @dataclass(frozen=True)
@@ -13,6 +15,7 @@ class Profile:
     hidden: int
     context: int
     vocab: int = 256
+    alphabet: str = ""
 
     @property
     def head_dim(self):
@@ -44,10 +47,27 @@ class Profile:
         }
 
     def architecture(self):
-        return asdict(self) | {"head_dim": self.head_dim}
+        shape = asdict(self)
+        if not self.alphabet:
+            del shape["alphabet"]
+        return shape | {"head_dim": self.head_dim}
+
+    def encode(self, text):
+        if not self.alphabet:
+            return text.encode()
+        try:
+            return bytes(self.alphabet.index(symbol) for symbol in text)
+        except ValueError as error:
+            raise ValueError(f"text contains a symbol outside the {self.name} alphabet") from error
+
+    def display_byte(self, token):
+        return ord(self.alphabet[token]) if self.alphabet else token
 
 
 PROFILES = {
     "micro16": Profile("micro16", 1, 16, 2, 32, 32),
     "nano64": Profile("nano64", 2, 64, 4, 128, 64),
+    "hardwired8": Profile("hardwired8", 1, 8, 1, 16, 16, len(DIAGNOSTIC_ALPHABET), DIAGNOSTIC_ALPHABET),
+    "hardwired16": Profile("hardwired16", 1, 16, 2, 32, 16, len(DIAGNOSTIC_ALPHABET), DIAGNOSTIC_ALPHABET),
+    "hardwired32": Profile("hardwired32", 1, 32, 4, 64, 16, len(DIAGNOSTIC_ALPHABET), DIAGNOSTIC_ALPHABET),
 }

@@ -25,7 +25,11 @@ module token_step #(
     input wire sign_valid,
     output wire sign_accept,
     input wire [`MODEL_SIGN_WIDTH-1:0] sign_data,
-    output wire fixed_row
+    output wire fixed_row,
+    output wire [7:0] fixed_terms,
+    output wire [1:0] parameter_issues,
+    output wire read_kv, write_kv, compute_active, memory_wait,
+    output wire activation_access, head_active
 );
     `include "numerics.svh"
     localparam integer DW = $clog2(D);
@@ -81,8 +85,8 @@ module token_step #(
     wire [7:0] embed_data, pos_data;
     wire [8*DENSE_LANES-1:0] embed_word;
     wire [15:0] gain_data, scale_data;
-    wire [EW-1:0] embed_address = {state == EMBED_READ ? token : candidate, channel};
-    assign embed_data = embed_word[8*(channel & DW'(DENSE_LANES-1))+:8];
+    wire [EW-1:0] embed_address = EW'({state == EMBED_READ ? token : candidate, channel});
+    assign embed_data = embed_word[8*(int'(channel) & (DENSE_LANES-1))+:8];
     wire [NW-1:0] gain_address = (norm_phase == FINAL_NORM ? NW'(2*L*D) :
         (NW'(layer) << (DW+1)) + (norm_phase == PRE_FFN ? NW'(D) : NW'(0))) + NW'(channel);
     wire signed [8:0] embed_sum = $signed({embed_data[7], embed_data}) +
@@ -106,6 +110,13 @@ module token_step #(
     wire last_group = sign_group == GW'(GROUPS-1);
     wire signed [31:0] binary_sum, fixed_sum;
     wire fixed_hit;
+`ifdef MODEL_FIXED_TILED
+    logic [7:0] fixed_part;
+    wire fixed_last_part = fixed_part == (matrix == DOWN ? 8'(F/4-1) : 8'(D/4-1));
+`else
+    wire fixed_last_part = 1'b1;
+`endif
+    wire fixed_issue = state == LINEAR_ROUTE && fixed_hit;
     wire [SAW-1:0] mapped_base;
     wire [DW-1:0] attn_channel;
     wire [PW-1:0] attn_pos;
@@ -119,11 +130,38 @@ module token_step #(
 
     assign busy = state != IDLE;
     assign done = state == FINISH;
-    assign sign_request = state == LINEAR_READ;
-    assign sign_accept = state == LINEAR_ACCUM && last_group;
+    assign sign_request = BACKEND != 3 && state == LINEAR_READ;
+    assign sign_accept = BACKEND != 3 && state == LINEAR_ACCUM && last_group;
     assign sign_address = mapped_base + SAW'(word_index);
-    assign fixed_row = state == LINEAR_ROUTE && fixed_hit;
+    assign fixed_row = fixed_issue && fixed_last_part;
+`ifdef MODEL_FIXED_TILED
+    assign fixed_terms = fixed_issue ? 8'd4 : 8'd0;
+`else
+    assign fixed_terms = fixed_issue ? (matrix == DOWN ? 8'(F) : 8'(D)) : 8'd0;
+`endif
+    assign parameter_issues = state == EMBED_READ ? 2'd2 :
+        (state == NORM_GAIN || state == LINEAR_ROW || state == HEAD_READ) ? 2'd1 : 2'd0;
+    assign read_kv = attn_read;
+    assign write_kv = cache_write;
+    assign head_active = state >= HEAD_READ && state <= HEAD_COMPARE;
+    assign memory_wait = (state == LINEAR_READ && !sign_ready) || (state == LINEAR_ACCUM && !sign_valid);
+    assign activation_access = state == EMBED_WRITE || state == NORM_SUM || state == NORM_PRODUCT ||
+        (state == NORM_DIV_WAIT && math_done) || fixed_issue || (state == LINEAR_ACCUM && sign_valid) ||
+        state == LINEAR_WRITE || (state == ATTENTION_WAIT && (attn_read || attn_valid)) || state == HEAD_ACCUM;
+    assign compute_active = (state >= NORM_SUM && state <= NORM_DIV_WAIT && state != NORM_GAIN) ||
+        fixed_issue || (state == LINEAR_ACCUM && sign_valid) || state == LINEAR_SCALE ||
+        state == ATTENTION_WAIT || state == HEAD_ACCUM || state == HEAD_COMPARE;
 
+`ifdef MODEL_PARAMETER_LOGIC
+    learned_constants constants (
+        .clk(clk),
+        .embedding_enable(state == EMBED_READ || state == HEAD_READ),
+        .embedding_address(embed_address[EW-1:EW-EAW]), .embedding_data(embed_word),
+        .position_enable(state == EMBED_READ), .position_address({pos, channel}), .position_data(pos_data),
+        .norm_enable(state == NORM_GAIN), .norm_address(gain_address), .norm_data(gain_data),
+        .scales_enable(state == LINEAR_ROW), .scales_address(scale_row), .scales_data(scale_data)
+    );
+`else
     model_rom #(.DEPTH(`MODEL_VOCAB*D/DENSE_LANES), .WIDTH(8*DENSE_LANES), .FILE("embedding.mem")) embedding (
         .clk(clk), .enable(state == EMBED_READ || state == HEAD_READ),
         .address(embed_address[EW-1:EW-EAW]), .data(embed_word)
@@ -137,6 +175,7 @@ module token_step #(
     model_rom #(.DEPTH(`MODEL_ROWS), .WIDTH(16), .FILE("scales.mem")) scales (
         .clk(clk), .enable(state == LINEAR_ROW), .address(scale_row), .data(scale_data)
     );
+`endif
     if (BACKEND == 2 && `MODEL_MAP != 0) begin : g_row_map
         wire [15:0] address;
         model_rom #(.DEPTH(`MODEL_ROWS), .WIDTH(16), .FILE("row_map.mem")) row_map (
@@ -148,13 +187,22 @@ module token_step #(
     end else begin : g_canonical
         assign mapped_base = sign_base;
     end
-    if (BACKEND == 2) begin : g_fixed
+    if (BACKEND == 2 || BACKEND == 3) begin : g_fixed
+`ifdef MODEL_FIXED_TILED
+        wire [31:0] fixed_input;
+        for (genvar i = 0; i < 4; i = i+1) begin : g_part_input
+            wire [FW-1:0] index = (FW'(fixed_part) << 2) | FW'(i);
+            assign fixed_input[8*i+:8] = matrix == DOWN ? h[index] : z[index[DW-1:0]];
+        end
+        fixed_tile tile (.x(fixed_input), .row(16'(scale_row)), .part(fixed_part), .hit(fixed_hit), .sum(fixed_sum));
+`else
         wire [F*8-1:0] fixed_input;
         for (genvar i = 0; i < F; i = i+1) begin : g_element
             if (i < D) assign fixed_input[8*i+:8] = matrix == DOWN ? h[i] : z[i];
             else assign fixed_input[8*i+:8] = h[i];
         end
         fixed_tile tile (.x(fixed_input), .row(16'(scale_row)), .hit(fixed_hit), .sum(fixed_sum));
+`endif
     end else begin : g_dynamic
         assign fixed_hit = 0;
         assign fixed_sum = 0;
@@ -280,12 +328,21 @@ module token_step #(
                 binary_acc <= 0;
                 word_index <= 0;
                 sign_group <= 0;
+`ifdef MODEL_FIXED_TILED
+                fixed_part <= 0;
+`endif
                 state <= LINEAR_ROUTE;
             end
             LINEAR_ROUTE: if (fixed_hit) begin
+`ifdef MODEL_FIXED_TILED
+                binary_acc <= binary_acc + 16'(fixed_sum);
+                fixed_part <= fixed_part + 1'b1;
+                if (fixed_last_part) state <= LINEAR_SCALE;
+`else
                 binary_acc <= 16'(fixed_sum);
                 state <= LINEAR_SCALE;
-            end else state <= LINEAR_READ;
+`endif
+            end else state <= BACKEND == 3 ? FINISH : LINEAR_READ;
             LINEAR_READ: if (sign_ready) state <= LINEAR_ACCUM;
             LINEAR_ACCUM: if (sign_valid) begin
                 binary_acc <= binary_acc + 16'(binary_sum);
@@ -351,7 +408,7 @@ module token_step #(
                 end
                 candidate <= candidate + 1'b1;
                 logit <= 0;
-                if (&candidate) begin
+                if (candidate == 8'(`MODEL_VOCAB-1)) begin
                     next_token <= best_token;
                     state <= FINISH;
                 end else state <= HEAD_READ;
@@ -360,6 +417,16 @@ module token_step #(
             default: state <= IDLE;
         endcase
     end
+
+`ifndef SYNTHESIS
+    if (BACKEND == 3) begin : g_hardwired_assert
+        always @(posedge clk) if (!rst) begin
+            if (state == LINEAR_ROUTE) assert (fixed_hit);
+            assert (state != LINEAR_READ && state != LINEAR_ACCUM);
+            assert (!sign_request && !sign_accept);
+        end
+    end
+`endif
 
 `ifdef SIM_TRACE
     always @(posedge clk) if (!rst && trace_fd != 0) begin
@@ -392,7 +459,8 @@ module token_step #(
         endcase
         if (state == HEAD_COMPARE) begin
             $fdisplay(trace_fd, "%0d -1 logits %0d %0d", pos, candidate, $signed(logit));
-            if (&candidate) $fdisplay(trace_fd, "%0d -1 winner 0 %0d", pos, best_token);
+            if (candidate == 8'(`MODEL_VOCAB-1))
+                $fdisplay(trace_fd, "%0d -1 winner 0 %0d", pos, best_token);
         end
     end
 `endif
