@@ -1,6 +1,8 @@
 # Architecture decisions
 
-- The source specification is retained byte-for-byte. No original-code license was selected by the owner. MIT remains the proposal in §17.
+- The source specification is retained byte-for-byte. The project uses the
+  MIT License proposed in §17 for its original code, documentation,
+  synthetic dataset, and trained model exports. [License](../LICENSE)
 - The engineering host is Windows with WSL2 Ubuntu. FPGA synthesis and routing use the open Linux flow. Physical programming needs owner approval under §§0 and 11.3.
 - Synthesis uses Yosys with the Slang SystemVerilog frontend. The compiler
   emits a preprocessor header shared by Verilator and Yosys. The probe ran

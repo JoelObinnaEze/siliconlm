@@ -137,3 +137,9 @@ model values. The measured benchmark excludes the provisioning transfer from
 inference time. `make report` regenerates the table and plot from the
 benchmark JSON. [Benchmark commands and limitations](docs/benchmarks.md)
 · [Live terminal recording](results/tuned-resident-demo.cast)
+
+## License and provenance
+
+The [MIT License](LICENSE) covers SiliconLM’s original code, documentation,
+synthetic dataset, and trained model exports. Third-party dependencies and
+referenced board examples retain their own licenses.
