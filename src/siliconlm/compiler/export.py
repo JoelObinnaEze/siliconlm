@@ -2,6 +2,7 @@ import json
 import zlib
 from hashlib import sha256
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 
 import numpy as np
 
@@ -36,8 +37,13 @@ def load_checkpoint(path, profile):
     raw = checkpoint["tensors"]
     if set(raw) != {name for name, _, _ in profile.tensors()}:
         raise ValueError("missing or unexpected checkpoint tensors")
-    return {name: quantize(raw[name].detach().cpu().numpy(), kind)
-            for name, _, kind in profile.tensors()}
+    result = {}
+    for name, shape, kind in profile.tensors():
+        values = raw[name]
+        if not isinstance(values, torch.Tensor) or values.shape != shape or not values.is_floating_point():
+            raise ValueError(f"{name}: expected a floating tensor with shape {shape}")
+        result[name] = quantize(values.detach().cpu().double().numpy(), kind)
+    return result
 
 
 def compile_model(profile, tensors, backend, root, rows=None, provenance=None):
@@ -159,9 +165,13 @@ def compile_model(profile, tensors, backend, root, rows=None, provenance=None):
     for name, data in payloads.items():
         path = target / name
         if not path.exists() or path.read_bytes() != data:
-            temp = path.with_suffix(path.suffix + ".tmp")
-            temp.write_bytes(data)
-            temp.replace(path)
+            with NamedTemporaryFile(dir=target, delete=False) as stream:
+                stream.write(data)
+                temp = Path(stream.name)
+            try:
+                temp.replace(path)
+            finally:
+                temp.unlink(missing_ok=True)
     return target
 
 

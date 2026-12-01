@@ -1,5 +1,6 @@
 module micro_kernel #(
-    parameter integer BACKEND = 1
+    parameter integer BACKEND = 1,
+    parameter integer FIXED_LANES = 16
 ) (
     input wire clk,
     input wire rst,
@@ -29,6 +30,7 @@ module micro_kernel #(
     wire [7:0] signs;
     wire signed [31:0] terms, fixed_sum;
     wire fixed_hit;
+    wire [63:0] issue_vector = word_index ? vector[127:64] : vector[63:0];
 
     assign busy = state != IDLE;
     assign output_valid = state == EMIT;
@@ -53,13 +55,15 @@ module micro_kernel #(
         assign rsp_valid = word_valid;
         assign req_ready = word_ready;
     end
-    if (BACKEND == 2) begin : g_fixed
+    if (BACKEND == 2 && FIXED_LANES == 8) begin : g_fixed_8
+        micro_fixed_8 tile (.x(issue_vector), .row({11'b0, row, word_index}), .hit(fixed_hit), .sum(fixed_sum));
+    end else if (BACKEND == 2) begin : g_fixed
         micro_fixed tile (.x(vector), .row({12'b0, row}), .hit(fixed_hit), .sum(fixed_sum));
     end else begin : g_dynamic
         assign fixed_hit = 0;
         assign fixed_sum = 0;
     end
-    binary_dot dot (.activations(word_index ? vector[127:64] : vector[63:0]),
+    binary_dot dot (.activations(issue_vector),
                     .signs(signs), .mask(8'hff), .sum(terms));
 
     always_ff @(posedge clk) begin
@@ -77,8 +81,9 @@ module micro_kernel #(
                 state <= REQUEST;
             end
             REQUEST: if (fixed_hit) begin
-                accumulator <= fixed_sum;
-                state <= SCALE;
+                accumulator <= accumulator + fixed_sum;
+                if (FIXED_LANES == 8) word_index <= ~word_index;
+                state <= FIXED_LANES == 8 && !word_index ? REQUEST : SCALE;
             end else if (req_ready) state <= ACCUMULATE;
             ACCUMULATE: if (rsp_valid) begin
                 accumulator <= accumulator + terms;

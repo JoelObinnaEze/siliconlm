@@ -1,5 +1,6 @@
 import json
 from hashlib import sha256
+from pathlib import Path
 
 import numpy as np
 import pytest
@@ -7,6 +8,7 @@ import pytest
 from siliconlm.compiler.export import compile_model, fixture, load_artifacts
 from siliconlm.config import PROFILES
 from siliconlm.integer_ref import IntegerModel
+from siliconlm.quantization import quantize
 
 
 @pytest.mark.parametrize("profile", PROFILES.values(), ids=PROFILES.keys())
@@ -63,3 +65,18 @@ def test_ties_and_new_requests_use_only_current_cache():
     assert model.generate(b"\x00\xff", 3) == expected
     model = IntegerModel(profile, tensors | {"embedding": np.zeros_like(tensors["embedding"])})
     assert model.generate(b"A", 2) == b"\0\0"
+
+
+def test_committed_golden_fixture(tmp_path):
+    folder = Path(__file__).parents[1] / "fixtures"
+    profile = PROFILES["micro16"]
+    generated = compile_model(profile, fixture(profile, 42), "resident", tmp_path)
+    assert (generated / "golden_vectors.jsonl").read_bytes() == (folder / "micro16-seed42.jsonl").read_bytes()
+
+
+def test_export_quantization_rejects_nonfinite_and_invalid_scales():
+    with pytest.raises(ValueError, match="nonfinite"):
+        quantize([float("nan")], "sign")
+    with pytest.raises(ValueError, match="scale"):
+        quantize([1.0], "u16")
+    assert quantize([-1 / 32, 0, 1 / 32, -9, 9], "i8").tolist() == [-1, 0, 1, -128, 127]

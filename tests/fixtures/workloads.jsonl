@@ -1,0 +1,34 @@
+{"generate_len": 6, "id": "rep-1", "prompt_hex": "5245503a6365626365626365623e", "task_expected_hex": "636562636562"}
+{"generate_len": 6, "id": "alt-1", "prompt_hex": "414c543a414541453e", "task_expected_hex": "414541454145"}
+{"generate_len": 6, "id": "rep-2", "prompt_hex": "5245503a6462676462673e", "task_expected_hex": "646267646267"}
+{"generate_len": 6, "id": "rep-3", "prompt_hex": "5245503a6862636862636862633e", "task_expected_hex": "686263686263"}
+{"generate_len": 6, "id": "cpy-1", "prompt_hex": "4350593a6862673e", "task_expected_hex": "686267686267"}
+{"generate_len": 6, "id": "cpy-2", "prompt_hex": "4350593a6562673e", "task_expected_hex": "656267656267"}
+{"generate_len": 6, "id": "dn-1", "prompt_hex": "444e3a353433323130393e", "task_expected_hex": "383736353433"}
+{"generate_len": 6, "id": "rep-4", "prompt_hex": "5245503a6361666361666361663e", "task_expected_hex": "636166636166"}
+{"generate_len": 6, "id": "cpy-3", "prompt_hex": "4350593a6563673e", "task_expected_hex": "656367656367"}
+{"generate_len": 6, "id": "alt-2", "prompt_hex": "414c543a464346433e", "task_expected_hex": "464346434643"}
+{"generate_len": 6, "id": "cpy-4", "prompt_hex": "4350593a6264633e", "task_expected_hex": "626463626463"}
+{"generate_len": 6, "id": "up-1", "prompt_hex": "55503a333435363738393e", "task_expected_hex": "303132333435"}
+{"generate_len": 6, "id": "alt-3", "prompt_hex": "414c543a4249424942493e", "task_expected_hex": "424942494249"}
+{"generate_len": 6, "id": "alt-4", "prompt_hex": "414c543a464746473e", "task_expected_hex": "464746474647"}
+{"generate_len": 6, "id": "up-2", "prompt_hex": "55503a333435363738393031323e", "task_expected_hex": "333435363738"}
+{"generate_len": 6, "id": "up-3", "prompt_hex": "55503a3334353e", "task_expected_hex": "363738393031"}
+{"generate_len": 6, "id": "up-4", "prompt_hex": "55503a33343536373e", "task_expected_hex": "383930313233"}
+{"generate_len": 6, "id": "dn-2", "prompt_hex": "444e3a3534333e", "task_expected_hex": "323130393837"}
+{"generate_len": 6, "id": "dn-3", "prompt_hex": "444e3a353433323e", "task_expected_hex": "313039383736"}
+{"generate_len": 6, "id": "dn-4", "prompt_hex": "444e3a3534333231303938373e", "task_expected_hex": "363534333231"}
+{"generate_len": 1, "id": "context-4-1", "prompt_hex": "55503a3e"}
+{"generate_len": 8, "id": "context-4-8", "prompt_hex": "55503a3e"}
+{"generate_len": 16, "id": "context-4-16", "prompt_hex": "55503a3e"}
+{"generate_len": 1, "id": "context-16-1", "prompt_hex": "55503a3031323334353637383955503e"}
+{"generate_len": 8, "id": "context-16-8", "prompt_hex": "55503a3031323334353637383955503e"}
+{"generate_len": 16, "id": "context-16-16", "prompt_hex": "55503a3031323334353637383955503e"}
+{"generate_len": 1, "id": "context-32-1", "prompt_hex": "55503a3031323334353637383955503a3031323334353637383955503a30313e"}
+{"generate_len": 8, "id": "context-32-8", "prompt_hex": "55503a3031323334353637383955503a3031323334353637383955503a30313e"}
+{"generate_len": 16, "id": "context-32-16", "prompt_hex": "55503a3031323334353637383955503a3031323334353637383955503a30313e"}
+{"generate_len": 1, "id": "context-48-1", "prompt_hex": "55503a3031323334353637383955503a3031323334353637383955503a3031323334353637383955503a30313233343e"}
+{"generate_len": 8, "id": "context-48-8", "prompt_hex": "55503a3031323334353637383955503a3031323334353637383955503a3031323334353637383955503a30313233343e"}
+{"generate_len": 16, "id": "context-48-16", "prompt_hex": "55503a3031323334353637383955503a3031323334353637383955503a3031323334353637383955503a30313233343e"}
+{"generate_len": 63, "id": "boundary-1-63", "prompt_hex": "00"}
+{"generate_len": 1, "id": "boundary-63-1", "prompt_hex": "00ff534c00ff534c00ff534c00ff534c00ff534c00ff534c00ff534c00ff534c00ff534c00ff534c00ff534c00ff534c00ff534c00ff534c00ff534c00ff53"}
