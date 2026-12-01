@@ -13,26 +13,27 @@ from .integer_ref import IntegerModel
 from .model import Transformer
 
 
-def minibatches(examples, size, rng=None):
+def minibatches(examples, size, rng=None, *, completion_only=False):
     indices = list(range(len(examples)))
     if rng is not None:
         rng.shuffle(indices)
     for start in range(0, len(indices), size):
-        seqs = [(examples[i].prompt + examples[i].completion).encode("ascii")
-                for i in indices[start:start+size]]
+        batch = [examples[i] for i in indices[start:start+size]]
+        seqs = [(example.prompt + example.completion).encode("ascii") for example in batch]
         length = max(map(len, seqs)) - 1
         inputs = torch.zeros((len(seqs), length), dtype=torch.long)
         targets = torch.full_like(inputs, -100)
-        for i, seq in enumerate(seqs):
+        for i, (example, seq) in enumerate(zip(batch, seqs, strict=True)):
             inputs[i, :len(seq)-1] = torch.tensor(list(seq[:-1]))
-            targets[i, :len(seq)-1] = torch.tensor(list(seq[1:]))
+            first_target = len(example.prompt)-1 if completion_only else 0
+            targets[i, first_target:len(seq)-1] = torch.tensor(list(seq[first_target+1:]))
         yield inputs, targets
 
 
-def run_epoch(model, examples, batch_size, optimizer=None, rng=None):
+def run_epoch(model, examples, batch_size, optimizer=None, rng=None, *, completion_only=False):
     model.train(optimizer is not None)
     total_loss = count = correct = 0
-    for inputs, targets in minibatches(examples, batch_size, rng):
+    for inputs, targets in minibatches(examples, batch_size, rng, completion_only=completion_only):
         with torch.set_grad_enabled(optimizer is not None):
             logits = model(inputs)
             loss = F.cross_entropy(logits.flatten(0, 1), targets.flatten())
@@ -69,8 +70,10 @@ def fit(model, args, train, validation, metadata):
     history = []
     with (args.output / f"{mode}.jsonl").open("w", encoding="utf-8", newline="\n") as log:
         for epoch in range(1, args.epochs + 1):
-            row = dict(epoch=epoch, train=run_epoch(model, train, args.batch_size, optimizer, rng),
-                       validation=run_epoch(model, validation, args.batch_size))
+            row = dict(epoch=epoch, train=run_epoch(model, train, args.batch_size, optimizer, rng,
+                                                   completion_only=args.completion_only),
+                       validation=run_epoch(model, validation, args.batch_size,
+                                            completion_only=args.completion_only))
             if model.binary:
                 save_checkpoint(candidate, model.profile, model, mode, metadata)
                 reference = IntegerModel(model.profile, load_checkpoint(candidate, model.profile))
@@ -109,6 +112,8 @@ def main():
     parser.add_argument("--exact-validation", type=int, default=32)
     parser.add_argument("--float-lr", type=float, default=3e-4)
     parser.add_argument("--binary-lr", type=float, default=1e-4)
+    parser.add_argument("--completion-only", action="store_true",
+                        help="Keep prompt bytes as context and mask their prediction loss")
     args = parser.parse_args()
     if min(args.epochs, args.patience, args.batch_size, args.threads, args.exact_validation) < 1:
         parser.error("epoch, patience, batch, thread and exact validation limits must be positive")

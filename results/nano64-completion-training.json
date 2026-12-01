@@ -1,0 +1,96 @@
+{
+  "batch_size": 64,
+  "binary_lr": 0.0001,
+  "completion_only": true,
+  "dataset": {
+    "seed": 42,
+    "sha256": "225223e3239d0e39f0399e2da6136ce9a171376c4c5c3c2debcfd798f580821f",
+    "splits": {
+      "extrapolation": {
+        "count": 126,
+        "sha256": "90c87f5fb95b5eefc547bfed11f3837d46264804deae86fa0e7cc842dade996a",
+        "tasks": {
+          "CPY": 42,
+          "REP": 84
+        },
+        "total_lengths": {
+          "14": 42,
+          "17": 42,
+          "20": 42
+        }
+      },
+      "test": {
+        "count": 130,
+        "sha256": "f88c1c5ff4e95b01add70c4e0b3f30167627adb18a87ac3fbb52a58914ebb42a",
+        "tasks": {
+          "ALT": 27,
+          "CPY": 29,
+          "DN": 8,
+          "REP": 58,
+          "UP": 8
+        },
+        "total_lengths": {
+          "13": 2,
+          "14": 31,
+          "15": 11,
+          "16": 2,
+          "17": 40,
+          "18": 2,
+          "19": 11,
+          "20": 31
+        }
+      },
+      "train": {
+        "count": 1052,
+        "sha256": "f755fc425862eba8670288ef252ed16fa44f66dffbe13b18a826c2c4fc005459",
+        "tasks": {
+          "ALT": 216,
+          "CPY": 236,
+          "DN": 64,
+          "REP": 472,
+          "UP": 64
+        },
+        "total_lengths": {
+          "13": 16,
+          "14": 252,
+          "15": 88,
+          "16": 16,
+          "17": 324,
+          "18": 16,
+          "19": 88,
+          "20": 252
+        }
+      },
+      "validation": {
+        "count": 130,
+        "sha256": "7a9d714ccb5bb8eecb3b03a6e970dd4561453afb6346a2007eb7c9a2173fae07",
+        "tasks": {
+          "ALT": 27,
+          "CPY": 29,
+          "DN": 8,
+          "REP": 58,
+          "UP": 8
+        },
+        "total_lengths": {
+          "13": 2,
+          "14": 31,
+          "15": 11,
+          "16": 2,
+          "17": 40,
+          "18": 2,
+          "19": 11,
+          "20": 31
+        }
+      }
+    },
+    "version": 1
+  },
+  "epochs": 60,
+  "exact_validation": 32,
+  "float_lr": 0.0003,
+  "patience": 8,
+  "profile": "nano64",
+  "seed": 42,
+  "threads": 4,
+  "torch": "2.7.1+cpu"
+}

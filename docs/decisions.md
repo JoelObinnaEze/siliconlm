@@ -9,13 +9,17 @@
   arithmetic version, followed by canonical tensor bytes. Each input is
   prefixed by its unsigned 64-bit little-endian length. Build ID uses the
   same framing over the binary model digest and the build configuration.
-- Initial training preserves all five tasks and the preset held-out split,
-  recording the shortfall against the aspirational quality target.
-- The first integrated engine issues one dense lane because the tied
-  embedding and each KV bank have one byte read port. The standalone
-  dense dot is lane-parameterized. The full-model scheduler is validated
-  at eight binary and one dense lane. Integrated lane sweeps and alternate
-  clocks remain unverified.
+- The quality experiment preserved the data split and arithmetic contract,
+  and restricted the objective to completion bytes. The hardware speed
+  comparison retains the original checkpoint so issue width is the only
+  change between resident configurations.
+- The baseline engine issues 8 binary and 1 dense lane. Wider variants read
+  paired sign bytes, pack the tied embedding by dense width and bank the key
+  cache by channel. This gives the output head and QK score enough operands
+  per cycle. Value reads and integer division stay serial. Model identity
+  hashes canonical tensors. Build identity also hashes non-default widths,
+  preserving existing manifests and allowing independent builds of the same
+  checkpoint. Timing and hardware measurements use the board's 27 MHz clock.
 - The board control and token schedule use a single physical core clock.
   SDRAM has a forwarded 13.5 MHz clock with a clock-enable inside the
   27 MHz controller. The additional core period increases memory timing
