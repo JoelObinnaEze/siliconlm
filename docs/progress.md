@@ -79,9 +79,14 @@ The source specification is retained verbatim as `creation.md`.
   passed. The width sweep covers binary 1, 2, 4, 8 and 16, and dense 1, 2,
   4 and 8. All three storage choices passed at 16/8 on `micro16`. The
   `nano64` 16/8 fixture and trained image passed every-stage, logit and
-  output comparison through their maximum context. The compiler preserved
+  output comparison through their maximum context. The same trained
+  16/8 export passed on all three backends in Verilator. The compiler preserved
   the canonical model ID and baseline layout for existing exports.
   [Verilator result excerpt](../results/raw/lane-verification.log)
+- A fresh WSL clone with a new environment installed from
+  `requirements-lock.txt` passed `make doctor test-full test-lanes lint
+  probe`. Regenerating the benchmark report reproduced the committed
+  Markdown and SVG byte for byte. GitHub Actions uses the same test targets.
 - The open-flow resident 16/4 and 16/8 builds closed timing at 27 MHz.
   Each passed all 34 board self-tests and 340 measured requests with the
   original checkpoint, including ROM word count and zero external traffic.
