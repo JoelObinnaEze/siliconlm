@@ -37,7 +37,7 @@ module sim_protocol_top (
             .provision_done(1'b0), .provision_failed(1'b0), .provision_detail(16'b0),
             .external_request(), .external_ready(1'b0),
             .external_address(), .external_valid(1'b0), .external_accept(), .external_cancel(),
-            .external_data(8'b0), .external_read_command(1'b0), .external_read_bytes(4'b0)
+            .external_data('0), .external_read_command(1'b0), .external_read_bytes(4'b0)
         );
         assign memory_reads = 0;
         assign memory_read_beats = 0;

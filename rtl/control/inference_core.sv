@@ -1,4 +1,5 @@
 `include "model_params.svh"
+`include "lane_params.svh"
 
 module inference_core #(
     parameter integer BACKEND = `MODEL_BACKEND,
@@ -32,7 +33,7 @@ module inference_core #(
     input wire external_valid,
     output wire external_accept,
     output wire external_cancel,
-    input wire [7:0] external_data,
+    input wire [`MODEL_SIGN_WIDTH-1:0] external_data,
     input wire external_read_command,
     input wire [3:0] external_read_bytes
 );
@@ -58,7 +59,7 @@ module inference_core #(
     wire [7:0] token_out;
     wire token_busy, token_done, fixed_row, sign_request, sign_ready, sign_valid, sign_accept;
     wire [SAW-1:0] sign_address;
-    wire [7:0] sign_data;
+    wire [`MODEL_SIGN_WIDTH-1:0] sign_data;
     wire [SW-1:0] decode_cycles = first_cycles != 0 ? core_cycles - first_cycles : SW'(0);
     wire bad_length = prompt_len == 0 || generate_len == 0 ||
         {1'b0, prompt_len} + {1'b0, generate_len} > 17'(C);
@@ -83,10 +84,12 @@ module inference_core #(
         assign sign_valid = external_valid;
         assign sign_data = external_data;
     end else if (`MODEL_ROM_BYTES > 0) begin : g_resident
-        localparam integer AW = $clog2(`MODEL_ROM_BYTES);
-        sign_rom #(.DEPTH(`MODEL_ROM_BYTES)) weights (
+        localparam integer WORD_BYTES = `MODEL_SIGN_WIDTH/8;
+        localparam integer WORDS = `MODEL_ROM_BYTES/WORD_BYTES;
+        localparam integer AW = WORDS > 1 ? $clog2(WORDS) : 1;
+        sign_rom #(.DEPTH(WORDS), .WIDTH(`MODEL_SIGN_WIDTH), .ADDRESS(AW)) weights (
             .clk(clk), .rst(rst || expired), .req_valid(sign_request), .req_ready(sign_ready),
-            .req_address(sign_address[AW-1:0]), .rsp_valid(sign_valid),
+            .req_address(AW'(sign_address >> $clog2(WORD_BYTES))), .rsp_valid(sign_valid),
             .rsp_ready(sign_accept), .rsp_data(sign_data)
         );
         assign external_request = 0;

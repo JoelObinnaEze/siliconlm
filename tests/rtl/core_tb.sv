@@ -1,4 +1,5 @@
 `include "model_params.svh"
+`include "lane_params.svh"
 
 module core_tb;
     localparam integer SIGN_BYTES = `MODEL_SIGN_BYTES;
@@ -20,7 +21,7 @@ module core_tb;
     wire external_request, external_accept, external_ready, external_cancel;
     wire [AW-1:0] external_address;
     wire external_valid, read_command, provision_finished;
-    wire [7:0] external_data;
+    wire [`MODEL_SIGN_WIDTH-1:0] external_data;
     wire [3:0] bus_bytes;
     logic provision = 0;
 
@@ -28,7 +29,7 @@ module core_tb;
         .external_read_command(read_command), .external_read_bytes(bus_bytes)
     );
     if (`MODEL_BACKEND == 0) begin : g_external_model
-        external_fixture store (.clk(clk), .rst(rst), .start_provision(provision),
+        external_fixture #(.WIDTH(`MODEL_SIGN_WIDTH)) store (.clk(clk), .rst(rst), .start_provision(provision),
             .provision_finished(provision_finished), .sign_request(external_request), .sign_ready(external_ready),
             .sign_address(external_address), .sign_valid(external_valid), .sign_accept(external_accept),
             .cancel_read(external_cancel), .sign_data(external_data), .read_command(read_command), .read_bytes(bus_bytes));

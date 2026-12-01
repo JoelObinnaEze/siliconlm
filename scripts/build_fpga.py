@@ -40,7 +40,8 @@ def model_artifact(args):
     else:
         tensors = fixture(profile, args.seed)
         origin = {"kind": "test-fixture", "seed": args.seed}
-    source = compile_model(profile, tensors, args.backend, args.build.resolve() / "generated", provenance=origin)
+    source = compile_model(profile, tensors, args.backend, args.build.resolve() / "generated", provenance=origin,
+                           binary_lanes=args.binary_lanes, dense_lanes=args.dense_lanes)
     return source, json.loads((source / "model_manifest.json").read_bytes())
 
 
@@ -137,6 +138,8 @@ def build(args):
         source, manifest = model_artifact(args)
         settings |= {"model_id": manifest["model_id"], "build_id": manifest["build_id"],
                      "backend": args.backend, "profile": args.profile}
+        if "hardware" in manifest:
+            settings["hardware"] = manifest["hardware"]
         top = "tangnano20k_external" if args.backend == "external" else "tangnano20k"
         rtl = sources("rtl/compute", "rtl/memory", "rtl/model", "rtl/control",
                       "rtl/io", "rtl/board/tangnano20k")
@@ -200,6 +203,8 @@ def main():
     parser.add_argument("--build", type=Path, default=ROOT / "build")
     parser.add_argument("--checkpoint", type=Path)
     parser.add_argument("--model-dir", type=Path)
+    parser.add_argument("--binary-lanes", type=int, choices=(1, 2, 4, 8, 16), default=8)
+    parser.add_argument("--dense-lanes", type=int, choices=(1, 2, 4, 8), default=1)
     parser.add_argument("--clock", type=float, default=27)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--toolchain", choices=("oss", "gowin"), default="oss")

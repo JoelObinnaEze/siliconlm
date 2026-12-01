@@ -3,6 +3,7 @@
 module sign_store #(
     parameter integer SIZE = `MODEL_SIGN_BYTES,
     parameter integer AW = $clog2(SIZE),
+    parameter integer WIDTH = 8,
     parameter logic [31:0] EXPECTED_CRC = `MODEL_SIGN_CRC
 ) (
     input wire clk,
@@ -12,7 +13,7 @@ module sign_store #(
     input wire [AW-1:0] sign_address,
     output wire sign_valid,
     input wire sign_accept,
-    output wire [7:0] sign_data,
+    output wire [WIDTH-1:0] sign_data,
     input wire cancel_read,
     input wire provision_start,
     input wire provision_verify,
@@ -51,10 +52,11 @@ module sign_store #(
     logic [127:0] load_buffer;
     wire [7:0] verify_data = buffer[8*lane+:8];
     wire [31:0] updated_crc = crc32_byte(checksum, verify_data);
-    wire sequential_read = {1'b0, sign_address} == {1'b0, previous} + 1'b1;
+    localparam integer WORD_BYTES = WIDTH/8;
+    wire sequential_read = {1'b0, sign_address} == {1'b0, previous} + (AW+1)'(WORD_BYTES);
     assign sign_ready = state == IDLE && provisioned && !provision_start && !cancel_read;
     assign sign_valid = state == REPLY;
-    assign sign_data = buffer[8*requested[3:0]+:8];
+    assign sign_data = buffer[8*requested[3:0]+:WIDTH];
     assign provision_done = state == COMPLETE;
     assign payload_index = load_index;
     assign readback_tail = buffer;
@@ -63,6 +65,12 @@ module sign_store #(
     assign mem_word = {21'(burst_address)} << 2;
     assign write_data = load_buffer;
     assign inference_read = state == FETCH_CMD || state == FETCH_WAIT;
+
+`ifndef SYNTHESIS
+    always @(posedge clk)
+        if (!rst && sign_request && sign_ready)
+            assert ((sign_address & AW'(WORD_BYTES-1)) == 0) else $fatal(1, "unaligned sign read");
+`endif
 
     function automatic logic [31:0] crc32_byte(input logic [31:0] crc, input logic [7:0] data);
         logic [31:0] value;

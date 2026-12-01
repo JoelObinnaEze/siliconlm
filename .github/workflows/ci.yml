@@ -20,4 +20,4 @@ jobs:
         run: |
           python_path=$(command -v python)
           source "$RUNNER_TEMP/oss-cad-suite/environment"
-          make doctor test lint probe PYTHON="$python_path"
+          make doctor test-full test-lanes lint probe PYTHON="$python_path"

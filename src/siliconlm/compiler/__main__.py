@@ -15,6 +15,8 @@ def main():
     source.add_argument("--fixture-seed", type=int)
     parser.add_argument("--output", type=Path, default=Path("build/generated"))
     parser.add_argument("--specialize", action="append", metavar="LAYER:MATRIX:ROW")
+    parser.add_argument("--binary-lanes", type=int, choices=(1, 2, 4, 8, 16), default=8)
+    parser.add_argument("--dense-lanes", type=int, choices=(1, 2, 4, 8), default=1)
     args = parser.parse_args()
     profile = PROFILES[args.profile]
     try:
@@ -27,7 +29,8 @@ def main():
         else:
             tensors = load_checkpoint(args.checkpoint, profile)
             origin = {"kind": "trained", "checkpoint_sha256": sha256(args.checkpoint.read_bytes()).hexdigest()}
-        print(compile_model(profile, tensors, args.backend, args.output, rows, origin).as_posix())
+        print(compile_model(profile, tensors, args.backend, args.output, rows, origin,
+                            binary_lanes=args.binary_lanes, dense_lanes=args.dense_lanes).as_posix())
     except (OSError, ValueError) as error:
         parser.error(str(error))
 

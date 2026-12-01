@@ -15,18 +15,9 @@ module dense_dot #(
     output logic signed [31:0] result
 );
     logic signed [31:0] accumulator;
-    logic signed [31:0] partial, total;
-    wire signed [15:0] product [0:LANES-1];
-
-    for (genvar i = 0; i < LANES; i = i + 1) begin : g_lane
-        assign product[i] = $signed(a[i*8+:8]) * $signed(b[i*8+:8]);
-    end
-    always_comb begin
-        partial = 0;
-        for (integer i = 0; i < LANES; i = i+1)
-            if (mask[i]) partial = partial + {{16{product[i][15]}}, product[i]};
-        total = (first ? 32'sd0 : accumulator) + partial;
-    end
+    wire signed [31:0] partial;
+    wire signed [31:0] total = (first ? 32'sd0 : accumulator) + partial;
+    dense_terms #(.LANES(LANES)) terms (.a(a), .b(b), .mask(mask), .sum(partial));
     assign ready = !result_valid || result_ready;
     always_ff @(posedge clk) begin
         if (rst) begin

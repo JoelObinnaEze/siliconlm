@@ -2,6 +2,7 @@
 
 module external_fixture #(
     parameter integer SIZE = `MODEL_SIGN_BYTES,
+    parameter integer WIDTH = 8,
     parameter FILE = "signs.mem",
     parameter logic [31:0] CRC = `MODEL_SIGN_CRC,
     parameter integer AW = $clog2(SIZE)
@@ -16,7 +17,7 @@ module external_fixture #(
     output wire sign_valid,
     input wire sign_accept,
     input wire cancel_read,
-    output wire [7:0] sign_data,
+    output wire [WIDTH-1:0] sign_data,
     output wire read_command,
     output wire [3:0] read_bytes
 );
@@ -37,7 +38,7 @@ module external_fixture #(
 
     assign read_command = command && inference_read;
     assign read_bytes = beat && inference_read ? 4'd4 : 4'd0;
-    sign_store #(.SIZE(SIZE), .EXPECTED_CRC(CRC)) store (
+    sign_store #(.SIZE(SIZE), .WIDTH(WIDTH), .EXPECTED_CRC(CRC)) store (
         .clk(clk), .rst(rst), .sign_request(sign_request), .sign_ready(sign_ready),
         .sign_address(sign_address), .sign_valid(sign_valid), .sign_accept(sign_accept), .sign_data(sign_data),
         .cancel_read(cancel_read), .provision_start(start), .provision_verify(verify),

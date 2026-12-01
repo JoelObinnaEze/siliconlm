@@ -1,24 +1,26 @@
 `include "model_params.svh"
+`include "lane_params.svh"
 
 module attention #(
     parameter integer D = `MODEL_DIM,
     parameter integer C = `MODEL_CONTEXT,
     parameter integer DH = `MODEL_HEAD_DIM,
     parameter integer DW = $clog2(D),
-    parameter integer PW = $clog2(C)
+    parameter integer PW = $clog2(C),
+    parameter integer LANES = `MODEL_DENSE_LANES
 ) (
     input wire clk,
     input wire rst,
     input wire start,
     input wire [PW-1:0] position,
     output wire [DW-1:0] q_channel,
-    input wire signed [7:0] q_data,
+    input wire [8*LANES-1:0] q_data,
     output wire cache_read,
     output wire cache_value,
     output wire [PW-1:0] cache_pos,
     output wire signed [7:0] channel_data,
     input wire cache_valid,
-    input wire signed [7:0] cache_data,
+    input wire [8*LANES-1:0] cache_data,
     output wire output_valid,
     output wire done
 `ifdef SIM_TRACE
@@ -50,8 +52,8 @@ module attention #(
     wire signed [14:0] gap = $signed({maximum[13], maximum}) - $signed({score_q[13], score_q});
     wire [12:0] lut_data;
     wire [12:0] weight = lut_in_range ? lut_data : 13'd0;
-    wire signed [15:0] score_term = q_data * cache_data;
-    wire signed [21:0] value_term = $signed({1'b0, weight_q}) * cache_data;
+    wire signed [31:0] score_term;
+    wire signed [21:0] value_term = $signed({1'b0, weight_q}) * $signed(cache_data[7:0]);
     wire divided, math_busy;
     wire signed [31:0] division;
 
@@ -62,6 +64,10 @@ module attention #(
     assign output_valid = state == VALUE_WAIT && divided;
     assign done = state == FINISH;
     assign channel_data = sat8(division);
+
+    dense_terms #(.LANES(LANES)) score_terms (
+        .a(q_data), .b(cache_data), .mask({LANES{1'b1}}), .sum(score_term)
+    );
 
     model_rom #(.WIDTH(13), .DEPTH(129), .FILE("exp_lut.mem")) exponential (
         .clk(clk), .enable(state == WEIGHT_LUT && gap <= 128),
@@ -94,9 +100,9 @@ module attention #(
             end
             SCORE_READ: state <= SCORE_DOT;
             SCORE_DOT: if (cache_valid) begin
-                score_sum <= score_sum + {{4{score_term[15]}}, score_term};
-                channel <= channel + 1'b1;
-                state <= (&channel) ? SCORE_SAVE : SCORE_READ;
+                score_sum <= score_sum + 20'(score_term);
+                channel <= channel + HDW'(LANES);
+                state <= channel == HDW'(DH-LANES) ? SCORE_SAVE : SCORE_READ;
             end
             SCORE_SAVE: begin
                 if (score > maximum) maximum <= score;

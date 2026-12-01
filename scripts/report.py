@@ -8,11 +8,13 @@ def make_report(directory):
     if not datasets:
         raise SystemExit("No benchmark JSON files to report")
     lines = ["# Benchmark results", "", "Each row summarizes measured repetitions for one workload.", "",
-             "| Basis | Model | Backend | Workload | P | G | Samples | Matches | Median core tok/s | Median wall ms | p95 wall ms |",
-             "|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|"]
+             "| Basis | Model | Backend | Binary / dense lanes | Workload | P | G | Samples | Matches | Median core tok/s | Median wall ms | p95 wall ms |",
+             "|---|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|"]
     plot = []
     for batch in datasets:
         rows = batch["runs"]
+        hardware = batch["metadata"].get("hardware", {"binary_lanes": 8, "dense_lanes": 1})
+        lanes = f"{hardware['binary_lanes']}/{hardware['dense_lanes']}"
         for summary in batch["summary"]:
             selected = [r for r in rows if r["backend"] == summary["backend"] and r["prompt_id"] == summary["prompt_id"]]
             r = selected[0]
@@ -22,11 +24,11 @@ def make_report(directory):
             core_text = f"{core:.1f}" if core is not None else "—"
             wall_text = f"{1000*wall:.2f}" if wall is not None else "—"
             p95_text = f"{1000*p95:.2f}" if p95 is not None else "—"
-            lines.append(f"| {r['measurement_kind']} | {r['model_id'][:8]} | {r['backend']} | {r['prompt_id']} |"
+            lines.append(f"| {r['measurement_kind']} | {r['model_id'][:8]} | {r['backend']} | {lanes} | {r['prompt_id']} |"
                          f" {r['prompt_len']} | {r['generate_len']} | {summary['samples']} | {summary['matches']} |"
                          f" {core_text} | {wall_text} | {p95_text} |")
             if r["prompt_id"] == "context-48-16" and core is not None:
-                label = f"{r['backend']} / {r['measurement_kind']} / {r['model_id'][:8]}"
+                label = f"{r['backend']} {lanes} / {r['measurement_kind']}"
                 plot.append((label, core))
     (directory / "benchmark-summary.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     if not plot:
