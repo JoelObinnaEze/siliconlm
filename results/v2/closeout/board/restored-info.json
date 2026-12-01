@@ -1,0 +1,13 @@
+{
+  "profile": "hardwired32",
+  "backend": "hardwired",
+  "dim": 32,
+  "layers": 1,
+  "heads": 4,
+  "context": 16,
+  "vocab": 32,
+  "clock_hz": 27000000,
+  "model_id_prefix": "d9c4c2638719d151",
+  "build_id_prefix": "d41eb8e790364e5e",
+  "provisioning_ready": true
+}

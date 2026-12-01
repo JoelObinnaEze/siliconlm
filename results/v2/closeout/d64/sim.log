@@ -1,0 +1,22 @@
++ verilator --binary --assert --timing --trace-vcd -j 4 --top-module core_tb --Mdir ./build/v2-closeout/d64/model/hardwired64/bff0f89a506d2e3666432387c82743540e2503dadbd627c0210fe12383ffe087/hardwired/30ddcc9fb3fea8c36d842a62dba41d6de1c25393f6dd610cc32db6171215dc75/obj_core_tb -I./rtl/common -I./build/v2-closeout/d64/model/hardwired64/bff0f89a506d2e3666432387c82743540e2503dadbd627c0210fe12383ffe087/hardwired/30ddcc9fb3fea8c36d842a62dba41d6de1c25393f6dd610cc32db6171215dc75 -DSIM_TRACE ./rtl/compute/binary_dot.sv ./rtl/compute/dense_dot.sv ./rtl/compute/dense_terms.sv ./rtl/compute/math_unit.sv ./rtl/memory/kv_cache.sv ./rtl/memory/model_rom.sv ./rtl/memory/sdram_controller.sv ./rtl/memory/sign_rom.sv ./rtl/memory/sign_store.sv ./rtl/model/attention.sv ./rtl/model/token_step.sv ./rtl/control/external_protocol.sv ./rtl/control/inference_core.sv ./rtl/control/protocol_engine.sv ./build/v2-closeout/d64/model/hardwired64/bff0f89a506d2e3666432387c82743540e2503dadbd627c0210fe12383ffe087/hardwired/30ddcc9fb3fea8c36d842a62dba41d6de1c25393f6dd610cc32db6171215dc75/fixed_tile.sv ./tests/rtl/core_tb.sv ./sim/sdram_model.sv ./tests/rtl/external_fixture.sv
++ ./build/v2-closeout/d64/model/hardwired64/bff0f89a506d2e3666432387c82743540e2503dadbd627c0210fe12383ffe087/hardwired/30ddcc9fb3fea8c36d842a62dba41d6de1c25393f6dd610cc32db6171215dc75/obj_core_tb/Vcore_tb +TRACE=./build/v2-closeout/d64/model/hardwired64/bff0f89a506d2e3666432387c82743540e2503dadbd627c0210fe12383ffe087/hardwired/30ddcc9fb3fea8c36d842a62dba41d6de1c25393f6dd610cc32db6171215dc75/rtl_trace.txt +STAGE_CYCLES=./build/v2-closeout/d64/model/hardwired64/bff0f89a506d2e3666432387c82743540e2503dadbd627c0210fe12383ffe087/hardwired/30ddcc9fb3fea8c36d842a62dba41d6de1c25393f6dd610cc32db6171215dc75/stage_cycles.txt
+COUNTERS 0 106985 58117 48868 9 5 3 0 2240 0 0 0 0
+ACTIVITY 0 9856 163840 1920 640 94871 0 12114 54400 53989
+COUNTERS 1 23427 23427 0 3 1 1 0 448 0 0 0 0
+ACTIVITY 0 2816 32768 128 128 20159 0 3268 11520 19299
+COUNTERS 2 106985 58117 48868 9 5 3 0 2240 0 0 0 0
+ACTIVITY 0 9856 163840 1920 640 94871 0 12114 54400 53989
+COUNTERS 3 290449 290449 0 3 15 1 0 6720 0 0 0 0
+ACTIVITY 0 12672 491520 15360 1920 270997 0 19452 154880 286321
+COUNTERS 4 381631 23427 358204 45 15 15 0 6720 0 0 0 0
+ACTIVITY 0 42240 491520 15360 1920 332625 0 49006 186240 19299
+COUNTERS 5 309988 228478 81510 12 15 4 0 6720 0 0 0 0
+ACTIVITY 0 19008 491520 15360 1920 284203 0 25785 161600 224350
+COUNTERS 6 106985 58117 48868 9 5 3 0 2240 0 0 0 0
+ACTIVITY 0 9856 163840 1920 640 94871 0 12114 54400 53989
+Verified 7 transformer requests
+- ./tests/rtl/core_tb.sv:151: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.055 devel
+- Verilator: $finish at 13us; walltime 7.635 s; speed 1.738 us/s
+- Verilator: cpu 7.435 s on 1 threads; allocated 5 MB
+Exact every-stage, logit, and byte parity: hardwired64/hardwired bff0f89a506d2e3666432387c82743540e2503dadbd627c0210fe12383ffe087

@@ -18,14 +18,14 @@ their own tool or instrument evidence.
 | V2-G4 Physical inference | PASS | Both trained images generated over UART after volatile SRAM programming. [Direct and constant board evidence](../results/v2/early/) |
 | V2-G5 All binary weights | PASS | 56 fixed rows per step, 100% binary coverage, zero sign traffic and no sign-store cells in the synthesized implementations. |
 | V2-G6 Other parameters | PASS | 464 nonbinary values are selected by generated Boolean logic. The [pre-map audit](../results/raw/v2-normal-constants/memory-audit.json) identifies dynamic and algorithmic memories only. |
-| V2-G7 Practical model | PASS | Independent normal and safe policies each scored 40/40 on held-out board prompts. Unseen longer address format scored 13/40 and 0/40 respectively. [Quality reports](../results/v2/) |
+| V2-G7 Practical model | PASS | Both D8 policies scored 40/40 held out. Augmented D32 scored 40/40 held out and 40/40 on the preserved four-character split with two seeds in the integer reference and with seed 42 on the board. [Quality evidence](model_card.md#d32-closeout-experiments) |
 | V2-G8 Respecialization | PASS | The same `BUS:B4>` prompt produced `SCAN` and `HOLD` on separate FPGA bitstreams. Both images reject raw upload and verify opcodes. [Serial proof and casts](../results/v2/early/) |
 | V2-G9 Benchmarks | PASS | 4,770 measured generations across nine images, matched D8 checkpoint, zero failures. Exact traffic, activation and cache checks ran on every request. [Report](../results/v2/board-summary.md) |
-| V2-G10 Design space | PASS | Direct, shared, partitioned, tiled and UART variants were measured. D32 full-row exceeded capacity, and the tiled alternative fit at 8,383 LUT4 and ran physically. [Capacity and Pareto analysis](design_space.md) |
-| V2-G11 Power | PARTIAL | Matched FPGA activity traces and ASIC VCD-based estimates are archived. Calibrated physical FPGA energy remains open. [Method and limits](power.md) |
-| V2-G12 ASIC | PARTIAL | Three matched SKY130 kernels passed functional and formal checks, routed, extracted parasitics and generated GDS with zero DRC markers. KLayout reported LVS mismatches for all three. [Evidence and commands](asic.md) |
-| V2-G13 Regression | PASS | 33 Python tests, the full v1 RTL suite and lane checks, the v2 full-context and extreme-value suite, and physical raw UART checks passed. |
-| V2-G14 Reproduction | PASS | Versioned trained-model and timed FPGA bundles include individual hashes, golden vectors, the programmer target and waveform/route provenance. Documentation covers clean setup, reproduction and status. [Release checksums](../results/v2/release-sha256.txt) |
+| V2-G10 Design space | PARTIAL | Direct, shared, partitioned and tiled datapaths, selectable lanes and two UART rates were measured. D32 fit and ran physically. D64 synthesized, then failed placement over LUT capacity. Section 7 includes additional architecture comparisons outside the completed sweep. [Capacity and Pareto analysis](design_space.md) |
+| V2-G11 Power | PARTIAL | Matched FPGA activity and ASIC power estimates are archived. Calibrated FPGA energy is **BLOCKED** because the owner has no calibrated instrument. [Measurement procedure](power.md#physical-procedure) |
+| V2-G12 ASIC | PASS | The three matched SKY130 kernels passed functional and formal checks, routed and extracted parasitics. Every published GDS had zero DRC markers and passed port-aware LVS. Each rejected deliberate output and supply opens. [Root cause and evidence](asic.md) |
+| V2-G13 Regression | PASS | 36 Python tests, v1 RTL and lane checks, v2 full-context and extreme-value RTL checks, Gowin memory inference and the physical UART tests passed. The closeout independently replayed 4,770 archived results and checked 245,760 tiled arithmetic vectors. [Verification](verification.md#closeout-audit) |
+| V2-G14 Reproduction | PASS | Versioned trained checkpoints, timed FPGA images, golden vectors and routed ASIC evidence have SHA-256 checksums. The public quickstart reproduces the archived board demonstration in simulation. [Release](https://github.com/JoelObinnaEze/siliconlm/releases/tag/v2.0.0) |
 
 ### V2 physical decisions
 
@@ -36,12 +36,25 @@ their own tool or instrument evidence.
 - The D32 tiled bitstream closed at 56.65 MHz against 27 MHz, matched
   all 80 held-out and longer-format prompts against its integer
   reference, and obtained task exact scores of 40/40 and 29/40.
-  The verified D32 model is loaded in volatile SRAM.
+  The original D32 image was restored to volatile SRAM after verifying
+  the separate D32 closeout checkpoint.
   [D32 physical and netlist evidence](../results/raw/v2-meter-wide-tiled/)
 - The normal D8 level-two image used 115,200 baud for the matched
   architecture comparison. The separately verified 460,800-baud
   image doubled end-to-end throughput on P8/G4 at the same core
   cycle count. It has separate route and raw evidence.
+
+### Closeout audit against `creation-v2.md`
+
+| Spec sections | Evidence and remaining scope |
+|---|---|
+| 1–5 | V1 preserved. D8 and D32 run complete hardwired inference on board. Direct checking of every pre-map memory found a single algorithmic ROM and uninitialized runtime arrays in D32 and D64. |
+| 6–7 | Deterministic export, manifests, replicated arithmetic, an automated sweep and Pareto data are present. A dedicated pipeline, layer-local datapaths, sparse/ternary operators and a precision sweep were outside the measured design space. Dense/dot lane control and four-lane tiling are exercised. |
+| 8–9 | The diagnostics corpus, float/QAT/integer metrics, V1 extrapolation analysis, two physical checkpoint behaviors and D32 augmentation are archived. |
+| 10–11 | All nine matched images used one D8 checkpoint, identical workload and 27 MHz. Physical serial rates and raw timing are distinct from post-route Fmax projections. Activity-access cycles describe the scheduler's accesses. |
+| 12–13 | Board energy is blocked by instrumentation. OpenSTA estimates are separate. Three matched projection kernels passed DRC and LVS with extracted timing. A complete transformer ASIC was outside the routed study. |
+| 14–17 | Complete regression, independent arithmetic and counter checks, public bundles, actual terminal recordings and the research report are available. |
+| 18–20 | Published evidence covers the final acceptance objectives with the power blocker and design-space limitations recorded above. The optional D64 fit did not pass. |
 
 ## V1 gates
 

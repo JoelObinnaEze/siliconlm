@@ -1,0 +1,49 @@
+{
+  "all_memories": {
+    "controller.core.prompt": {
+      "size": 16,
+      "width": 8
+    },
+    "controller.core.token_engine.attn.exponential.contents": {
+      "size": 129,
+      "width": 13
+    },
+    "controller.core.token_engine.attn.scores": {
+      "size": 16,
+      "width": 14
+    },
+    "controller.core.token_engine.attn.weights": {
+      "size": 16,
+      "width": 13
+    },
+    "controller.core.token_engine.cache.g_key_bank[0].keys": {
+      "size": 1024,
+      "width": 8
+    },
+    "controller.core.token_engine.cache.values": {
+      "size": 1024,
+      "width": 8
+    },
+    "controller.core.token_engine.h": {
+      "size": 128,
+      "width": 8
+    },
+    "controller.core.token_engine.q": {
+      "size": 64,
+      "width": 8
+    },
+    "controller.core.token_engine.x": {
+      "size": 64,
+      "width": 8
+    },
+    "controller.core.token_engine.z": {
+      "size": 64,
+      "width": 8
+    },
+    "controller.receiver.payload": {
+      "size": 20,
+      "width": 8
+    }
+  },
+  "learned_memories": {}
+}

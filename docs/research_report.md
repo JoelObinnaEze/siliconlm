@@ -60,6 +60,14 @@ Tiling enabled a physical D32 model with 8,192 fixed binary weights and
 two block RAMs for dynamic state and scored 29/40 on the longer format.
 [Capacity measurements](design_space.md) · [D32 board evidence](../results/v2/wide-tiled-uart.json)
 
+The closeout trained a separate D32 with disjoint three- and five-character
+addresses. The unchanged four-character test improved from 29/40 and 27/40
+to 40/40 across paired seeds, and seed 42 repeated 40/40 on the board. A
+two-head model reached 30/40 after quantization. Full-sequence loss on the
+original corpus scored 1/40. The augmented board image used 8,881 LUT4 sites
+at 57.65 MHz extracted Fmax. D64 exceeded capacity at 23,146 of 20,736 sites.
+[D32 controls](model_card.md#d32-closeout-experiments) · [D64 fit log](../results/v2/closeout/d64/)
+
 ## Analysis
 
 The shared expression strategy lowers routed area compared with
@@ -77,6 +85,12 @@ timing (177 versus 168 MHz). OpenSTA estimated 1.07 versus 2.15 mW for
 the selected 512-vector workload at 50 MHz. These separate outcomes
 show why area, activity and timing require matched measurements.
 [ASIC measurements and method](asic.md)
+
+All three published GDS layouts passed the open DRC and port-aware LVS
+checks. Removing the substrate mapping reintroduced all mismatches.
+Removing multi-finger equivalence reintroduced the runtime and direct
+mismatches. All three rejected opened-output and opened-supply controls.
+[Physical verification and diagnosis](asic.md)
 
 ## Limitations and conclusions
 

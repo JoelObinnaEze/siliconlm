@@ -2,30 +2,26 @@
 
 [![SiliconLM verification](https://github.com/JoelObinnaEze/siliconlm/actions/workflows/ci.yml/badge.svg?branch=v2%2Fmodel-specialization)](https://github.com/JoelObinnaEze/siliconlm/actions/workflows/ci.yml?query=branch%3Av2%2Fmodel-specialization)
 
-SiliconLM runs a trained byte-level transformer end to end on a Sipeed Tang
-Nano 20K. It includes the training and quantization pipeline, a deterministic
-model compiler, synthesizable SystemVerilog, and a UART host.
+**SiliconLM compiles trained transformer weights into model-specialized
+hardware arithmetic.** It validates the trade-offs on a physical Tang Nano
+20K FPGA and in three routed SKY130 ASIC projection kernels.
 
-## V2 model specialization
-
-The hardwired backend turns every binary projection in the diagnostic
-transformer into fixed arithmetic. A second mode compiles the remaining
-learned parameters into immutable logic selectors. The Tang Nano 20K
-returned `SCAN` and `HOLD` for the same `BUS:B4>` prompt under two separately
-trained and programmed bitstreams. Both matched their integer references,
-with zero binary-weight traffic.
-
-The largest verified build has **8,192 fixed binary coefficients** and
-**zero learned-parameter ROM reads**. It uses 8,383 LUT4 sites and two
-block RAMs for dynamic state. It scored 40/40 on held-out prompts and
-29/40 on longer unseen addresses.
+- **Model changes the circuit.** Two bitstreams returned `SCAN` and `HOLD`
+  for the same `BUS:B4>` prompt. The complete D32 model uses 8,192 fixed
+  binary coefficients and zero runtime learned-parameter memory reads.
+- **Matched FPGA evidence.** All 4,770 measured requests matched the integer
+  reference across nine architectures and settings. The augmented D32
+  checkpoint scored 40/40 on the unchanged longer-address split on the board.
+- **Routed ASIC evidence.** Runtime-sign, direct-fixed, and shared-fixed
+  kernels passed DRC and LVS on the archived GDS. The shared kernel trades
+  standard-cell area for higher extracted Fmax and lower estimated power.
 
 [Research report](docs/research_report.md) · [Specialization and evidence](docs/specialization.md)
 · [Matched FPGA results](docs/design_space.md) · [V2 gate audit](docs/progress.md#v2-implementation-order)
 
 ![The real board returns SCAN and HOLD after programming separate trained bitstreams](results/v2/respecialization.gif)
 
-[V2 release bundles](https://github.com/JoelObinnaEze/siliconlm/releases/tag/v2.0.0-rc.1)
+[V2 release bundles](https://github.com/JoelObinnaEze/siliconlm/releases/tag/v2.0.0)
 include the trained model exports and verified SRAM bitstreams.
 For a hardware-free diagnostic demo, verify and extract the normal D8
 archive, follow the setup below, then point `MODEL_DIR` at its `model/` directory.

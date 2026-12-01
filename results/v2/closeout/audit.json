@@ -1,0 +1,106 @@
+{
+  "board": {
+    "images": {
+      "bench-normal-constants-board.json": 530,
+      "bench-normal-external-board.json": 530,
+      "bench-normal-fast-board.json": 530,
+      "bench-normal-hardwired-board.json": 530,
+      "bench-normal-hybrid-board.json": 530,
+      "bench-normal-partition-board.json": 530,
+      "bench-normal-resident-board.json": 530,
+      "bench-normal-shared-board.json": 530,
+      "bench-normal-tiled-board.json": 530
+    },
+    "measured_exact": 4770,
+    "workloads": 53
+  },
+  "tiled": [
+    {
+      "memory": {
+        "initialized_algorithmic": [
+          "controller.core.token_engine.attn.exponential.contents"
+        ],
+        "physical_ports": [
+          "clk",
+          "led",
+          "reset_button",
+          "uart_rx_pin",
+          "uart_tx_pin"
+        ],
+        "uninitialized_runtime": [
+          "controller.core.prompt",
+          "controller.core.token_engine.attn.scores",
+          "controller.core.token_engine.attn.weights",
+          "controller.core.token_engine.cache.g_key_bank[0].keys",
+          "controller.core.token_engine.cache.values",
+          "controller.core.token_engine.h",
+          "controller.core.token_engine.q",
+          "controller.core.token_engine.x",
+          "controller.core.token_engine.z",
+          "controller.receiver.payload"
+        ]
+      },
+      "model_id": "d9c4c2638719d151569349040e43b2d64161480ee95246e09db5135db6eed1ce",
+      "parts": 2048,
+      "vectors": 40960
+    },
+    {
+      "memory": {
+        "initialized_algorithmic": [
+          "controller.core.token_engine.attn.exponential.contents"
+        ],
+        "physical_ports": [
+          "clk",
+          "led",
+          "reset_button",
+          "uart_rx_pin",
+          "uart_tx_pin"
+        ],
+        "uninitialized_runtime": [
+          "controller.core.prompt",
+          "controller.core.token_engine.attn.scores",
+          "controller.core.token_engine.attn.weights",
+          "controller.core.token_engine.cache.g_key_bank[0].keys",
+          "controller.core.token_engine.cache.values",
+          "controller.core.token_engine.h",
+          "controller.core.token_engine.q",
+          "controller.core.token_engine.x",
+          "controller.core.token_engine.z",
+          "controller.receiver.payload"
+        ]
+      },
+      "model_id": "de28be29aa0a9ab0593fc7542be0c2cc484be8a521c033c0dfb32d47c782ce2d",
+      "parts": 2048,
+      "vectors": 40960
+    },
+    {
+      "memory": {
+        "initialized_algorithmic": [
+          "controller.core.token_engine.attn.exponential.contents"
+        ],
+        "physical_ports": [
+          "clk",
+          "led",
+          "reset_button",
+          "uart_rx_pin",
+          "uart_tx_pin"
+        ],
+        "uninitialized_runtime": [
+          "controller.core.prompt",
+          "controller.core.token_engine.attn.scores",
+          "controller.core.token_engine.attn.weights",
+          "controller.core.token_engine.cache.g_key_bank[0].keys",
+          "controller.core.token_engine.cache.values",
+          "controller.core.token_engine.h",
+          "controller.core.token_engine.q",
+          "controller.core.token_engine.x",
+          "controller.core.token_engine.z",
+          "controller.receiver.payload"
+        ]
+      },
+      "model_id": "bff0f89a506d2e3666432387c82743540e2503dadbd627c0210fe12383ffe087",
+      "parts": 8192,
+      "vectors": 163840
+    }
+  ]
+}
