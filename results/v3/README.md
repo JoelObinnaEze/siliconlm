@@ -9,7 +9,7 @@ Tang Nano 20K. It uses one 64-channel block, eight attention heads, a
 
 | Gate | Result |
 | --- | --- |
-| Pinned V2 replay | At `ecb58a1d272a633cd0234ee4ca4aaf162822ff25`, the D64 integer model scored 40/40 held out and 27/40 on four-character addresses. RTL matched the integer reference. The route again failed at 23,146 of 20,736 packed LUT4 sites. The archived augmented D32 scored 40/40 on each split on the physical board. |
+| Pinned V2 replay | At `1e979b3f0640b1c15e7750d9928dd6037b6fa9b5`, the D64 integer model scored 40/40 held out and 27/40 on four-character addresses. RTL matched the integer reference. The route again failed at 23,146 of 20,736 packed LUT4 sites. The archived augmented D32 scored 40/40 on each split on the physical board. |
 | D64 quality controls | The float teachers and unfactored QAT exports trained with seeds 42 and 43 each scored 40/40 on both frozen suites. The seed-42 tiled2 control routed at 27 MHz. |
 | Factor deployment | The selected rank-8 model reached 40/40 on each split on the board, matched the integer export on every request and rejected UART weight upload and verification. |
 | Zero learned traffic | No sign storage or other learned memory in the elaborated model. The only initialized memory was the algorithmic exponential table. Board requests returned zero sign, learned-parameter and external weight traffic. |
