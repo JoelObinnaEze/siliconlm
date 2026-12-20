@@ -88,6 +88,12 @@ def write_dataset(output, seed, task="sequences", *, augment_diagnostic_lengths=
         splits = make_splits(seed)
     elif task in ("diagnostics", "diagnostics-safe"):
         splits = diagnostic_splits(seed, safe=task == "diagnostics-safe")
+    elif task in ("telemetry", "telemetry-raw"):
+        if augment_diagnostic_lengths:
+            raise ValueError("length augmentation requires a diagnostic dataset")
+        from .telemetry import splits as telemetry_splits
+
+        splits = telemetry_splits(seed, raw=task == "telemetry-raw")
     else:
         raise ValueError(f"unknown dataset task {task}")
     if augment_diagnostic_lengths:

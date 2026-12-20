@@ -1,0 +1,1672 @@
+{
+  "base_digest": "0e17c45d75fbc8d8ad9d253070945b0388449fd189a1587661ba0ed95c4cc086",
+  "calibration_indices": [
+    654,
+    114,
+    25,
+    759,
+    281,
+    250,
+    228,
+    142,
+    754,
+    104,
+    692,
+    758,
+    913,
+    558,
+    89,
+    604,
+    432,
+    32,
+    30,
+    95,
+    223,
+    238,
+    517,
+    616,
+    27,
+    574,
+    203,
+    733,
+    665,
+    718,
+    946,
+    429,
+    225,
+    459,
+    603,
+    284,
+    828,
+    890,
+    6,
+    777,
+    825,
+    163,
+    714,
+    943,
+    348,
+    924,
+    159,
+    220,
+    781,
+    344,
+    950,
+    94,
+    389,
+    99,
+    367,
+    867,
+    352,
+    618,
+    270,
+    826,
+    44,
+    747,
+    470,
+    549,
+    127,
+    387,
+    80,
+    565,
+    300,
+    849,
+    643,
+    633,
+    882,
+    370,
+    591,
+    196,
+    721,
+    71,
+    46,
+    677,
+    233,
+    791,
+    296,
+    81,
+    875,
+    938,
+    103,
+    907,
+    914,
+    464,
+    650,
+    854,
+    373,
+    166,
+    379,
+    363,
+    214,
+    686,
+    273,
+    930,
+    699,
+    663,
+    73,
+    623,
+    869,
+    175,
+    546,
+    746,
+    954,
+    167,
+    473,
+    388,
+    276,
+    655,
+    704,
+    570,
+    224,
+    701,
+    332,
+    786,
+    794,
+    57,
+    234,
+    942,
+    824,
+    323,
+    410,
+    274,
+    67,
+    216,
+    580,
+    735,
+    322,
+    217,
+    671,
+    511,
+    405,
+    658,
+    469,
+    146,
+    271,
+    952,
+    252,
+    762,
+    934,
+    551,
+    269,
+    764,
+    598,
+    438,
+    597,
+    408,
+    886,
+    843,
+    141,
+    521,
+    505,
+    93,
+    773,
+    48,
+    112,
+    156,
+    642,
+    918,
+    696,
+    916,
+    610,
+    65,
+    394,
+    390,
+    793,
+    479,
+    541,
+    257,
+    566,
+    11,
+    795,
+    738,
+    117,
+    698,
+    896,
+    768,
+    861,
+    656,
+    915,
+    958,
+    891,
+    445,
+    161,
+    870,
+    3,
+    739
+  ],
+  "calibration_sha256": "7796d594a3e67205057f42828adb9988b738736d717dcf09bbec0cae17529181",
+  "teacher_sha256": "1e59d0cebf230aefa4d9063e5ff22520f3cbb4c3b821ef513b4360584d8a1912",
+  "trials": [
+    {
+      "bits": 8,
+      "factor_sign_bits": 1024,
+      "label": "q8",
+      "ranks": {
+        "q": 8
+      },
+      "refinement_steps": 24,
+      "scale_bits": 1024,
+      "validation": {
+        "count": 40,
+        "exact": 40,
+        "failures": [],
+        "mean_ce": 3.536016992100599e-06
+      }
+    },
+    {
+      "bits": 12,
+      "factor_sign_bits": 1024,
+      "label": "q8",
+      "ranks": {
+        "q": 8
+      },
+      "refinement_steps": 24,
+      "scale_bits": 1536,
+      "validation": {
+        "count": 40,
+        "exact": 40,
+        "failures": [],
+        "mean_ce": 3.6447880660261944e-06
+      }
+    },
+    {
+      "bits": 16,
+      "factor_sign_bits": 1024,
+      "label": "q8",
+      "ranks": {
+        "q": 8
+      },
+      "refinement_steps": 24,
+      "scale_bits": 2048,
+      "validation": {
+        "count": 40,
+        "exact": 40,
+        "failures": [],
+        "mean_ce": 3.6462781785928654e-06
+      }
+    },
+    {
+      "bits": 16,
+      "factor_sign_bits": 2048,
+      "label": "q16",
+      "ranks": {
+        "q": 16
+      },
+      "refinement_steps": 24,
+      "scale_bits": 2048,
+      "validation": {
+        "count": 40,
+        "exact": 40,
+        "failures": [],
+        "mean_ce": 3.4108647039232665e-06
+      }
+    },
+    {
+      "bits": 12,
+      "factor_sign_bits": 2048,
+      "label": "q16",
+      "ranks": {
+        "q": 16
+      },
+      "refinement_steps": 24,
+      "scale_bits": 1536,
+      "validation": {
+        "count": 40,
+        "exact": 40,
+        "failures": [],
+        "mean_ce": 3.4272557723369347e-06
+      }
+    },
+    {
+      "bits": 8,
+      "factor_sign_bits": 2048,
+      "label": "q16",
+      "ranks": {
+        "q": 16
+      },
+      "refinement_steps": 24,
+      "scale_bits": 1024,
+      "validation": {
+        "count": 40,
+        "exact": 40,
+        "failures": [],
+        "mean_ce": 3.457803812167981e-06
+      }
+    },
+    {
+      "bits": 12,
+      "factor_sign_bits": 3072,
+      "label": "q24",
+      "ranks": {
+        "q": 24
+      },
+      "refinement_steps": 24,
+      "scale_bits": 1536,
+      "validation": {
+        "count": 40,
+        "exact": 40,
+        "failures": [],
+        "mean_ce": 5.6225343257665376e-06
+      }
+    },
+    {
+      "bits": 16,
+      "factor_sign_bits": 3072,
+      "label": "q24",
+      "ranks": {
+        "q": 24
+      },
+      "refinement_steps": 24,
+      "scale_bits": 2048,
+      "validation": {
+        "count": 40,
+        "exact": 40,
+        "failures": [],
+        "mean_ce": 5.646375857537578e-06
+      }
+    },
+    {
+      "bits": 8,
+      "factor_sign_bits": 3072,
+      "label": "q24",
+      "ranks": {
+        "q": 24
+      },
+      "refinement_steps": 24,
+      "scale_bits": 1024,
+      "validation": {
+        "count": 40,
+        "exact": 40,
+        "failures": [],
+        "mean_ce": 5.667213359927814e-06
+      }
+    },
+    {
+      "bits": 8,
+      "factor_sign_bits": 4096,
+      "label": "q32",
+      "ranks": {
+        "q": 32
+      },
+      "refinement_steps": 24,
+      "scale_bits": 1024,
+      "validation": {
+        "count": 40,
+        "exact": 40,
+        "failures": [],
+        "mean_ce": 2.7395717783207374e-06
+      }
+    },
+    {
+      "bits": 12,
+      "factor_sign_bits": 4096,
+      "label": "q32",
+      "ranks": {
+        "q": 32
+      },
+      "refinement_steps": 24,
+      "scale_bits": 1536,
+      "validation": {
+        "count": 40,
+        "exact": 40,
+        "failures": [],
+        "mean_ce": 2.81705696068002e-06
+      }
+    },
+    {
+      "bits": 16,
+      "factor_sign_bits": 4096,
+      "label": "q32",
+      "ranks": {
+        "q": 32
+      },
+      "refinement_steps": 24,
+      "scale_bits": 2048,
+      "validation": {
+        "count": 40,
+        "exact": 40,
+        "failures": [],
+        "mean_ce": 2.8207822381887125e-06
+      }
+    },
+    {
+      "bits": 8,
+      "factor_sign_bits": 1024,
+      "label": "k8",
+      "ranks": {
+        "k": 8
+      },
+      "refinement_steps": 24,
+      "scale_bits": 1024,
+      "validation": {
+        "count": 40,
+        "exact": 40,
+        "failures": [],
+        "mean_ce": 8.946000562986001e-05
+      }
+    },
+    {
+      "bits": 12,
+      "factor_sign_bits": 1024,
+      "label": "k8",
+      "ranks": {
+        "k": 8
+      },
+      "refinement_steps": 24,
+      "scale_bits": 1536,
+      "validation": {
+        "count": 40,
+        "exact": 40,
+        "failures": [],
+        "mean_ce": 9.942253138106594e-05
+      }
+    },
+    {
+      "bits": 16,
+      "factor_sign_bits": 1024,
+      "label": "k8",
+      "ranks": {
+        "k": 8
+      },
+      "refinement_steps": 24,
+      "scale_bits": 2048,
+      "validation": {
+        "count": 40,
+        "exact": 40,
+        "failures": [],
+        "mean_ce": 9.943892248358566e-05
+      }
+    },
+    {
+      "bits": 12,
+      "factor_sign_bits": 2048,
+      "label": "k16",
+      "ranks": {
+        "k": 16
+      },
+      "refinement_steps": 24,
+      "scale_bits": 1536,
+      "validation": {
+        "count": 40,
+        "exact": 40,
+        "failures": [],
+        "mean_ce": 6.825625266770885e-06
+      }
+    },
+    {
+      "bits": 16,
+      "factor_sign_bits": 2048,
+      "label": "k16",
+      "ranks": {
+        "k": 16
+      },
+      "refinement_steps": 24,
+      "scale_bits": 2048,
+      "validation": {
+        "count": 40,
+        "exact": 40,
+        "failures": [],
+        "mean_ce": 6.85766246277808e-06
+      }
+    },
+    {
+      "bits": 8,
+      "factor_sign_bits": 2048,
+      "label": "k16",
+      "ranks": {
+        "k": 16
+      },
+      "refinement_steps": 24,
+      "scale_bits": 1024,
+      "validation": {
+        "count": 40,
+        "exact": 40,
+        "failures": [],
+        "mean_ce": 7.612705256576646e-06
+      }
+    },
+    {
+      "bits": 16,
+      "factor_sign_bits": 3072,
+      "label": "k24",
+      "ranks": {
+        "k": 24
+      },
+      "refinement_steps": 24,
+      "scale_bits": 2048,
+      "validation": {
+        "count": 40,
+        "exact": 40,
+        "failures": [],
+        "mean_ce": 3.5017532109549165e-06
+      }
+    },
+    {
+      "bits": 8,
+      "factor_sign_bits": 3072,
+      "label": "k24",
+      "ranks": {
+        "k": 24
+      },
+      "refinement_steps": 24,
+      "scale_bits": 1024,
+      "validation": {
+        "count": 40,
+        "exact": 40,
+        "failures": [],
+        "mean_ce": 3.5464545863561626e-06
+      }
+    },
+    {
+      "bits": 12,
+      "factor_sign_bits": 3072,
+      "label": "k24",
+      "ranks": {
+        "k": 24
+      },
+      "refinement_steps": 24,
+      "scale_bits": 1536,
+      "validation": {
+        "count": 40,
+        "exact": 40,
+        "failures": [],
+        "mean_ce": 3.613505968402819e-06
+      }
+    },
+    {
+      "bits": 8,
+      "factor_sign_bits": 4096,
+      "label": "k32",
+      "ranks": {
+        "k": 32
+      },
+      "refinement_steps": 24,
+      "scale_bits": 1024,
+      "validation": {
+        "count": 40,
+        "exact": 40,
+        "failures": [],
+        "mean_ce": 3.0703742599058613e-06
+      }
+    },
+    {
+      "bits": 16,
+      "factor_sign_bits": 4096,
+      "label": "k32",
+      "ranks": {
+        "k": 32
+      },
+      "refinement_steps": 24,
+      "scale_bits": 2048,
+      "validation": {
+        "count": 40,
+        "exact": 40,
+        "failures": [],
+        "mean_ce": 3.0830400419290527e-06
+      }
+    },
+    {
+      "bits": 12,
+      "factor_sign_bits": 4096,
+      "label": "k32",
+      "ranks": {
+        "k": 32
+      },
+      "refinement_steps": 24,
+      "scale_bits": 1536,
+      "validation": {
+        "count": 40,
+        "exact": 40,
+        "failures": [],
+        "mean_ce": 3.093470800763498e-06
+      }
+    },
+    {
+      "bits": 8,
+      "factor_sign_bits": 1024,
+      "label": "v8",
+      "ranks": {
+        "v": 8
+      },
+      "refinement_steps": 24,
+      "scale_bits": 1024,
+      "validation": {
+        "count": 40,
+        "exact": 40,
+        "failures": [],
+        "mean_ce": 2.0287976953170526e-05
+      }
+    },
+    {
+      "bits": 12,
+      "factor_sign_bits": 1024,
+      "label": "v8",
+      "ranks": {
+        "v": 8
+      },
+      "refinement_steps": 24,
+      "scale_bits": 1536,
+      "validation": {
+        "count": 40,
+        "exact": 40,
+        "failures": [],
+        "mean_ce": 2.0354078150575104e-05
+      }
+    },
+    {
+      "bits": 16,
+      "factor_sign_bits": 1024,
+      "label": "v8",
+      "ranks": {
+        "v": 8
+      },
+      "refinement_steps": 24,
+      "scale_bits": 2048,
+      "validation": {
+        "count": 40,
+        "exact": 40,
+        "failures": [],
+        "mean_ce": 2.050754949891598e-05
+      }
+    },
+    {
+      "bits": 8,
+      "factor_sign_bits": 2048,
+      "label": "v16",
+      "ranks": {
+        "v": 16
+      },
+      "refinement_steps": 24,
+      "scale_bits": 1024,
+      "validation": {
+        "count": 40,
+        "exact": 40,
+        "failures": [],
+        "mean_ce": 1.195125472790437e-05
+      }
+    },
+    {
+      "bits": 16,
+      "factor_sign_bits": 2048,
+      "label": "v16",
+      "ranks": {
+        "v": 16
+      },
+      "refinement_steps": 24,
+      "scale_bits": 2048,
+      "validation": {
+        "count": 40,
+        "exact": 40,
+        "failures": [],
+        "mean_ce": 1.2171784442926991e-05
+      }
+    },
+    {
+      "bits": 12,
+      "factor_sign_bits": 2048,
+      "label": "v16",
+      "ranks": {
+        "v": 16
+      },
+      "refinement_steps": 24,
+      "scale_bits": 1536,
+      "validation": {
+        "count": 40,
+        "exact": 40,
+        "failures": [],
+        "mean_ce": 1.2390818175589402e-05
+      }
+    },
+    {
+      "bits": 12,
+      "factor_sign_bits": 3072,
+      "label": "v24",
+      "ranks": {
+        "v": 24
+      },
+      "refinement_steps": 24,
+      "scale_bits": 1536,
+      "validation": {
+        "count": 40,
+        "exact": 40,
+        "failures": [],
+        "mean_ce": 8.048038981911532e-06
+      }
+    },
+    {
+      "bits": 16,
+      "factor_sign_bits": 3072,
+      "label": "v24",
+      "ranks": {
+        "v": 24
+      },
+      "refinement_steps": 24,
+      "scale_bits": 2048,
+      "validation": {
+        "count": 40,
+        "exact": 40,
+        "failures": [],
+        "mean_ce": 8.147871216124259e-06
+      }
+    },
+    {
+      "bits": 8,
+      "factor_sign_bits": 3072,
+      "label": "v24",
+      "ranks": {
+        "v": 24
+      },
+      "refinement_steps": 24,
+      "scale_bits": 1024,
+      "validation": {
+        "count": 40,
+        "exact": 40,
+        "failures": [],
+        "mean_ce": 8.486864454937405e-06
+      }
+    },
+    {
+      "bits": 16,
+      "factor_sign_bits": 4096,
+      "label": "v32",
+      "ranks": {
+        "v": 32
+      },
+      "refinement_steps": 24,
+      "scale_bits": 2048,
+      "validation": {
+        "count": 40,
+        "exact": 40,
+        "failures": [],
+        "mean_ce": 9.303400338467327e-06
+      }
+    },
+    {
+      "bits": 8,
+      "factor_sign_bits": 4096,
+      "label": "v32",
+      "ranks": {
+        "v": 32
+      },
+      "refinement_steps": 24,
+      "scale_bits": 1024,
+      "validation": {
+        "count": 40,
+        "exact": 40,
+        "failures": [],
+        "mean_ce": 9.344376072562e-06
+      }
+    },
+    {
+      "bits": 12,
+      "factor_sign_bits": 4096,
+      "label": "v32",
+      "ranks": {
+        "v": 32
+      },
+      "refinement_steps": 24,
+      "scale_bits": 1536,
+      "validation": {
+        "count": 40,
+        "exact": 40,
+        "failures": [],
+        "mean_ce": 9.352572267573577e-06
+      }
+    },
+    {
+      "bits": 16,
+      "factor_sign_bits": 1024,
+      "label": "o8",
+      "ranks": {
+        "o": 8
+      },
+      "refinement_steps": 24,
+      "scale_bits": 2048,
+      "validation": {
+        "count": 40,
+        "exact": 40,
+        "failures": [],
+        "mean_ce": 0.001037169143064176
+      }
+    },
+    {
+      "bits": 12,
+      "factor_sign_bits": 1024,
+      "label": "o8",
+      "ranks": {
+        "o": 8
+      },
+      "refinement_steps": 24,
+      "scale_bits": 1536,
+      "validation": {
+        "count": 40,
+        "exact": 40,
+        "failures": [],
+        "mean_ce": 0.001038656677167893
+      }
+    },
+    {
+      "bits": 8,
+      "factor_sign_bits": 1024,
+      "label": "o8",
+      "ranks": {
+        "o": 8
+      },
+      "refinement_steps": 24,
+      "scale_bits": 1024,
+      "validation": {
+        "count": 40,
+        "exact": 40,
+        "failures": [],
+        "mean_ce": 0.0010603370169128823
+      }
+    },
+    {
+      "bits": 8,
+      "factor_sign_bits": 2048,
+      "label": "o16",
+      "ranks": {
+        "o": 16
+      },
+      "refinement_steps": 24,
+      "scale_bits": 1024,
+      "validation": {
+        "count": 40,
+        "exact": 40,
+        "failures": [],
+        "mean_ce": 0.000169433049752854
+      }
+    },
+    {
+      "bits": 12,
+      "factor_sign_bits": 2048,
+      "label": "o16",
+      "ranks": {
+        "o": 16
+      },
+      "refinement_steps": 24,
+      "scale_bits": 1536,
+      "validation": {
+        "count": 40,
+        "exact": 40,
+        "failures": [],
+        "mean_ce": 0.0001878234495549691
+      }
+    },
+    {
+      "bits": 16,
+      "factor_sign_bits": 2048,
+      "label": "o16",
+      "ranks": {
+        "o": 16
+      },
+      "refinement_steps": 24,
+      "scale_bits": 2048,
+      "validation": {
+        "count": 40,
+        "exact": 40,
+        "failures": [],
+        "mean_ce": 0.00018978362600563514
+      }
+    },
+    {
+      "bits": 12,
+      "factor_sign_bits": 3072,
+      "label": "o24",
+      "ranks": {
+        "o": 24
+      },
+      "refinement_steps": 24,
+      "scale_bits": 1536,
+      "validation": {
+        "count": 40,
+        "exact": 40,
+        "failures": [],
+        "mean_ce": 3.6167284660137965e-05
+      }
+    },
+    {
+      "bits": 16,
+      "factor_sign_bits": 3072,
+      "label": "o24",
+      "ranks": {
+        "o": 24
+      },
+      "refinement_steps": 24,
+      "scale_bits": 2048,
+      "validation": {
+        "count": 40,
+        "exact": 40,
+        "failures": [],
+        "mean_ce": 3.629912569493854e-05
+      }
+    },
+    {
+      "bits": 8,
+      "factor_sign_bits": 3072,
+      "label": "o24",
+      "ranks": {
+        "o": 24
+      },
+      "refinement_steps": 24,
+      "scale_bits": 1024,
+      "validation": {
+        "count": 40,
+        "exact": 40,
+        "failures": [],
+        "mean_ce": 3.7077222466308515e-05
+      }
+    },
+    {
+      "bits": 16,
+      "factor_sign_bits": 4096,
+      "label": "o32",
+      "ranks": {
+        "o": 32
+      },
+      "refinement_steps": 24,
+      "scale_bits": 2048,
+      "validation": {
+        "count": 40,
+        "exact": 40,
+        "failures": [],
+        "mean_ce": 2.7918797815829066e-05
+      }
+    },
+    {
+      "bits": 12,
+      "factor_sign_bits": 4096,
+      "label": "o32",
+      "ranks": {
+        "o": 32
+      },
+      "refinement_steps": 24,
+      "scale_bits": 1536,
+      "validation": {
+        "count": 40,
+        "exact": 40,
+        "failures": [],
+        "mean_ce": 2.8638381429857418e-05
+      }
+    },
+    {
+      "bits": 8,
+      "factor_sign_bits": 4096,
+      "label": "o32",
+      "ranks": {
+        "o": 32
+      },
+      "refinement_steps": 24,
+      "scale_bits": 1024,
+      "validation": {
+        "count": 40,
+        "exact": 40,
+        "failures": [],
+        "mean_ce": 2.9378661481871403e-05
+      }
+    },
+    {
+      "bits": 16,
+      "factor_sign_bits": 1536,
+      "label": "up8",
+      "ranks": {
+        "up": 8
+      },
+      "refinement_steps": 24,
+      "scale_bits": 3072,
+      "validation": {
+        "count": 40,
+        "exact": 40,
+        "failures": [],
+        "mean_ce": 0.00019104917834056323
+      }
+    },
+    {
+      "bits": 12,
+      "factor_sign_bits": 1536,
+      "label": "up8",
+      "ranks": {
+        "up": 8
+      },
+      "refinement_steps": 24,
+      "scale_bits": 2304,
+      "validation": {
+        "count": 40,
+        "exact": 40,
+        "failures": [],
+        "mean_ce": 0.0001929356351467959
+      }
+    },
+    {
+      "bits": 8,
+      "factor_sign_bits": 1536,
+      "label": "up8",
+      "ranks": {
+        "up": 8
+      },
+      "refinement_steps": 24,
+      "scale_bits": 1536,
+      "validation": {
+        "count": 40,
+        "exact": 40,
+        "failures": [],
+        "mean_ce": 0.00019656077775493942
+      }
+    },
+    {
+      "bits": 12,
+      "factor_sign_bits": 3072,
+      "label": "up16",
+      "ranks": {
+        "up": 16
+      },
+      "refinement_steps": 24,
+      "scale_bits": 2304,
+      "validation": {
+        "count": 40,
+        "exact": 40,
+        "failures": [],
+        "mean_ce": 0.00016867743277941826
+      }
+    },
+    {
+      "bits": 16,
+      "factor_sign_bits": 3072,
+      "label": "up16",
+      "ranks": {
+        "up": 16
+      },
+      "refinement_steps": 24,
+      "scale_bits": 3072,
+      "validation": {
+        "count": 40,
+        "exact": 40,
+        "failures": [],
+        "mean_ce": 0.00016873015058820328
+      }
+    },
+    {
+      "bits": 8,
+      "factor_sign_bits": 3072,
+      "label": "up16",
+      "ranks": {
+        "up": 16
+      },
+      "refinement_steps": 24,
+      "scale_bits": 1536,
+      "validation": {
+        "count": 40,
+        "exact": 40,
+        "failures": [],
+        "mean_ce": 0.00017583283219408942
+      }
+    },
+    {
+      "bits": 12,
+      "factor_sign_bits": 4608,
+      "label": "up24",
+      "ranks": {
+        "up": 24
+      },
+      "refinement_steps": 24,
+      "scale_bits": 2304,
+      "validation": {
+        "count": 40,
+        "exact": 40,
+        "failures": [],
+        "mean_ce": 4.326396362870355e-05
+      }
+    },
+    {
+      "bits": 16,
+      "factor_sign_bits": 4608,
+      "label": "up24",
+      "ranks": {
+        "up": 24
+      },
+      "refinement_steps": 24,
+      "scale_bits": 3072,
+      "validation": {
+        "count": 40,
+        "exact": 40,
+        "failures": [],
+        "mean_ce": 4.3817272188562126e-05
+      }
+    },
+    {
+      "bits": 8,
+      "factor_sign_bits": 4608,
+      "label": "up24",
+      "ranks": {
+        "up": 24
+      },
+      "refinement_steps": 24,
+      "scale_bits": 1536,
+      "validation": {
+        "count": 40,
+        "exact": 40,
+        "failures": [],
+        "mean_ce": 4.399969956523364e-05
+      }
+    },
+    {
+      "bits": 12,
+      "factor_sign_bits": 6144,
+      "label": "up32",
+      "ranks": {
+        "up": 32
+      },
+      "refinement_steps": 24,
+      "scale_bits": 2304,
+      "validation": {
+        "count": 40,
+        "exact": 40,
+        "failures": [],
+        "mean_ce": 2.1941702029693034e-05
+      }
+    },
+    {
+      "bits": 16,
+      "factor_sign_bits": 6144,
+      "label": "up32",
+      "ranks": {
+        "up": 32
+      },
+      "refinement_steps": 24,
+      "scale_bits": 3072,
+      "validation": {
+        "count": 40,
+        "exact": 40,
+        "failures": [],
+        "mean_ce": 2.1982670800468897e-05
+      }
+    },
+    {
+      "bits": 8,
+      "factor_sign_bits": 6144,
+      "label": "up32",
+      "ranks": {
+        "up": 32
+      },
+      "refinement_steps": 24,
+      "scale_bits": 1536,
+      "validation": {
+        "count": 40,
+        "exact": 40,
+        "failures": [],
+        "mean_ce": 2.2218025562636968e-05
+      }
+    },
+    {
+      "bits": 8,
+      "factor_sign_bits": 1536,
+      "label": "down8",
+      "ranks": {
+        "down": 8
+      },
+      "refinement_steps": 24,
+      "scale_bits": 1536,
+      "validation": {
+        "count": 40,
+        "exact": 40,
+        "failures": [],
+        "mean_ce": 0.00047749445425324664
+      }
+    },
+    {
+      "bits": 16,
+      "factor_sign_bits": 1536,
+      "label": "down8",
+      "ranks": {
+        "down": 8
+      },
+      "refinement_steps": 24,
+      "scale_bits": 3072,
+      "validation": {
+        "count": 40,
+        "exact": 40,
+        "failures": [],
+        "mean_ce": 0.000477659521015994
+      }
+    },
+    {
+      "bits": 12,
+      "factor_sign_bits": 1536,
+      "label": "down8",
+      "ranks": {
+        "down": 8
+      },
+      "refinement_steps": 24,
+      "scale_bits": 2304,
+      "validation": {
+        "count": 40,
+        "exact": 40,
+        "failures": [],
+        "mean_ce": 0.00047795339216918367
+      }
+    },
+    {
+      "bits": 16,
+      "factor_sign_bits": 3072,
+      "label": "down16",
+      "ranks": {
+        "down": 16
+      },
+      "refinement_steps": 24,
+      "scale_bits": 3072,
+      "validation": {
+        "count": 40,
+        "exact": 40,
+        "failures": [],
+        "mean_ce": 0.0006493172503439837
+      }
+    },
+    {
+      "bits": 8,
+      "factor_sign_bits": 3072,
+      "label": "down16",
+      "ranks": {
+        "down": 16
+      },
+      "refinement_steps": 24,
+      "scale_bits": 1536,
+      "validation": {
+        "count": 40,
+        "exact": 40,
+        "failures": [],
+        "mean_ce": 0.0006545861909785344
+      }
+    },
+    {
+      "bits": 12,
+      "factor_sign_bits": 3072,
+      "label": "down16",
+      "ranks": {
+        "down": 16
+      },
+      "refinement_steps": 24,
+      "scale_bits": 2304,
+      "validation": {
+        "count": 40,
+        "exact": 40,
+        "failures": [],
+        "mean_ce": 0.0006561752116738262
+      }
+    },
+    {
+      "bits": 12,
+      "factor_sign_bits": 4608,
+      "label": "down24",
+      "ranks": {
+        "down": 24
+      },
+      "refinement_steps": 24,
+      "scale_bits": 2304,
+      "validation": {
+        "count": 40,
+        "exact": 40,
+        "failures": [],
+        "mean_ce": 0.0001688689639166796
+      }
+    },
+    {
+      "bits": 16,
+      "factor_sign_bits": 4608,
+      "label": "down24",
+      "ranks": {
+        "down": 24
+      },
+      "refinement_steps": 24,
+      "scale_bits": 3072,
+      "validation": {
+        "count": 40,
+        "exact": 40,
+        "failures": [],
+        "mean_ce": 0.0001692932521137891
+      }
+    },
+    {
+      "bits": 8,
+      "factor_sign_bits": 4608,
+      "label": "down24",
+      "ranks": {
+        "down": 24
+      },
+      "refinement_steps": 24,
+      "scale_bits": 1536,
+      "validation": {
+        "count": 40,
+        "exact": 40,
+        "failures": [],
+        "mean_ce": 0.00017086700167396885
+      }
+    },
+    {
+      "bits": 12,
+      "factor_sign_bits": 6144,
+      "label": "down32",
+      "ranks": {
+        "down": 32
+      },
+      "refinement_steps": 24,
+      "scale_bits": 2304,
+      "validation": {
+        "count": 40,
+        "exact": 40,
+        "failures": [],
+        "mean_ce": 9.609360785987065e-05
+      }
+    },
+    {
+      "bits": 16,
+      "factor_sign_bits": 6144,
+      "label": "down32",
+      "ranks": {
+        "down": 32
+      },
+      "refinement_steps": 24,
+      "scale_bits": 3072,
+      "validation": {
+        "count": 40,
+        "exact": 40,
+        "failures": [],
+        "mean_ce": 9.633939744446707e-05
+      }
+    },
+    {
+      "bits": 8,
+      "factor_sign_bits": 6144,
+      "label": "down32",
+      "ranks": {
+        "down": 32
+      },
+      "refinement_steps": 24,
+      "scale_bits": 1536,
+      "validation": {
+        "count": 40,
+        "exact": 40,
+        "failures": [],
+        "mean_ce": 9.738073712242112e-05
+      }
+    },
+    {
+      "bits": 8,
+      "factor_sign_bits": 2048,
+      "label": "pair",
+      "ranks": {
+        "k": 8,
+        "q": 8
+      },
+      "refinement_steps": 24,
+      "scale_bits": 2048,
+      "validation": {
+        "count": 40,
+        "exact": 40,
+        "failures": [],
+        "mean_ce": 7.123264085464597e-05
+      }
+    },
+    {
+      "bits": 12,
+      "factor_sign_bits": 2048,
+      "label": "pair",
+      "ranks": {
+        "k": 8,
+        "q": 8
+      },
+      "refinement_steps": 24,
+      "scale_bits": 3072,
+      "validation": {
+        "count": 40,
+        "exact": 40,
+        "failures": [],
+        "mean_ce": 0.0001182083061188166
+      }
+    },
+    {
+      "bits": 16,
+      "factor_sign_bits": 2048,
+      "label": "pair",
+      "ranks": {
+        "k": 8,
+        "q": 8
+      },
+      "refinement_steps": 24,
+      "scale_bits": 4096,
+      "validation": {
+        "count": 40,
+        "exact": 40,
+        "failures": [],
+        "mean_ce": 0.00012066866646733842
+      }
+    },
+    {
+      "bits": 12,
+      "factor_sign_bits": 7168,
+      "label": "all",
+      "ranks": {
+        "down": 8,
+        "k": 8,
+        "o": 8,
+        "q": 8,
+        "up": 8,
+        "v": 8
+      },
+      "refinement_steps": 24,
+      "scale_bits": 10752,
+      "validation": {
+        "count": 40,
+        "exact": 39,
+        "failures": [
+          {
+            "actual": "TEAD",
+            "expected": "TEST",
+            "prompt": "ADC:N7>"
+          }
+        ],
+        "mean_ce": 0.04620403280650862
+      }
+    },
+    {
+      "bits": 16,
+      "factor_sign_bits": 7168,
+      "label": "all",
+      "ranks": {
+        "down": 8,
+        "k": 8,
+        "o": 8,
+        "q": 8,
+        "up": 8,
+        "v": 8
+      },
+      "refinement_steps": 24,
+      "scale_bits": 14336,
+      "validation": {
+        "count": 40,
+        "exact": 39,
+        "failures": [
+          {
+            "actual": "TEAD",
+            "expected": "TEST",
+            "prompt": "ADC:N7>"
+          }
+        ],
+        "mean_ce": 0.04693131707890643
+      }
+    },
+    {
+      "bits": 8,
+      "factor_sign_bits": 7168,
+      "label": "all",
+      "ranks": {
+        "down": 8,
+        "k": 8,
+        "o": 8,
+        "q": 8,
+        "up": 8,
+        "v": 8
+      },
+      "refinement_steps": 24,
+      "scale_bits": 7168,
+      "validation": {
+        "count": 40,
+        "exact": 39,
+        "failures": [
+          {
+            "actual": "TEAD",
+            "expected": "TEST",
+            "prompt": "ADC:N7>"
+          }
+        ],
+        "mean_ce": 0.047431070814036504
+      }
+    },
+    {
+      "bits": 8,
+      "factor_sign_bits": 14336,
+      "label": "all16",
+      "ranks": {
+        "down": 16,
+        "k": 16,
+        "o": 16,
+        "q": 16,
+        "up": 16,
+        "v": 16
+      },
+      "refinement_steps": 24,
+      "scale_bits": 7168,
+      "validation": {
+        "count": 40,
+        "exact": 40,
+        "failures": [],
+        "mean_ce": 0.009193926990036516
+      }
+    },
+    {
+      "bits": 16,
+      "factor_sign_bits": 14336,
+      "label": "all16",
+      "ranks": {
+        "down": 16,
+        "k": 16,
+        "o": 16,
+        "q": 16,
+        "up": 16,
+        "v": 16
+      },
+      "refinement_steps": 24,
+      "scale_bits": 14336,
+      "validation": {
+        "count": 40,
+        "exact": 40,
+        "failures": [],
+        "mean_ce": 0.009560165423073386
+      }
+    },
+    {
+      "bits": 12,
+      "factor_sign_bits": 14336,
+      "label": "all16",
+      "ranks": {
+        "down": 16,
+        "k": 16,
+        "o": 16,
+        "q": 16,
+        "up": 16,
+        "v": 16
+      },
+      "refinement_steps": 24,
+      "scale_bits": 10752,
+      "validation": {
+        "count": 40,
+        "exact": 40,
+        "failures": [],
+        "mean_ce": 0.010391952136785676
+      }
+    },
+    {
+      "bits": 12,
+      "factor_sign_bits": 7168,
+      "label": "all-tuned",
+      "ranks": {
+        "down": 8,
+        "k": 8,
+        "o": 8,
+        "q": 8,
+        "up": 8,
+        "v": 8
+      },
+      "refinement_steps": 96,
+      "scale_bits": 10752,
+      "validation": {
+        "count": 40,
+        "exact": 40,
+        "failures": [],
+        "mean_ce": 0.0002278169900989724
+      }
+    },
+    {
+      "bits": 8,
+      "factor_sign_bits": 7168,
+      "label": "all-tuned",
+      "ranks": {
+        "down": 8,
+        "k": 8,
+        "o": 8,
+        "q": 8,
+        "up": 8,
+        "v": 8
+      },
+      "refinement_steps": 96,
+      "scale_bits": 7168,
+      "validation": {
+        "count": 40,
+        "exact": 40,
+        "failures": [],
+        "mean_ce": 0.00023074577144370777
+      }
+    },
+    {
+      "bits": 16,
+      "factor_sign_bits": 7168,
+      "label": "all-tuned",
+      "ranks": {
+        "down": 8,
+        "k": 8,
+        "o": 8,
+        "q": 8,
+        "up": 8,
+        "v": 8
+      },
+      "refinement_steps": 96,
+      "scale_bits": 14336,
+      "validation": {
+        "count": 40,
+        "exact": 40,
+        "failures": [],
+        "mean_ce": 0.00023174015120446255
+      }
+    },
+    {
+      "bits": 16,
+      "factor_sign_bits": 6144,
+      "label": "keep-q",
+      "ranks": {
+        "down": 8,
+        "k": 8,
+        "o": 8,
+        "up": 8,
+        "v": 8
+      },
+      "refinement_steps": 96,
+      "scale_bits": 12288,
+      "validation": {
+        "count": 40,
+        "exact": 40,
+        "failures": [],
+        "mean_ce": 0.0002495532443617776
+      }
+    },
+    {
+      "bits": 12,
+      "factor_sign_bits": 6144,
+      "label": "keep-q",
+      "ranks": {
+        "down": 8,
+        "k": 8,
+        "o": 8,
+        "up": 8,
+        "v": 8
+      },
+      "refinement_steps": 96,
+      "scale_bits": 9216,
+      "validation": {
+        "count": 40,
+        "exact": 40,
+        "failures": [],
+        "mean_ce": 0.0002514188996769917
+      }
+    },
+    {
+      "bits": 8,
+      "factor_sign_bits": 6144,
+      "label": "keep-q",
+      "ranks": {
+        "down": 8,
+        "k": 8,
+        "o": 8,
+        "up": 8,
+        "v": 8
+      },
+      "refinement_steps": 96,
+      "scale_bits": 6144,
+      "validation": {
+        "count": 40,
+        "exact": 40,
+        "failures": [],
+        "mean_ce": 0.00025363574771972706
+      }
+    }
+  ],
+  "upstream": "bd1802a31a5eea936a7925eff0004eff696f2b91"
+}

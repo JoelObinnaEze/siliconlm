@@ -1,0 +1,745 @@
+{
+  "build_id": "8482b81f70bab02a4c90da3c82ded487d8f78ae2682756d1070e5c02c8bdda18",
+  "dataset": {
+    "extrapolation": "82e8de0f361d0461dfed6913620e506bc96519cae77fb18a78fcfaa3f189f239",
+    "test": "f54a0dbb59984f3a364d2949c1cdaded068e3a86e71325380738961e1b9d4220"
+  },
+  "kv_cache": {
+    "key_bits": 4,
+    "value_bits": 4
+  },
+  "model_id": "de28be29aa0a9ab0593fc7542be0c2cc484be8a521c033c0dfb32d47c782ce2d",
+  "requests": [
+    {
+      "count": 4,
+      "expected": "SCAN",
+      "matched": true,
+      "output": "SCAN",
+      "prompt": "BUS:B4>",
+      "prompt_hex": "0b19171e0b041f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "ADC:A3>",
+      "prompt_hex": "0a0d0c1e0a031f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "ADC:B4>",
+      "prompt_hex": "0a0d0c1e0b041f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "SYNC",
+      "matched": true,
+      "output": "SYNC",
+      "prompt": "CLK:L6>",
+      "prompt_hex": "0c12111e12061f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "SCAN",
+      "matched": true,
+      "output": "SCAN",
+      "prompt": "BUS:L1>",
+      "prompt_hex": "0b19171e12011f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "SCAN",
+      "matched": true,
+      "output": "SCAN",
+      "prompt": "BUS:B3>",
+      "prompt_hex": "0b19171e0b031f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "READ",
+      "matched": true,
+      "output": "READ",
+      "prompt": "PIN:D1>",
+      "prompt_hex": "1510131e0d011f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "SYNC",
+      "matched": true,
+      "output": "SYNC",
+      "prompt": "CLK:N4>",
+      "prompt_hex": "0c12111e13041f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "SYNC",
+      "matched": true,
+      "output": "SYNC",
+      "prompt": "CLK:A3>",
+      "prompt_hex": "0c12111e0a031f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "SYNC",
+      "matched": true,
+      "output": "SYNC",
+      "prompt": "CLK:C8>",
+      "prompt_hex": "0c12111e0c081f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "SCAN",
+      "matched": true,
+      "output": "SCAN",
+      "prompt": "BUS:C8>",
+      "prompt_hex": "0b19171e0c081f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "SCAN",
+      "matched": true,
+      "output": "SCAN",
+      "prompt": "BUS:B7>",
+      "prompt_hex": "0b19171e0b071f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "SYNC",
+      "matched": true,
+      "output": "SYNC",
+      "prompt": "CLK:D5>",
+      "prompt_hex": "0c12111e0d051f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "ADC:B3>",
+      "prompt_hex": "0a0d0c1e0b031f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "SCAN",
+      "matched": true,
+      "output": "SCAN",
+      "prompt": "BUS:L6>",
+      "prompt_hex": "0b19171e12061f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "READ",
+      "matched": true,
+      "output": "READ",
+      "prompt": "PIN:B4>",
+      "prompt_hex": "1510131e0b041f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "SCAN",
+      "matched": true,
+      "output": "SCAN",
+      "prompt": "BUS:N4>",
+      "prompt_hex": "0b19171e13041f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "SCAN",
+      "matched": true,
+      "output": "SCAN",
+      "prompt": "BUS:D1>",
+      "prompt_hex": "0b19171e0d011f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "READ",
+      "matched": true,
+      "output": "READ",
+      "prompt": "PIN:N4>",
+      "prompt_hex": "1510131e13041f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "ADC:D1>",
+      "prompt_hex": "0a0d0c1e0d011f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "ADC:D5>",
+      "prompt_hex": "0a0d0c1e0d051f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "SYNC",
+      "matched": true,
+      "output": "SYNC",
+      "prompt": "CLK:B7>",
+      "prompt_hex": "0c12111e0b071f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "SYNC",
+      "matched": true,
+      "output": "SYNC",
+      "prompt": "CLK:L1>",
+      "prompt_hex": "0c12111e12011f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "READ",
+      "matched": true,
+      "output": "READ",
+      "prompt": "PIN:L1>",
+      "prompt_hex": "1510131e12011f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "ADC:B7>",
+      "prompt_hex": "0a0d0c1e0b071f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "READ",
+      "matched": true,
+      "output": "READ",
+      "prompt": "PIN:B7>",
+      "prompt_hex": "1510131e0b071f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "SYNC",
+      "matched": true,
+      "output": "SYNC",
+      "prompt": "CLK:B4>",
+      "prompt_hex": "0c12111e0b041f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "READ",
+      "matched": true,
+      "output": "READ",
+      "prompt": "PIN:B3>",
+      "prompt_hex": "1510131e0b031f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "SCAN",
+      "matched": true,
+      "output": "SCAN",
+      "prompt": "BUS:D5>",
+      "prompt_hex": "0b19171e0d051f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "ADC:L6>",
+      "prompt_hex": "0a0d0c1e12061f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "SYNC",
+      "matched": true,
+      "output": "SYNC",
+      "prompt": "CLK:B3>",
+      "prompt_hex": "0c12111e0b031f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "ADC:L1>",
+      "prompt_hex": "0a0d0c1e12011f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "SYNC",
+      "matched": true,
+      "output": "SYNC",
+      "prompt": "CLK:D1>",
+      "prompt_hex": "0c12111e0d011f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "READ",
+      "matched": true,
+      "output": "READ",
+      "prompt": "PIN:D5>",
+      "prompt_hex": "1510131e0d051f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "SCAN",
+      "matched": true,
+      "output": "SCAN",
+      "prompt": "BUS:A3>",
+      "prompt_hex": "0b19171e0a031f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "ADC:C8>",
+      "prompt_hex": "0a0d0c1e0c081f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "READ",
+      "matched": true,
+      "output": "READ",
+      "prompt": "PIN:C8>",
+      "prompt_hex": "1510131e0c081f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "READ",
+      "matched": true,
+      "output": "READ",
+      "prompt": "PIN:A3>",
+      "prompt_hex": "1510131e0a031f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "READ",
+      "matched": true,
+      "output": "READ",
+      "prompt": "PIN:L6>",
+      "prompt_hex": "1510131e12061f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "ADC:N4>",
+      "prompt_hex": "0a0d0c1e13041f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "READ",
+      "matched": true,
+      "output": "READ",
+      "prompt": "PIN:D003>",
+      "prompt_hex": "1510131e0d0000031f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "SCAN",
+      "matched": true,
+      "output": "SCAN",
+      "prompt": "BUS:A000>",
+      "prompt_hex": "0b19171e0a0000001f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "SCAN",
+      "matched": true,
+      "output": "SCAN",
+      "prompt": "BUS:B001>",
+      "prompt_hex": "0b19171e0b0000011f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "SYNC",
+      "matched": true,
+      "output": "SYNC",
+      "prompt": "CLK:B001>",
+      "prompt_hex": "0c12111e0b0000011f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "SYNC",
+      "matched": true,
+      "output": "SYNC",
+      "prompt": "CLK:N009>",
+      "prompt_hex": "0c12111e130000091f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "SCAN",
+      "matched": true,
+      "output": "SCAN",
+      "prompt": "BUS:L008>",
+      "prompt_hex": "0b19171e120000081f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "ADC:C002>",
+      "prompt_hex": "0a0d0c1e0c0000021f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "SYNC",
+      "matched": true,
+      "output": "SYNC",
+      "prompt": "CLK:C002>",
+      "prompt_hex": "0c12111e0c0000021f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "SYNC",
+      "matched": true,
+      "output": "SYNC",
+      "prompt": "CLK:D003>",
+      "prompt_hex": "0c12111e0d0000031f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "SCAN",
+      "matched": true,
+      "output": "SCAN",
+      "prompt": "BUS:K007>",
+      "prompt_hex": "0b19171e110000071f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "SCAN",
+      "matched": true,
+      "output": "SCAN",
+      "prompt": "BUS:E004>",
+      "prompt_hex": "0b19171e0e0000041f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "READ",
+      "matched": true,
+      "output": "READ",
+      "prompt": "PIN:I006>",
+      "prompt_hex": "1510131e100000061f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "READ",
+      "matched": true,
+      "output": "READ",
+      "prompt": "PIN:E004>",
+      "prompt_hex": "1510131e0e0000041f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "READ",
+      "matched": true,
+      "output": "READ",
+      "prompt": "PIN:B001>",
+      "prompt_hex": "1510131e0b0000011f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "SYNC",
+      "matched": true,
+      "output": "SYNC",
+      "prompt": "CLK:K007>",
+      "prompt_hex": "0c12111e110000071f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "ADC:B001>",
+      "prompt_hex": "0a0d0c1e0b0000011f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "ADC:H005>",
+      "prompt_hex": "0a0d0c1e0f0000051f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "ADC:L008>",
+      "prompt_hex": "0a0d0c1e120000081f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "SCAN",
+      "matched": true,
+      "output": "SCAN",
+      "prompt": "BUS:I006>",
+      "prompt_hex": "0b19171e100000061f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "READ",
+      "matched": true,
+      "output": "READ",
+      "prompt": "PIN:K007>",
+      "prompt_hex": "1510131e110000071f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "READ",
+      "matched": true,
+      "output": "READ",
+      "prompt": "PIN:H005>",
+      "prompt_hex": "1510131e0f0000051f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "READ",
+      "matched": true,
+      "output": "READ",
+      "prompt": "PIN:N009>",
+      "prompt_hex": "1510131e130000091f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "SCAN",
+      "matched": true,
+      "output": "SCAN",
+      "prompt": "BUS:C002>",
+      "prompt_hex": "0b19171e0c0000021f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "SYNC",
+      "matched": true,
+      "output": "SYNC",
+      "prompt": "CLK:A000>",
+      "prompt_hex": "0c12111e0a0000001f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "ADC:K007>",
+      "prompt_hex": "0a0d0c1e110000071f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "READ",
+      "matched": true,
+      "output": "READ",
+      "prompt": "PIN:L008>",
+      "prompt_hex": "1510131e120000081f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "SYNC",
+      "matched": true,
+      "output": "SYNC",
+      "prompt": "CLK:E004>",
+      "prompt_hex": "0c12111e0e0000041f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "READ",
+      "matched": true,
+      "output": "READ",
+      "prompt": "PIN:C002>",
+      "prompt_hex": "1510131e0c0000021f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "SCAN",
+      "matched": true,
+      "output": "SCAN",
+      "prompt": "BUS:H005>",
+      "prompt_hex": "0b19171e0f0000051f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "SYNC",
+      "matched": true,
+      "output": "SYNC",
+      "prompt": "CLK:L008>",
+      "prompt_hex": "0c12111e120000081f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "SCAN",
+      "matched": true,
+      "output": "SCAN",
+      "prompt": "BUS:D003>",
+      "prompt_hex": "0b19171e0d0000031f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "SYNC",
+      "matched": true,
+      "output": "SYNC",
+      "prompt": "CLK:H005>",
+      "prompt_hex": "0c12111e0f0000051f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "SCAN",
+      "matched": true,
+      "output": "SCAN",
+      "prompt": "BUS:N009>",
+      "prompt_hex": "0b19171e130000091f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "ADC:A000>",
+      "prompt_hex": "0a0d0c1e0a0000001f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "SYNC",
+      "matched": true,
+      "output": "SYNC",
+      "prompt": "CLK:I006>",
+      "prompt_hex": "0c12111e100000061f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "READ",
+      "matched": true,
+      "output": "READ",
+      "prompt": "PIN:A000>",
+      "prompt_hex": "1510131e0a0000001f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "ADC:E004>",
+      "prompt_hex": "0a0d0c1e0e0000041f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "ADC:D003>",
+      "prompt_hex": "0a0d0c1e0d0000031f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "ADC:N009>",
+      "prompt_hex": "0a0d0c1e130000091f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "ADC:I006>",
+      "prompt_hex": "0a0d0c1e100000061f",
+      "split": "extrapolation"
+    }
+  ],
+  "scores": {
+    "extrapolation": {
+      "count": 40,
+      "matches": 40
+    },
+    "test": {
+      "count": 40,
+      "matches": 40
+    }
+  },
+  "source": "integer"
+}

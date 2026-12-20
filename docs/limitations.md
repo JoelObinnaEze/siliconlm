@@ -19,9 +19,15 @@
   Board inference uses the fitted design at the board oscillator rate.
   Physical energy remains unmeasured. SKY130 estimates apply to the
   matched projection kernels only.
-- The tiled D64 model synthesized and matched its integer reference in
-  RTL. It exceeded the Tang Nano 20K LUT4 capacity by 2,410 sites, and
-  nextpnr failed placement. Physical D64 inference remains unverified.
+- The V2 four-lane tiled D64 baseline exceeded the Tang Nano 20K LUT4
+  capacity by 2,410 sites. V3 fits a separate D64 checkpoint using compact
+  tiled selectors and binary factorization. Its 40/40 results on both
+  address splits apply to the same fixed four-command corpus.
+  [V3 results](../results/v3/README.md)
+- Independent four-bit KV storage reduces the cache payload by half on
+  D64. The Gowin block RAM count stayed at four for the matched full
+  images. The four-bit build matched its own integer reference, and
+  stage values can differ from the eight-bit cache build.
 - DRC and LVS cover the three routed SKY130HD projection kernels under
   the documented open decks. This project has no fabricated ASIC or complete
   transformer ASIC layout.

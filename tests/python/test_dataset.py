@@ -2,6 +2,7 @@ from collections import Counter
 
 from siliconlm.config import PROFILES
 from siliconlm.dataset import diagnostic_splits, grammar, make_splits, read_split, write_dataset
+from siliconlm.telemetry import prompt, triage
 
 
 def test_splits_are_bounded_disjoint_and_reproducible(tmp_path):
@@ -57,3 +58,21 @@ def test_diagnostic_augmentation_preserves_eval_bytes_and_train_ownership(tmp_pa
         owner = row.instance[0] + row.instance[2]
         assert row.completion == labels[row.task, owner]
         assert len(row.prompt + row.completion) <= PROFILES["hardwired32"].context
+
+
+def test_telemetry_split_has_disjoint_relative_patterns(tmp_path):
+    assert prompt([20, 25, 33, 38]) == prompt([70, 75, 83, 88]) == "T:P05P08P05>"
+    profile = PROFILES["hardwired64"]
+    metadata = write_dataset(tmp_path, 42, "telemetry")
+    assert metadata == write_dataset(tmp_path, 42, "telemetry")
+    seen = set()
+    for split, size in zip(("train", "validation", "test", "extrapolation"), (768, 160, 192, 192), strict=True):
+        rows = read_split(tmp_path, split)
+        assert len(rows) == size and len({row.prompt for row in rows}) == size
+        assert set(seen).isdisjoint(row.prompt for row in rows)
+        seen.update(row.prompt for row in rows)
+        for row in rows:
+            readings = [int(v) for v in row.instance.split(":")]
+            assert row.prompt == prompt(readings) and row.completion == triage(readings)
+            assert len(profile.encode(row.prompt + row.completion)) == profile.context
+            assert all(v >= 70 for v in readings) if split == "extrapolation" else all(v < 70 for v in readings)

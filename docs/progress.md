@@ -1,5 +1,12 @@
 # Implementation progress
 
+## V3 implementation
+
+The [V3 specification](../creation-v3.md) keeps the diagnostic corpus and
+UART protocol and extends the fully specialized model to D64. See the
+[V3 results and commands](../results/v3/README.md) for the new hardware,
+quantization and prefill comparisons.
+
 ## V2 implementation order
 
 The [v2 specification](../creation-v2.md) extends the published v1 results.

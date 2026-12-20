@@ -99,7 +99,8 @@ def validate_traffic(manifest, counters):
         dense = manifest.get("hardware", {}).get("dense_lanes", 1)
         outputs = counters["output_projections"]
         rows = manifest["counts"]["scale"]
-        issues = (2*dim + 2*layers*dim + rows)*steps + (dim + vocab*dim//dense)*outputs
+        issues = (2*dim + 2*layers*dim + rows + manifest.get("factor_scale_issues", 0))*steps
+        issues += (dim + vocab*dim//dense)*outputs
         selectors = manifest.get("parameter_storage", {}).get("constant_nonbinary", 0) != 0
         expected_activity = dict(
             nonbinary_rom_reads=0 if selectors else issues,
@@ -119,7 +120,7 @@ def validate_traffic(manifest, counters):
 
 def measure(args, device, info):
     manifest, tensors = load_artifacts(args.model_dir)
-    engine = IntegerModel(PROFILES[info.profile], tensors)
+    engine = IntegerModel.from_manifest(manifest, tensors)
     workloads = [json.loads(line) for line in args.workloads.read_bytes().splitlines() if line.strip()]
     workloads = [w for w in workloads if len(bytes.fromhex(w["prompt_hex"])) + w["generate_len"] <= info.context]
     if not workloads or len({w["id"] for w in workloads}) != len(workloads):

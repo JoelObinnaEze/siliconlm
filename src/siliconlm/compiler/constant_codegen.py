@@ -1,6 +1,31 @@
 LEARNED_TABLES = ("embedding", "position", "norm", "scales")
 
 
+def boolean_selectors(words, width, address, prefix, lines):
+    address_bits = (len(words) - 1).bit_length()
+    words = [int(word) for word in words] + [0] * ((1 << address_bits) - len(words))
+    cache = {}
+
+    def selector(bits):
+        if not any(bits):
+            return "1'b0"
+        if all(bits):
+            return "1'b1"
+        if bits not in cache:
+            middle = len(bits) // 2
+            low, high = selector(bits[:middle]), selector(bits[middle:])
+            if low == high:
+                return low
+            node = f"{prefix}_bit_{len(cache)}"
+            index = len(bits).bit_length() - 2
+            lines.append(f"    wire {node} = {address}[{index}] ? {high} : {low};")
+            cache[bits] = node
+        return cache[bits]
+
+    return [selector(tuple((word >> bit) & 1 for word in words))
+            for bit in range(width - 1, -1, -1)]
+
+
 def constant_parameters(memory):
     """Emit Boolean selectors and enabled output registers, with no memory declaration."""
     lines = ["module learned_constants(", "    input wire clk,"]
