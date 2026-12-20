@@ -1,0 +1,1355 @@
+{
+  "limit_per_split": null,
+  "models": {
+    "4gram": {
+      "extrapolation": {
+        "byte_perplexity": null,
+        "continuation": {
+          "DROP": {
+            "byte_accuracy": 0.9791666666666666,
+            "bytes": 192,
+            "exact": 47,
+            "exact_match": 0.9791666666666666,
+            "examples": 48,
+            "matches": 188
+          },
+          "HOLD": {
+            "byte_accuracy": 1.0,
+            "bytes": 192,
+            "exact": 48,
+            "exact_match": 1.0,
+            "examples": 48,
+            "matches": 192
+          },
+          "RISE": {
+            "byte_accuracy": 1.0,
+            "bytes": 192,
+            "exact": 48,
+            "exact_match": 1.0,
+            "examples": 48,
+            "matches": 192
+          },
+          "TEST": {
+            "byte_accuracy": 0.125,
+            "bytes": 192,
+            "exact": 2,
+            "exact_match": 0.041666666666666664,
+            "examples": 48,
+            "matches": 24
+          },
+          "all": {
+            "byte_accuracy": 0.7760416666666666,
+            "bytes": 768,
+            "exact": 145,
+            "exact_match": 0.7552083333333334,
+            "examples": 192,
+            "matches": 596
+          }
+        },
+        "failures": [
+          {
+            "actual": "1610170e",
+            "expected": "180e1718",
+            "prompt": "T:N08P10P09>"
+          },
+          {
+            "actual": "1610170e",
+            "expected": "180e1718",
+            "prompt": "T:N16P11P12>"
+          },
+          {
+            "actual": "0d161415",
+            "expected": "180e1718",
+            "prompt": "T:N01P22N23>"
+          },
+          {
+            "actual": "1610170e",
+            "expected": "180e1718",
+            "prompt": "T:P15N01P07>"
+          },
+          {
+            "actual": "1610170e",
+            "expected": "180e1718",
+            "prompt": "T:N02P18P07>"
+          },
+          {
+            "actual": "0d161415",
+            "expected": "180e1718",
+            "prompt": "T:P07P13N16>"
+          },
+          {
+            "actual": "0d161415",
+            "expected": "180e1718",
+            "prompt": "T:P19P05N08>"
+          },
+          {
+            "actual": "0d161415",
+            "expected": "180e1718",
+            "prompt": "T:P21P03N28>"
+          }
+        ],
+        "loss": null,
+        "teacher_forced_accuracy": null
+      },
+      "test": {
+        "byte_perplexity": null,
+        "continuation": {
+          "DROP": {
+            "byte_accuracy": 0.9375,
+            "bytes": 192,
+            "exact": 45,
+            "exact_match": 0.9375,
+            "examples": 48,
+            "matches": 180
+          },
+          "HOLD": {
+            "byte_accuracy": 1.0,
+            "bytes": 192,
+            "exact": 48,
+            "exact_match": 1.0,
+            "examples": 48,
+            "matches": 192
+          },
+          "RISE": {
+            "byte_accuracy": 0.90625,
+            "bytes": 192,
+            "exact": 42,
+            "exact_match": 0.875,
+            "examples": 48,
+            "matches": 174
+          },
+          "TEST": {
+            "byte_accuracy": 0.3697916666666667,
+            "bytes": 192,
+            "exact": 15,
+            "exact_match": 0.3125,
+            "examples": 48,
+            "matches": 71
+          },
+          "all": {
+            "byte_accuracy": 0.8033854166666666,
+            "bytes": 768,
+            "exact": 150,
+            "exact_match": 0.78125,
+            "examples": 192,
+            "matches": 617
+          }
+        },
+        "failures": [
+          {
+            "actual": "180e1718",
+            "expected": "1610170e",
+            "prompt": "T:P11P16P22>"
+          },
+          {
+            "actual": "0f14120d",
+            "expected": "180e1718",
+            "prompt": "T:P09N06N03>"
+          },
+          {
+            "actual": "180e1718",
+            "expected": "1610170e",
+            "prompt": "T:P10P22P22>"
+          },
+          {
+            "actual": "0d161415",
+            "expected": "180e1718",
+            "prompt": "T:P12N02N17>"
+          },
+          {
+            "actual": "1610170e",
+            "expected": "180e1718",
+            "prompt": "T:P20N36P18>"
+          },
+          {
+            "actual": "0d161415",
+            "expected": "180e1718",
+            "prompt": "T:P40P03N27>"
+          },
+          {
+            "actual": "180e1718",
+            "expected": "0d161415",
+            "prompt": "T:N15N06N12>"
+          },
+          {
+            "actual": "0d161415",
+            "expected": "180e1718",
+            "prompt": "T:P28N10N16>"
+          }
+        ],
+        "loss": null,
+        "teacher_forced_accuracy": null
+      },
+      "train": {
+        "byte_perplexity": null,
+        "continuation": {
+          "DROP": {
+            "byte_accuracy": 0.9322916666666666,
+            "bytes": 768,
+            "exact": 179,
+            "exact_match": 0.9322916666666666,
+            "examples": 192,
+            "matches": 716
+          },
+          "HOLD": {
+            "byte_accuracy": 1.0,
+            "bytes": 768,
+            "exact": 192,
+            "exact_match": 1.0,
+            "examples": 192,
+            "matches": 768
+          },
+          "RISE": {
+            "byte_accuracy": 0.953125,
+            "bytes": 768,
+            "exact": 180,
+            "exact_match": 0.9375,
+            "examples": 192,
+            "matches": 732
+          },
+          "TEST": {
+            "byte_accuracy": 0.4283854166666667,
+            "bytes": 768,
+            "exact": 71,
+            "exact_match": 0.3697916666666667,
+            "examples": 192,
+            "matches": 329
+          },
+          "all": {
+            "byte_accuracy": 0.8284505208333334,
+            "bytes": 3072,
+            "exact": 622,
+            "exact_match": 0.8098958333333334,
+            "examples": 768,
+            "matches": 2545
+          }
+        },
+        "failures": [
+          {
+            "actual": "0f14120d",
+            "expected": "180e1718",
+            "prompt": "T:P10N09P03>"
+          },
+          {
+            "actual": "0f14120d",
+            "expected": "180e1718",
+            "prompt": "T:N35P36P00>"
+          },
+          {
+            "actual": "0d161415",
+            "expected": "180e1718",
+            "prompt": "T:N13P07N10>"
+          },
+          {
+            "actual": "0f14120d",
+            "expected": "180e1718",
+            "prompt": "T:P05N47P04>"
+          },
+          {
+            "actual": "1610170e",
+            "expected": "180e1718",
+            "prompt": "T:P04N10P08>"
+          },
+          {
+            "actual": "0d161415",
+            "expected": "180e1718",
+            "prompt": "T:P31N09N18>"
+          },
+          {
+            "actual": "0f14120d",
+            "expected": "180e1718",
+            "prompt": "T:P42N30N04>"
+          },
+          {
+            "actual": "0d161415",
+            "expected": "180e1718",
+            "prompt": "T:P08N21N33>"
+          }
+        ],
+        "loss": null,
+        "teacher_forced_accuracy": null
+      },
+      "validation": {
+        "byte_perplexity": null,
+        "continuation": {
+          "DROP": {
+            "byte_accuracy": 0.775,
+            "bytes": 160,
+            "exact": 31,
+            "exact_match": 0.775,
+            "examples": 40,
+            "matches": 124
+          },
+          "HOLD": {
+            "byte_accuracy": 1.0,
+            "bytes": 160,
+            "exact": 40,
+            "exact_match": 1.0,
+            "examples": 40,
+            "matches": 160
+          },
+          "RISE": {
+            "byte_accuracy": 0.8875,
+            "bytes": 160,
+            "exact": 34,
+            "exact_match": 0.85,
+            "examples": 40,
+            "matches": 142
+          },
+          "TEST": {
+            "byte_accuracy": 0.35,
+            "bytes": 160,
+            "exact": 11,
+            "exact_match": 0.275,
+            "examples": 40,
+            "matches": 56
+          },
+          "all": {
+            "byte_accuracy": 0.753125,
+            "bytes": 640,
+            "exact": 116,
+            "exact_match": 0.725,
+            "examples": 160,
+            "matches": 482
+          }
+        },
+        "failures": [
+          {
+            "actual": "180e1718",
+            "expected": "1610170e",
+            "prompt": "T:P16P14P22>"
+          },
+          {
+            "actual": "0d161415",
+            "expected": "180e1718",
+            "prompt": "T:P43N07N21>"
+          },
+          {
+            "actual": "0d161415",
+            "expected": "180e1718",
+            "prompt": "T:N06N11P33>"
+          },
+          {
+            "actual": "180e1718",
+            "expected": "0d161415",
+            "prompt": "T:N06N12N36>"
+          },
+          {
+            "actual": "180e1718",
+            "expected": "0d161415",
+            "prompt": "T:N12N11N26>"
+          },
+          {
+            "actual": "0d161415",
+            "expected": "180e1718",
+            "prompt": "T:P01N19N16>"
+          },
+          {
+            "actual": "0d161415",
+            "expected": "180e1718",
+            "prompt": "T:N07P26N31>"
+          },
+          {
+            "actual": "1610170e",
+            "expected": "180e1718",
+            "prompt": "T:N01P08P29>"
+          }
+        ],
+        "loss": null,
+        "teacher_forced_accuracy": null
+      }
+    },
+    "binary": {
+      "extrapolation": {
+        "byte_perplexity": 1.0309594917585323,
+        "continuation": {
+          "DROP": {
+            "byte_accuracy": 1.0,
+            "bytes": 192,
+            "exact": 48,
+            "exact_match": 1.0,
+            "examples": 48,
+            "matches": 192
+          },
+          "HOLD": {
+            "byte_accuracy": 1.0,
+            "bytes": 192,
+            "exact": 48,
+            "exact_match": 1.0,
+            "examples": 48,
+            "matches": 192
+          },
+          "RISE": {
+            "byte_accuracy": 1.0,
+            "bytes": 192,
+            "exact": 48,
+            "exact_match": 1.0,
+            "examples": 48,
+            "matches": 192
+          },
+          "TEST": {
+            "byte_accuracy": 0.9583333333333334,
+            "bytes": 192,
+            "exact": 46,
+            "exact_match": 0.9583333333333334,
+            "examples": 48,
+            "matches": 184
+          },
+          "all": {
+            "byte_accuracy": 0.9895833333333334,
+            "bytes": 768,
+            "exact": 190,
+            "exact_match": 0.9895833333333334,
+            "examples": 192,
+            "matches": 760
+          }
+        },
+        "failures": [
+          {
+            "actual": "0f14120d",
+            "expected": "180e1718",
+            "prompt": "T:N03P00N09>"
+          },
+          {
+            "actual": "0d161415",
+            "expected": "180e1718",
+            "prompt": "T:N12N06N01>"
+          }
+        ],
+        "loss": 0.030489914019034375,
+        "teacher_forced_accuracy": 0.9973958333333334
+      },
+      "test": {
+        "byte_perplexity": 1.0080268855326802,
+        "continuation": {
+          "DROP": {
+            "byte_accuracy": 1.0,
+            "bytes": 192,
+            "exact": 48,
+            "exact_match": 1.0,
+            "examples": 48,
+            "matches": 192
+          },
+          "HOLD": {
+            "byte_accuracy": 1.0,
+            "bytes": 192,
+            "exact": 48,
+            "exact_match": 1.0,
+            "examples": 48,
+            "matches": 192
+          },
+          "RISE": {
+            "byte_accuracy": 1.0,
+            "bytes": 192,
+            "exact": 48,
+            "exact_match": 1.0,
+            "examples": 48,
+            "matches": 192
+          },
+          "TEST": {
+            "byte_accuracy": 0.9791666666666666,
+            "bytes": 192,
+            "exact": 47,
+            "exact_match": 0.9791666666666666,
+            "examples": 48,
+            "matches": 188
+          },
+          "all": {
+            "byte_accuracy": 0.9947916666666666,
+            "bytes": 768,
+            "exact": 191,
+            "exact_match": 0.9947916666666666,
+            "examples": 192,
+            "matches": 764
+          }
+        },
+        "failures": [
+          {
+            "actual": "0d161415",
+            "expected": "180e1718",
+            "prompt": "T:N05N01N22>"
+          }
+        ],
+        "loss": 0.007994841448917975,
+        "teacher_forced_accuracy": 0.9986979166666666
+      },
+      "train": {
+        "byte_perplexity": 1.0000057495968742,
+        "continuation": {
+          "DROP": {
+            "byte_accuracy": 1.0,
+            "bytes": 768,
+            "exact": 192,
+            "exact_match": 1.0,
+            "examples": 192,
+            "matches": 768
+          },
+          "HOLD": {
+            "byte_accuracy": 1.0,
+            "bytes": 768,
+            "exact": 192,
+            "exact_match": 1.0,
+            "examples": 192,
+            "matches": 768
+          },
+          "RISE": {
+            "byte_accuracy": 1.0,
+            "bytes": 768,
+            "exact": 192,
+            "exact_match": 1.0,
+            "examples": 192,
+            "matches": 768
+          },
+          "TEST": {
+            "byte_accuracy": 1.0,
+            "bytes": 768,
+            "exact": 192,
+            "exact_match": 1.0,
+            "examples": 192,
+            "matches": 768
+          },
+          "all": {
+            "byte_accuracy": 1.0,
+            "bytes": 3072,
+            "exact": 768,
+            "exact_match": 1.0,
+            "examples": 768,
+            "matches": 3072
+          }
+        },
+        "failures": [],
+        "loss": 5.749580345200967e-06,
+        "teacher_forced_accuracy": 1.0
+      },
+      "validation": {
+        "byte_perplexity": 1.0000064098345514,
+        "continuation": {
+          "DROP": {
+            "byte_accuracy": 1.0,
+            "bytes": 160,
+            "exact": 40,
+            "exact_match": 1.0,
+            "examples": 40,
+            "matches": 160
+          },
+          "HOLD": {
+            "byte_accuracy": 1.0,
+            "bytes": 160,
+            "exact": 40,
+            "exact_match": 1.0,
+            "examples": 40,
+            "matches": 160
+          },
+          "RISE": {
+            "byte_accuracy": 1.0,
+            "bytes": 160,
+            "exact": 40,
+            "exact_match": 1.0,
+            "examples": 40,
+            "matches": 160
+          },
+          "TEST": {
+            "byte_accuracy": 1.0,
+            "bytes": 160,
+            "exact": 40,
+            "exact_match": 1.0,
+            "examples": 40,
+            "matches": 160
+          },
+          "all": {
+            "byte_accuracy": 1.0,
+            "bytes": 640,
+            "exact": 160,
+            "exact_match": 1.0,
+            "examples": 160,
+            "matches": 640
+          }
+        },
+        "failures": [],
+        "loss": 6.40981400835044e-06,
+        "teacher_forced_accuracy": 1.0
+      }
+    },
+    "float": {
+      "extrapolation": {
+        "byte_perplexity": 1.0315708707586486,
+        "continuation": {
+          "DROP": {
+            "byte_accuracy": 1.0,
+            "bytes": 192,
+            "exact": 48,
+            "exact_match": 1.0,
+            "examples": 48,
+            "matches": 192
+          },
+          "HOLD": {
+            "byte_accuracy": 1.0,
+            "bytes": 192,
+            "exact": 48,
+            "exact_match": 1.0,
+            "examples": 48,
+            "matches": 192
+          },
+          "RISE": {
+            "byte_accuracy": 1.0,
+            "bytes": 192,
+            "exact": 48,
+            "exact_match": 1.0,
+            "examples": 48,
+            "matches": 192
+          },
+          "TEST": {
+            "byte_accuracy": 0.9583333333333334,
+            "bytes": 192,
+            "exact": 46,
+            "exact_match": 0.9583333333333334,
+            "examples": 48,
+            "matches": 184
+          },
+          "all": {
+            "byte_accuracy": 0.9895833333333334,
+            "bytes": 768,
+            "exact": 190,
+            "exact_match": 0.9895833333333334,
+            "examples": 192,
+            "matches": 760
+          }
+        },
+        "failures": [
+          {
+            "actual": "0f14120d",
+            "expected": "180e1718",
+            "prompt": "T:N03P00N09>"
+          },
+          {
+            "actual": "0d161415",
+            "expected": "180e1718",
+            "prompt": "T:N12N06N01>"
+          }
+        ],
+        "loss": 0.031082757672765318,
+        "teacher_forced_accuracy": 0.9973958333333334
+      },
+      "test": {
+        "byte_perplexity": 1.0118359566478754,
+        "continuation": {
+          "DROP": {
+            "byte_accuracy": 1.0,
+            "bytes": 192,
+            "exact": 48,
+            "exact_match": 1.0,
+            "examples": 48,
+            "matches": 192
+          },
+          "HOLD": {
+            "byte_accuracy": 1.0,
+            "bytes": 192,
+            "exact": 48,
+            "exact_match": 1.0,
+            "examples": 48,
+            "matches": 192
+          },
+          "RISE": {
+            "byte_accuracy": 1.0,
+            "bytes": 192,
+            "exact": 48,
+            "exact_match": 1.0,
+            "examples": 48,
+            "matches": 192
+          },
+          "TEST": {
+            "byte_accuracy": 0.9791666666666666,
+            "bytes": 192,
+            "exact": 47,
+            "exact_match": 0.9791666666666666,
+            "examples": 48,
+            "matches": 188
+          },
+          "all": {
+            "byte_accuracy": 0.9947916666666666,
+            "bytes": 768,
+            "exact": 191,
+            "exact_match": 0.9947916666666666,
+            "examples": 192,
+            "matches": 764
+          }
+        },
+        "failures": [
+          {
+            "actual": "0d161415",
+            "expected": "180e1718",
+            "prompt": "T:N05N01N22>"
+          }
+        ],
+        "loss": 0.011766459551908649,
+        "teacher_forced_accuracy": 0.9986979166666666
+      },
+      "train": {
+        "byte_perplexity": 1.0000115693346692,
+        "continuation": {
+          "DROP": {
+            "byte_accuracy": 1.0,
+            "bytes": 768,
+            "exact": 192,
+            "exact_match": 1.0,
+            "examples": 192,
+            "matches": 768
+          },
+          "HOLD": {
+            "byte_accuracy": 1.0,
+            "bytes": 768,
+            "exact": 192,
+            "exact_match": 1.0,
+            "examples": 192,
+            "matches": 768
+          },
+          "RISE": {
+            "byte_accuracy": 1.0,
+            "bytes": 768,
+            "exact": 192,
+            "exact_match": 1.0,
+            "examples": 192,
+            "matches": 768
+          },
+          "TEST": {
+            "byte_accuracy": 1.0,
+            "bytes": 768,
+            "exact": 192,
+            "exact_match": 1.0,
+            "examples": 192,
+            "matches": 768
+          },
+          "all": {
+            "byte_accuracy": 1.0,
+            "bytes": 3072,
+            "exact": 768,
+            "exact_match": 1.0,
+            "examples": 768,
+            "matches": 3072
+          }
+        },
+        "failures": [],
+        "loss": 1.156926774498487e-05,
+        "teacher_forced_accuracy": 1.0
+      },
+      "validation": {
+        "byte_perplexity": 1.0000131164217567,
+        "continuation": {
+          "DROP": {
+            "byte_accuracy": 1.0,
+            "bytes": 160,
+            "exact": 40,
+            "exact_match": 1.0,
+            "examples": 40,
+            "matches": 160
+          },
+          "HOLD": {
+            "byte_accuracy": 1.0,
+            "bytes": 160,
+            "exact": 40,
+            "exact_match": 1.0,
+            "examples": 40,
+            "matches": 160
+          },
+          "RISE": {
+            "byte_accuracy": 1.0,
+            "bytes": 160,
+            "exact": 40,
+            "exact_match": 1.0,
+            "examples": 40,
+            "matches": 160
+          },
+          "TEST": {
+            "byte_accuracy": 1.0,
+            "bytes": 160,
+            "exact": 40,
+            "exact_match": 1.0,
+            "examples": 40,
+            "matches": 160
+          },
+          "all": {
+            "byte_accuracy": 1.0,
+            "bytes": 640,
+            "exact": 160,
+            "exact_match": 1.0,
+            "examples": 160,
+            "matches": 640
+          }
+        },
+        "failures": [],
+        "loss": 1.311633573717804e-05,
+        "teacher_forced_accuracy": 1.0
+      }
+    },
+    "integer": {
+      "extrapolation": {
+        "byte_perplexity": 1.0309594919575389,
+        "continuation": {
+          "DROP": {
+            "byte_accuracy": 1.0,
+            "bytes": 192,
+            "exact": 48,
+            "exact_match": 1.0,
+            "examples": 48,
+            "matches": 192
+          },
+          "HOLD": {
+            "byte_accuracy": 1.0,
+            "bytes": 192,
+            "exact": 48,
+            "exact_match": 1.0,
+            "examples": 48,
+            "matches": 192
+          },
+          "RISE": {
+            "byte_accuracy": 1.0,
+            "bytes": 192,
+            "exact": 48,
+            "exact_match": 1.0,
+            "examples": 48,
+            "matches": 192
+          },
+          "TEST": {
+            "byte_accuracy": 0.9583333333333334,
+            "bytes": 192,
+            "exact": 46,
+            "exact_match": 0.9583333333333334,
+            "examples": 48,
+            "matches": 184
+          },
+          "all": {
+            "byte_accuracy": 0.9895833333333334,
+            "bytes": 768,
+            "exact": 190,
+            "exact_match": 0.9895833333333334,
+            "examples": 192,
+            "matches": 760
+          }
+        },
+        "failures": [
+          {
+            "actual": "0f14120d",
+            "expected": "180e1718",
+            "prompt": "T:N03P00N09>"
+          },
+          {
+            "actual": "0d161415",
+            "expected": "180e1718",
+            "prompt": "T:N12N06N01>"
+          }
+        ],
+        "loss": 0.03048991421206484,
+        "teacher_forced_accuracy": 0.9973958333333334
+      },
+      "test": {
+        "byte_perplexity": 1.0080268854628593,
+        "continuation": {
+          "DROP": {
+            "byte_accuracy": 1.0,
+            "bytes": 192,
+            "exact": 48,
+            "exact_match": 1.0,
+            "examples": 48,
+            "matches": 192
+          },
+          "HOLD": {
+            "byte_accuracy": 1.0,
+            "bytes": 192,
+            "exact": 48,
+            "exact_match": 1.0,
+            "examples": 48,
+            "matches": 192
+          },
+          "RISE": {
+            "byte_accuracy": 1.0,
+            "bytes": 192,
+            "exact": 48,
+            "exact_match": 1.0,
+            "examples": 48,
+            "matches": 192
+          },
+          "TEST": {
+            "byte_accuracy": 0.9791666666666666,
+            "bytes": 192,
+            "exact": 47,
+            "exact_match": 0.9791666666666666,
+            "examples": 48,
+            "matches": 188
+          },
+          "all": {
+            "byte_accuracy": 0.9947916666666666,
+            "bytes": 768,
+            "exact": 191,
+            "exact_match": 0.9947916666666666,
+            "examples": 192,
+            "matches": 764
+          }
+        },
+        "failures": [
+          {
+            "actual": "0d161415",
+            "expected": "180e1718",
+            "prompt": "T:N05N01N22>"
+          }
+        ],
+        "loss": 0.007994841379653072,
+        "teacher_forced_accuracy": 0.9986979166666666
+      },
+      "train": {
+        "byte_perplexity": 1.0000057505279156,
+        "continuation": {
+          "DROP": {
+            "byte_accuracy": 1.0,
+            "bytes": 768,
+            "exact": 192,
+            "exact_match": 1.0,
+            "examples": 192,
+            "matches": 768
+          },
+          "HOLD": {
+            "byte_accuracy": 1.0,
+            "bytes": 768,
+            "exact": 192,
+            "exact_match": 1.0,
+            "examples": 192,
+            "matches": 768
+          },
+          "RISE": {
+            "byte_accuracy": 1.0,
+            "bytes": 768,
+            "exact": 192,
+            "exact_match": 1.0,
+            "examples": 192,
+            "matches": 768
+          },
+          "TEST": {
+            "byte_accuracy": 1.0,
+            "bytes": 768,
+            "exact": 192,
+            "exact_match": 1.0,
+            "examples": 192,
+            "matches": 768
+          },
+          "all": {
+            "byte_accuracy": 1.0,
+            "bytes": 3072,
+            "exact": 768,
+            "exact_match": 1.0,
+            "examples": 768,
+            "matches": 3072
+          }
+        },
+        "failures": [],
+        "loss": 5.750511381318015e-06,
+        "teacher_forced_accuracy": 1.0
+      },
+      "validation": {
+        "byte_perplexity": 1.0000064113643465,
+        "continuation": {
+          "DROP": {
+            "byte_accuracy": 1.0,
+            "bytes": 160,
+            "exact": 40,
+            "exact_match": 1.0,
+            "examples": 40,
+            "matches": 160
+          },
+          "HOLD": {
+            "byte_accuracy": 1.0,
+            "bytes": 160,
+            "exact": 40,
+            "exact_match": 1.0,
+            "examples": 40,
+            "matches": 160
+          },
+          "RISE": {
+            "byte_accuracy": 1.0,
+            "bytes": 160,
+            "exact": 40,
+            "exact_match": 1.0,
+            "examples": 40,
+            "matches": 160
+          },
+          "TEST": {
+            "byte_accuracy": 1.0,
+            "bytes": 160,
+            "exact": 40,
+            "exact_match": 1.0,
+            "examples": 40,
+            "matches": 160
+          },
+          "all": {
+            "byte_accuracy": 1.0,
+            "bytes": 640,
+            "exact": 160,
+            "exact_match": 1.0,
+            "examples": 160,
+            "matches": 640
+          }
+        },
+        "failures": [],
+        "loss": 6.411343793820754e-06,
+        "teacher_forced_accuracy": 1.0
+      }
+    },
+    "unigram": {
+      "extrapolation": {
+        "byte_perplexity": null,
+        "continuation": {
+          "DROP": {
+            "byte_accuracy": 0.0,
+            "bytes": 192,
+            "exact": 0,
+            "exact_match": 0.0,
+            "examples": 48,
+            "matches": 0
+          },
+          "HOLD": {
+            "byte_accuracy": 0.0,
+            "bytes": 192,
+            "exact": 0,
+            "exact_match": 0.0,
+            "examples": 48,
+            "matches": 0
+          },
+          "RISE": {
+            "byte_accuracy": 0.0,
+            "bytes": 192,
+            "exact": 0,
+            "exact_match": 0.0,
+            "examples": 48,
+            "matches": 0
+          },
+          "TEST": {
+            "byte_accuracy": 0.0,
+            "bytes": 192,
+            "exact": 0,
+            "exact_match": 0.0,
+            "examples": 48,
+            "matches": 0
+          },
+          "all": {
+            "byte_accuracy": 0.0,
+            "bytes": 768,
+            "exact": 0,
+            "exact_match": 0.0,
+            "examples": 192,
+            "matches": 0
+          }
+        },
+        "failures": [
+          {
+            "actual": "00000000",
+            "expected": "0f14120d",
+            "prompt": "T:N04P03P01>"
+          },
+          {
+            "actual": "00000000",
+            "expected": "0d161415",
+            "prompt": "T:N07N10N08>"
+          },
+          {
+            "actual": "00000000",
+            "expected": "1610170e",
+            "prompt": "T:P10P09P05>"
+          },
+          {
+            "actual": "00000000",
+            "expected": "180e1718",
+            "prompt": "T:N08P10P09>"
+          },
+          {
+            "actual": "00000000",
+            "expected": "0d161415",
+            "prompt": "T:N14N06N05>"
+          },
+          {
+            "actual": "00000000",
+            "expected": "0d161415",
+            "prompt": "T:N07N06N08>"
+          },
+          {
+            "actual": "00000000",
+            "expected": "0f14120d",
+            "prompt": "T:P03N04P03>"
+          },
+          {
+            "actual": "00000000",
+            "expected": "1610170e",
+            "prompt": "T:P11P05P10>"
+          }
+        ],
+        "loss": null,
+        "teacher_forced_accuracy": null
+      },
+      "test": {
+        "byte_perplexity": null,
+        "continuation": {
+          "DROP": {
+            "byte_accuracy": 0.0,
+            "bytes": 192,
+            "exact": 0,
+            "exact_match": 0.0,
+            "examples": 48,
+            "matches": 0
+          },
+          "HOLD": {
+            "byte_accuracy": 0.0,
+            "bytes": 192,
+            "exact": 0,
+            "exact_match": 0.0,
+            "examples": 48,
+            "matches": 0
+          },
+          "RISE": {
+            "byte_accuracy": 0.0,
+            "bytes": 192,
+            "exact": 0,
+            "exact_match": 0.0,
+            "examples": 48,
+            "matches": 0
+          },
+          "TEST": {
+            "byte_accuracy": 0.0,
+            "bytes": 192,
+            "exact": 0,
+            "exact_match": 0.0,
+            "examples": 48,
+            "matches": 0
+          },
+          "all": {
+            "byte_accuracy": 0.0,
+            "bytes": 768,
+            "exact": 0,
+            "exact_match": 0.0,
+            "examples": 192,
+            "matches": 0
+          }
+        },
+        "failures": [
+          {
+            "actual": "00000000",
+            "expected": "0f14120d",
+            "prompt": "T:P02N01P03>"
+          },
+          {
+            "actual": "00000000",
+            "expected": "1610170e",
+            "prompt": "T:P30P17P05>"
+          },
+          {
+            "actual": "00000000",
+            "expected": "0f14120d",
+            "prompt": "T:P02N03P03>"
+          },
+          {
+            "actual": "00000000",
+            "expected": "0f14120d",
+            "prompt": "T:N03P00P00>"
+          },
+          {
+            "actual": "00000000",
+            "expected": "0f14120d",
+            "prompt": "T:P00P02N03>"
+          },
+          {
+            "actual": "00000000",
+            "expected": "0f14120d",
+            "prompt": "T:P00P02N01>"
+          },
+          {
+            "actual": "00000000",
+            "expected": "0f14120d",
+            "prompt": "T:N02N01P04>"
+          },
+          {
+            "actual": "00000000",
+            "expected": "0f14120d",
+            "prompt": "T:N04P01P00>"
+          }
+        ],
+        "loss": null,
+        "teacher_forced_accuracy": null
+      },
+      "train": {
+        "byte_perplexity": null,
+        "continuation": {
+          "DROP": {
+            "byte_accuracy": 0.0,
+            "bytes": 768,
+            "exact": 0,
+            "exact_match": 0.0,
+            "examples": 192,
+            "matches": 0
+          },
+          "HOLD": {
+            "byte_accuracy": 0.0,
+            "bytes": 768,
+            "exact": 0,
+            "exact_match": 0.0,
+            "examples": 192,
+            "matches": 0
+          },
+          "RISE": {
+            "byte_accuracy": 0.0,
+            "bytes": 768,
+            "exact": 0,
+            "exact_match": 0.0,
+            "examples": 192,
+            "matches": 0
+          },
+          "TEST": {
+            "byte_accuracy": 0.0,
+            "bytes": 768,
+            "exact": 0,
+            "exact_match": 0.0,
+            "examples": 192,
+            "matches": 0
+          },
+          "all": {
+            "byte_accuracy": 0.0,
+            "bytes": 3072,
+            "exact": 0,
+            "exact_match": 0.0,
+            "examples": 768,
+            "matches": 0
+          }
+        },
+        "failures": [
+          {
+            "actual": "00000000",
+            "expected": "0f14120d",
+            "prompt": "T:P01P02N02>"
+          },
+          {
+            "actual": "00000000",
+            "expected": "180e1718",
+            "prompt": "T:N34P16N26>"
+          },
+          {
+            "actual": "00000000",
+            "expected": "180e1718",
+            "prompt": "T:N04N25P34>"
+          },
+          {
+            "actual": "00000000",
+            "expected": "1610170e",
+            "prompt": "T:P16P16P15>"
+          },
+          {
+            "actual": "00000000",
+            "expected": "1610170e",
+            "prompt": "T:P09P16P14>"
+          },
+          {
+            "actual": "00000000",
+            "expected": "180e1718",
+            "prompt": "T:P10N09P03>"
+          },
+          {
+            "actual": "00000000",
+            "expected": "1610170e",
+            "prompt": "T:P07P09P09>"
+          },
+          {
+            "actual": "00000000",
+            "expected": "180e1718",
+            "prompt": "T:N35P36P00>"
+          }
+        ],
+        "loss": null,
+        "teacher_forced_accuracy": null
+      },
+      "validation": {
+        "byte_perplexity": null,
+        "continuation": {
+          "DROP": {
+            "byte_accuracy": 0.0,
+            "bytes": 160,
+            "exact": 0,
+            "exact_match": 0.0,
+            "examples": 40,
+            "matches": 0
+          },
+          "HOLD": {
+            "byte_accuracy": 0.0,
+            "bytes": 160,
+            "exact": 0,
+            "exact_match": 0.0,
+            "examples": 40,
+            "matches": 0
+          },
+          "RISE": {
+            "byte_accuracy": 0.0,
+            "bytes": 160,
+            "exact": 0,
+            "exact_match": 0.0,
+            "examples": 40,
+            "matches": 0
+          },
+          "TEST": {
+            "byte_accuracy": 0.0,
+            "bytes": 160,
+            "exact": 0,
+            "exact_match": 0.0,
+            "examples": 40,
+            "matches": 0
+          },
+          "all": {
+            "byte_accuracy": 0.0,
+            "bytes": 640,
+            "exact": 0,
+            "exact_match": 0.0,
+            "examples": 160,
+            "matches": 0
+          }
+        },
+        "failures": [
+          {
+            "actual": "00000000",
+            "expected": "0f14120d",
+            "prompt": "T:N01P01N01>"
+          },
+          {
+            "actual": "00000000",
+            "expected": "1610170e",
+            "prompt": "T:P19P14P12>"
+          },
+          {
+            "actual": "00000000",
+            "expected": "0d161415",
+            "prompt": "T:N11N15N11>"
+          },
+          {
+            "actual": "00000000",
+            "expected": "0d161415",
+            "prompt": "T:N17N12N18>"
+          },
+          {
+            "actual": "00000000",
+            "expected": "1610170e",
+            "prompt": "T:P16P14P22>"
+          },
+          {
+            "actual": "00000000",
+            "expected": "0d161415",
+            "prompt": "T:N14N17N24>"
+          },
+          {
+            "actual": "00000000",
+            "expected": "180e1718",
+            "prompt": "T:P43N07N21>"
+          },
+          {
+            "actual": "00000000",
+            "expected": "180e1718",
+            "prompt": "T:P27P15N41>"
+          }
+        ],
+        "loss": null,
+        "teacher_forced_accuracy": null
+      }
+    }
+  },
+  "profile": "hardwired64"
+}

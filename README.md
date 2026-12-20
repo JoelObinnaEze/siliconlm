@@ -25,6 +25,10 @@ split and matched its integer reference on all 80 board requests. The
 same weights also passed with independent four-bit key and value storage.
 [V3 results and reproduction commands](results/v3/README.md)
 
+The separate **telemetry triage** checkpoint labels four-sample trends
+and scored 191/192 on both its held-out and higher-range suites on the FPGA.
+[Telemetry example and scores](results/v3/README.md#telemetry-triage-checkpoint)
+
 ![The real board returns SCAN and HOLD after programming separate trained bitstreams](results/v2/respecialization.gif)
 
 [V2 release bundles](https://github.com/JoelObinnaEze/siliconlm/releases/tag/v2.0.0)
