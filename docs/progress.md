@@ -2,14 +2,14 @@
 
 ## V3 implementation
 
-The [V3 specification](../creation-v3.md) keeps the diagnostic corpus and
-UART protocol and extends the fully specialized model to D64. See the
+V3 keeps the diagnostic corpus and UART protocol and extends the fully
+specialized model to D64. See the
 [V3 results and commands](../results/v3/README.md) for the new hardware,
 quantization and prefill comparisons.
 
 ## V2 implementation order
 
-The [v2 specification](../creation-v2.md) extends the published v1 results.
+V2 extends the published v1 results.
 First reproduce v1 and qualify a complete 512-sign pipeline in simulation
 and on the Tang Nano 20K. Then measure optimization and remaining parameter
 storage, train a second task and checkpoint, run the matched board matrix,
@@ -51,7 +51,7 @@ their own tool or instrument evidence.
   image doubled end-to-end throughput on P8/G4 at the same core
   cycle count. It has separate route and raw evidence.
 
-### Closeout audit against `creation-v2.md`
+### V2 closeout audit
 
 | Spec sections | Evidence and remaining scope |
 |---|---|
@@ -76,8 +76,6 @@ their own tool or instrument evidence.
 | G6 External baseline | PASS | External controller passed simulated bus timing and refresh checks, physical readback CRC, 32 micro-kernel vectors and 34 full-model workloads. |
 | G7 Evaluation | PASS | The matched model and workload matrix passed 1,700 measured board requests across five variants. CSV/JSON records, route reports, failures, quality outcomes and respecialization evidence are retained. |
 | G8 Stretch | NOT RUN | Optional. |
-
-The source specification is retained verbatim as `creation.md`.
 
 ## Reproducible checks
 

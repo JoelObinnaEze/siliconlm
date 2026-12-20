@@ -1,6 +1,8 @@
 # Integer arithmetic v1
 
-The normative equations are in [creation.md §5](../creation.md#5-exact-fixed-point-arithmetic-contract).
+The [integer reference](../src/siliconlm/integer_ref.py) defines the
+public arithmetic contract. See [verification](verification.md) for
+the checks against the RTL.
 Activations use signed Q4, norm gains signed Q8, scale factors unsigned Q16.
 Signed division rounds to nearest with half ties away from zero. Saturate only at
 the specified INT8 boundaries. The output head compares full raw signed
