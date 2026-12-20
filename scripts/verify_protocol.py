@@ -1,4 +1,5 @@
 import argparse
+import json
 import struct
 from pathlib import Path
 
@@ -17,6 +18,10 @@ def build_transport(cwd):
     binary = cwd / "obj_protocol" / "Vsim_protocol_top"
     rtl = [name for name in sources("rtl/compute", "rtl/memory", "rtl/model", "rtl/control", "rtl/io")
            if not name.endswith("/storage_probe.sv")]
+    manifest = json.loads((cwd / "model_manifest.json").read_bytes())
+    if "systolic_prefill" in manifest:
+        rtl.extend(str(ROOT / "rtl/experiment" / f"{name}.sv")
+                   for name in ("projection_bench", "projection_compare"))
     run(["verilator", "--cc", "--exe", "--build", "--assert", "-j", "4",
          "--top-module", "sim_protocol_top", "--Mdir", str(binary.parent),
          f"-I{ROOT / 'rtl/common'}", f"-I{ROOT / 'rtl/io'}", f"-I{cwd}", *rtl,
@@ -56,7 +61,7 @@ def test_protocol(binary, manifest, tensors, profile):
         assert device.info() == info
 
         prompt = b"\0SL\xff"
-        engine = IntegerModel(profile, tensors)
+        engine = IntegerModel.from_manifest(manifest, tensors)
         expected = engine.generate(prompt, 3)
         response = device.generate(prompt, 3, info)
         assert response["output_hex"] == expected.hex()
@@ -104,7 +109,7 @@ def test_external(cwd, binary, manifest, tensors, profile):
         before = transport.bus_stats()
         assert before[2] == len(packed) // 16 and before[3] > 0
         prompt = b"\0SL\xff"
-        expected = IntegerModel(profile, tensors).generate(prompt, 3)
+        expected = IntegerModel.from_manifest(manifest, tensors).generate(prompt, 3)
         response = device.generate(prompt, 3, info)
         assert response["output_hex"] == expected.hex()
         after = transport.bus_stats()

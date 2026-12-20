@@ -1,0 +1,22 @@
+{
+  "ALU": 1331,
+  "DFF": 11,
+  "DFFE": 355,
+  "DFFR": 1,
+  "DFFRE": 506,
+  "DFFSE": 1,
+  "GND": 1,
+  "IBUF": 3,
+  "LUT1": 152,
+  "LUT2": 184,
+  "LUT3": 944,
+  "LUT4": 1109,
+  "MULT18X18": 2,
+  "MULT9X9": 1,
+  "MUX2_LUT5": 307,
+  "MUX2_LUT6": 13,
+  "OBUF": 2,
+  "RAM16SDP4": 192,
+  "SDPX9B": 16,
+  "VCC": 1
+}

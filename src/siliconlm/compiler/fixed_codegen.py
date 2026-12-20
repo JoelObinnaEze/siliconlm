@@ -1,10 +1,43 @@
-FIXED_STRATEGIES = ("direct", "shared", "partition", "tiled")
+from .constant_codegen import boolean_selectors
+
+
+FIXED_STRATEGIES = ("direct", "shared", "partition", "tiled", "tiled2")
 FIXED_TILE_LANES = 4
 
 
-def tiled_tile(rows):
+def compact_tile(rows, max_columns, *, width=8, name="fixed_tile"):
+    """Two-lane arithmetic with Boolean enables for the precomputed sums."""
+    if not rows:
+        return "\n".join([f"module {name}(input wire [{2*width-1}:0] x, input wire [15:0] row,",
+                          "    input wire [7:0] part, output wire hit, output wire signed [31:0] sum);",
+                          "    assign hit = 0; assign sum = 0;", "endmodule", ""])
+    row_bits = max(1, max(rows).bit_length())
+    part_bits = (max_columns // 2 - 1).bit_length()
+    lines = [f"module {name}(input wire [{2*width-1}:0] x, input wire [15:0] row,",
+             "    input wire [7:0] part, output wire hit, output wire signed [31:0] sum);",
+             f"    wire [{row_bits+part_bits-1}:0] address = "
+             f"{{row[{row_bits-1}:0], part[{part_bits-1}:0]}};",
+             f"    wire signed [{width+1}:0] a = {width+2}'($signed(x[0+:{width}]));",
+             f"    wire signed [{width+1}:0] b = {width+2}'($signed(x[{width}+:{width}]));",
+             f"    wire signed [{width+1}:0] plus = a + b, minus = a - b;"]
+    words = [0] * ((max(rows) + 1) << part_bits)
+    for row, signs in rows.items():
+        for part in range(0, len(signs), 2):
+            words[(row << part_bits) | (part // 2)] = 1 << (2 * int(signs[part]) + int(signs[part+1]))
+    selected = boolean_selectors(words, 4, "address", name, lines)
+    lines += [f"    wire [3:0] enable_sum = {{{', '.join(selected)}}};",
+              "    assign hit = |enable_sum;",
+              f"    wire signed [{width+1}:0] negative_plus = -plus, negative_minus = -minus;",
+              f"    wire signed [{width+1}:0] selected_sum = (enable_sum[3] ? plus : '0) |",
+              "        (enable_sum[2] ? minus : '0) | (enable_sum[1] ? negative_minus : '0) |",
+              "        (enable_sum[0] ? negative_plus : '0);",
+              "    assign sum = 32'(selected_sum);"]
+    return "\n".join(lines + ["endmodule", ""])
+
+
+def tiled_tile(rows, *, width=8):
     """Time multiplex computed four-lane signed sums. The selector never produces signs."""
-    lines = ["module fixed_tile(input wire [31:0] x, input wire [15:0] row,",
+    lines = [f"module fixed_tile(input wire [{4*width-1}:0] x, input wire [15:0] row,",
              "    input wire [7:0] part, output reg hit, output reg signed [31:0] sum);"]
     grouped = {}
     for row, signs in sorted(rows.items()):
@@ -13,7 +46,7 @@ def tiled_tile(rows):
             pattern = tuple(bool(sign) for sign in signs_slice)
             grouped.setdefault(pattern, []).append((row << 8) | part)
     patterns = dict(enumerate(sorted(grouped)))
-    roots = _optimized_roots(patterns, lines, "shared")
+    roots = _optimized_roots(patterns, lines, "shared", width=width)
     lines += ["    always @* begin", "        hit = 1'b1;", "        case ({row, part})"]
     for index, pattern in patterns.items():
         choices = grouped[pattern]
@@ -24,7 +57,7 @@ def tiled_tile(rows):
                                "        endcase", "    end", "endmodule", ""])
 
 
-def _optimized_roots(rows, lines, strategy):
+def _optimized_roots(rows, lines, strategy, *, width=8):
     cache = {}
 
     def shared(start, signs):
@@ -32,17 +65,17 @@ def _optimized_roots(rows, lines, strategy):
         pattern = tuple(bool(sign) != negative for sign in signs)
         key = (start, pattern)
         if key not in cache:
-            width = 8 + len(pattern).bit_length()
+            bits = width + len(pattern).bit_length()
             if len(pattern) == 1:
-                expression = f"{width}'($signed(x[{8*start}+:8]))"
+                expression = f"{bits}'($signed(x[{width*start}+:{width}]))"
             else:
                 middle = len(pattern) // 2
                 left, _ = shared(start, pattern[:middle])
                 right, negate_right = shared(start + middle, pattern[middle:])
                 operator = "-" if negate_right else "+"
-                expression = f"{width}'({left}) {operator} {width}'({right})"
+                expression = f"{bits}'({left}) {operator} {bits}'({right})"
             node = f"shared_{len(cache)}"
-            lines.append(f"    wire signed [{width-1}:0] {node} = {expression};")
+            lines.append(f"    wire signed [{bits-1}:0] {node} = {expression};")
             cache[key] = node
         return cache[key], negative
 

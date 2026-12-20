@@ -40,9 +40,20 @@ module inference_core #(
 );
     localparam integer PW = $clog2(C);
     localparam integer SW = $clog2(WATCHDOG+1);
+`ifdef MODEL_SYSTOLIC_PREFILL
+    typedef enum logic [3:0] {IDLE, LOAD, START, RUN, OUTPUT_BYTE, RESULT, PREP_START, PREP_RUN, PREP_DRAIN} state_t;
+`else
     typedef enum logic [2:0] {IDLE, LOAD, START, RUN, OUTPUT_BYTE, RESULT} state_t;
+`endif
     state_t state;
     logic [PW-1:0] p_len, g_len, loaded, position, generated;
+`ifdef MODEL_SYSTOLIC_PREFILL
+    wire use_batch = p_len >= PW'(`MODEL_SYSTOLIC_PREFILL);
+    wire prep_ready;
+    wire prepping = state == PREP_START || state == PREP_RUN || state == PREP_DRAIN;
+`else
+    wire prepping = 0;
+`endif
     logic [7:0] prompt [0:C-1];
     logic [7:0] generated_byte;
     logic invalid_prompt;
@@ -53,9 +64,9 @@ module inference_core #(
     logic [SW-1:0] rom_reads, fixed_rows;
     logic [PW:0] steps, projections;
     wire accept = request_valid && request_ready;
-    wire active = state == LOAD || state == START || state == RUN || state == OUTPUT_BYTE;
+    wire active = state == LOAD || state == START || state == RUN || state == OUTPUT_BYTE || prepping;
     wire expired = active && watchdog_count == SW'(WATCHDOG);
-    wire core_tick = state == LOAD || state == START || state == RUN;
+    wire core_tick = state == LOAD || state == START || state == RUN || prepping;
     wire emits = position >= p_len - 1'b1;
     wire [7:0] token_in = position < p_len ? prompt[position] : generated_byte;
     wire [7:0] token_out;
@@ -150,13 +161,21 @@ module inference_core #(
     end
     token_step #(.BACKEND(BACKEND)) token_engine (
         .clk(clk), .rst(rst || expired),
-        .start(state == START), .token_id(token_in), .position(position), .emit_logits(emits),
+        .start(state == START
+`ifdef MODEL_SYSTOLIC_PREFILL
+            || state == PREP_START
+`endif
+        ), .token_id(token_in), .position(position), .emit_logits(emits),
         .busy(token_busy), .done(token_done), .next_token(token_out),
         .sign_request(sign_request), .sign_ready(sign_ready), .sign_address(sign_address),
         .sign_valid(sign_valid), .sign_accept(sign_accept), .sign_data(sign_data), .fixed_row(fixed_row),
         .fixed_terms(fixed_terms), .parameter_issues(parameter_issues), .read_kv(read_kv), .write_kv(write_kv),
         .compute_active(compute_active), .memory_wait(memory_wait), .activation_access(activation_access),
         .head_active(head_active)
+`ifdef MODEL_SYSTOLIC_PREFILL
+        , .prepare(state == PREP_START || state == PREP_RUN),
+        .use_prepared(use_batch && !prepping && position < p_len), .prep_count(5'(p_len)), .prep_ready(prep_ready)
+`endif
     );
 
     always_ff @(posedge clk) begin
@@ -206,10 +225,30 @@ module inference_core #(
                             if (invalid_prompt || invalid_token) begin
                                 error_code <= 8'd7;
                                 state <= RESULT;
-                            end else state <= START;
+                            end else begin
+`ifdef MODEL_SYSTOLIC_PREFILL
+                                state <= use_batch ? PREP_START : START;
+`else
+                                state <= START;
+`endif
+                            end
                         end
                     end
                     START: if (!token_busy) state <= RUN;
+`ifdef MODEL_SYSTOLIC_PREFILL
+                    PREP_START: if (!token_busy) state <= PREP_RUN;
+                    PREP_RUN: if (token_done) begin
+                        if (position + 1'b1 == p_len) state <= PREP_DRAIN;
+                        else begin
+                            position <= position + 1'b1;
+                            state <= PREP_START;
+                        end
+                    end
+                    PREP_DRAIN: if (prep_ready) begin
+                        position <= 0;
+                        state <= START;
+                    end
+`endif
                     RUN: if (token_done) begin
                         steps <= steps + 1'b1;
                         if (emits) begin

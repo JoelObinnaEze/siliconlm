@@ -30,6 +30,9 @@ module token_step #(
     output wire [1:0] parameter_issues,
     output wire read_kv, write_kv, compute_active, memory_wait,
     output wire activation_access, head_active
+`ifdef MODEL_SYSTOLIC_PREFILL
+    , input wire prepare, use_prepared, input wire [4:0] prep_count, output wire prep_ready
+`endif
 );
     `include "numerics.svh"
     localparam integer DW = $clog2(D);
@@ -53,7 +56,7 @@ module token_step #(
         NORM_SUM, NORM_SQRT, NORM_ROOT_WAIT, NORM_GAIN, NORM_PRODUCT, NORM_DIV, NORM_DIV_WAIT,
         LINEAR_ROW, LINEAR_ROUTE, LINEAR_READ, LINEAR_ACCUM, LINEAR_SCALE, LINEAR_WRITE,
         ATTENTION_START, ATTENTION_WAIT,
-        HEAD_READ, HEAD_ACCUM, HEAD_COMPARE, FINISH
+        HEAD_READ, HEAD_ACCUM, HEAD_COMPARE, FINISH, FACTOR_WAIT, RESTORE_READ, RESTORE_WRITE
     } state_t;
     typedef enum logic [2:0] {Q, K, V, O, UP, DOWN} matrix_t;
     typedef enum logic [1:0] {PRE_ATTN, PRE_FFN, FINAL_NORM} norm_t;
@@ -112,7 +115,12 @@ module token_step #(
     wire fixed_hit;
 `ifdef MODEL_FIXED_TILED
     logic [7:0] fixed_part;
-    wire fixed_last_part = fixed_part == (matrix == DOWN ? 8'(F/4-1) : 8'(D/4-1));
+`ifdef MODEL_FIXED_TILE_LANES
+    localparam integer TILE_LANES = `MODEL_FIXED_TILE_LANES;
+`else
+    localparam integer TILE_LANES = 4;
+`endif
+    wire fixed_last_part = fixed_part == (matrix == DOWN ? 8'(F/TILE_LANES-1) : 8'(D/TILE_LANES-1));
 `else
     wire fixed_last_part = 1'b1;
 `endif
@@ -127,30 +135,94 @@ module token_step #(
     wire cache_write = state == LINEAR_WRITE && (matrix == K || matrix == V);
     wire [KW-1:0] cache_address = (KW'(layer) << VW) |
         (cache_write ? KW'({pos, row[DW-1:0]}) : KW'({attn_pos, attn_channel}));
+`ifdef SIM_TRACE
+    integer trace_fd = 0;
+`endif
+    wire factor_enabled, factor_valid, factor_accumulating, factor_scale_issue;
+    wire signed [7:0] factor_y;
+    wire prep_input, prep_first, prep_output, prep_compute;
+    wire [7:0] prep_terms;
+`ifdef MODEL_SYSTOLIC_PREFILL
+    wire prep_accept;
+    wire [3:0] prep_token;
+    wire [5:0] prep_channel;
+    wire signed [7:0] prep_q;
+    wire signed [31:0] prep_acc;
+    wire signed [23:0] prep_scaled;
+    (* ram_style = "block" *) logic signed [7:0] saved_x [0:C*D-1];
+    (* ram_style = "block" *) logic signed [7:0] saved_z [0:C*D-1];
+    (* ram_style = "block" *) logic signed [7:0] saved_q [0:C*D-1];
+    logic signed [7:0] restored_x, restored_z, restored_q;
+    assign prep_input = prepare && norm_phase == PRE_ATTN && state == NORM_DIV_WAIT && math_done;
+    assign prep_ready = prep_output && 5'(prep_token)+1'b1 == prep_count && prep_channel == 63;
+    assign prep_terms = prep_first ? 8'(D) : prep_output ? 8'(`MODEL_PREFILL_RANK) : 8'd0;
+    projection_compare #(.SYSTOLIC(1), .RANK(`MODEL_PREFILL_RANK)) prefill (
+        .clk(clk), .rst(rst), .tokens(prep_count), .in_data(norm_value), .in_valid(prep_input),
+        .in_ready(prep_accept), .out_token(prep_token), .out_channel(prep_channel), .out_acc(prep_acc),
+        .out_data(prep_q), .out_valid(prep_output), .out_ready(1'b1), .compute_cycle(prep_compute),
+        .clear_cycle(), .intermediate_cycle(), .first_valid(prep_first), .scaled_input(prep_scaled)
+    );
+    always_ff @(posedge clk) begin
+        if (prepare && state == EMBED_WRITE) saved_x[{pos, channel}] <= embed_value;
+        if (prep_input) saved_z[{pos, channel}] <= norm_value;
+        if (prep_output) saved_q[{prep_token, prep_channel}] <= prep_q;
+        if (state == RESTORE_READ) begin
+            restored_x <= saved_x[{pos, channel}];
+            restored_z <= saved_z[{pos, channel}];
+            restored_q <= saved_q[{pos, channel}];
+        end
+    end
+`ifndef SYNTHESIS
+    always @(posedge clk) if (!rst && prep_input) assert (prep_accept);
+`endif
+`else
+    assign prep_input = 0, prep_first = 0, prep_output = 0, prep_compute = 0, prep_terms = 0;
+`endif
+`ifdef MODEL_FACTORS
+    wire [FW-1:0] factor_index;
+    factor_projection #(.D(D), .F(F)) factors (
+        .clk(clk), .rst(rst), .matrix(matrix),
+        .start(state == LINEAR_ROW && factor_enabled && row == 0),
+        .ready(state == FACTOR_WAIT), .input_index(factor_index),
+        .input_value(matrix == DOWN ? h[factor_index] : z[factor_index[DW-1:0]]),
+        .enabled(factor_enabled), .valid(factor_valid), .accumulating(factor_accumulating),
+        .scale_issue(factor_scale_issue), .y(factor_y)
+`ifdef SIM_TRACE
+        , .trace_fd(trace_fd), .trace_position(int'(pos)), .trace_layer(int'(layer))
+`endif
+    );
+`else
+    assign factor_enabled = 0, factor_valid = 0, factor_accumulating = 0, factor_scale_issue = 0;
+    assign factor_y = 0;
+`endif
 
     assign busy = state != IDLE;
     assign done = state == FINISH;
     assign sign_request = BACKEND != 3 && state == LINEAR_READ;
     assign sign_accept = BACKEND != 3 && state == LINEAR_ACCUM && last_group;
     assign sign_address = mapped_base + SAW'(word_index);
-    assign fixed_row = fixed_issue && fixed_last_part;
+    assign fixed_row = (fixed_issue && fixed_last_part) || (state == FACTOR_WAIT && factor_valid) || prep_output;
 `ifdef MODEL_FIXED_TILED
-    assign fixed_terms = fixed_issue ? 8'd4 : 8'd0;
+    assign fixed_terms = fixed_issue ? 8'(TILE_LANES) : factor_accumulating ? 8'd2 : prep_terms;
 `else
     assign fixed_terms = fixed_issue ? (matrix == DOWN ? 8'(F) : 8'(D)) : 8'd0;
 `endif
     assign parameter_issues = state == EMBED_READ ? 2'd2 :
-        (state == NORM_GAIN || state == LINEAR_ROW || state == HEAD_READ) ? 2'd1 : 2'd0;
+        (state == NORM_GAIN || (state == LINEAR_ROW && !factor_enabled) ||
+         state == HEAD_READ || factor_scale_issue || prep_input || prep_output) ? 2'd1 : 2'd0;
     assign read_kv = attn_read;
     assign write_kv = cache_write;
     assign head_active = state >= HEAD_READ && state <= HEAD_COMPARE;
     assign memory_wait = (state == LINEAR_READ && !sign_ready) || (state == LINEAR_ACCUM && !sign_valid);
     assign activation_access = state == EMBED_WRITE || state == NORM_SUM || state == NORM_PRODUCT ||
         (state == NORM_DIV_WAIT && math_done) || fixed_issue || (state == LINEAR_ACCUM && sign_valid) ||
-        state == LINEAR_WRITE || (state == ATTENTION_WAIT && (attn_read || attn_valid)) || state == HEAD_ACCUM;
+        state == LINEAR_WRITE || factor_accumulating || factor_scale_issue || prep_compute ||
+        state == RESTORE_READ || state == RESTORE_WRITE ||
+        (state == ATTENTION_WAIT && (attn_read || attn_valid)) || state == HEAD_ACCUM;
     assign compute_active = (state >= NORM_SUM && state <= NORM_DIV_WAIT && state != NORM_GAIN) ||
         fixed_issue || (state == LINEAR_ACCUM && sign_valid) || state == LINEAR_SCALE ||
-        state == ATTENTION_WAIT || state == HEAD_ACCUM || state == HEAD_COMPARE;
+        state == ATTENTION_WAIT || state == HEAD_ACCUM || state == HEAD_COMPARE || state == FACTOR_WAIT ||
+        prep_compute;
 
 `ifdef MODEL_PARAMETER_LOGIC
     learned_constants constants (
@@ -159,7 +231,7 @@ module token_step #(
         .embedding_address(embed_address[EW-1:EW-EAW]), .embedding_data(embed_word),
         .position_enable(state == EMBED_READ), .position_address({pos, channel}), .position_data(pos_data),
         .norm_enable(state == NORM_GAIN), .norm_address(gain_address), .norm_data(gain_data),
-        .scales_enable(state == LINEAR_ROW), .scales_address(scale_row), .scales_data(scale_data)
+        .scales_enable(state == LINEAR_ROW && !factor_enabled), .scales_address(scale_row), .scales_data(scale_data)
     );
 `else
     model_rom #(.DEPTH(`MODEL_VOCAB*D/DENSE_LANES), .WIDTH(8*DENSE_LANES), .FILE("embedding.mem")) embedding (
@@ -189,9 +261,9 @@ module token_step #(
     end
     if (BACKEND == 2 || BACKEND == 3) begin : g_fixed
 `ifdef MODEL_FIXED_TILED
-        wire [31:0] fixed_input;
-        for (genvar i = 0; i < 4; i = i+1) begin : g_part_input
-            wire [FW-1:0] index = (FW'(fixed_part) << 2) | FW'(i);
+        wire [8*TILE_LANES-1:0] fixed_input;
+        for (genvar i = 0; i < TILE_LANES; i = i+1) begin : g_part_input
+            wire [FW-1:0] index = (FW'(fixed_part) << $clog2(TILE_LANES)) | FW'(i);
             assign fixed_input[8*i+:8] = matrix == DOWN ? h[index] : z[index[DW-1:0]];
         end
         fixed_tile tile (.x(fixed_input), .row(16'(scale_row)), .part(fixed_part), .hit(fixed_hit), .sum(fixed_sum));
@@ -227,12 +299,15 @@ module token_step #(
         .sqrt_op(state == NORM_SQRT), .numerator(state == NORM_SQRT ? $signed(radicand) :
             $signed({{4{norm_product[23]}}, norm_product, 4'b0})), .denominator(norm_root),
         .busy(math_busy), .done(math_done), .result(math_result));
-    kv_cache #(.DEPTH(L*C*D), .LANES(DENSE_LANES)) cache (.clk(clk), .rst(rst), .read(attn_read), .write(cache_write),
+    kv_cache #(.DEPTH(L*C*D), .LANES(DENSE_LANES)
+`ifdef MODEL_KV_KEY_BITS
+        , .KEY_BITS(`MODEL_KV_KEY_BITS), .VALUE_BITS(`MODEL_KV_VALUE_BITS)
+`endif
+    ) cache (.clk(clk), .rst(rst), .read(attn_read), .write(cache_write),
         .address(cache_address), .value_bank(cache_write ? matrix == V : attn_value),
         .data_in(y), .data_out(cache_data), .response_valid(cache_valid));
 
 `ifdef SIM_TRACE
-    integer trace_fd = 0;
     integer cycle_fd = 0;
     string trace_path;
     string cycle_path;
@@ -253,7 +328,8 @@ module token_step #(
         end else begin
             if (state >= EMBED_READ && state <= EMBED_WRITE) stage_ticks[0] <= stage_ticks[0] + 1;
             if (state >= NORM_SUM && state <= NORM_DIV_WAIT) stage_ticks[1] <= stage_ticks[1] + 1;
-            if (state >= LINEAR_ROW && state <= LINEAR_WRITE) stage_ticks[2] <= stage_ticks[2] + 1;
+            if ((state >= LINEAR_ROW && state <= LINEAR_WRITE) || state == FACTOR_WAIT)
+                stage_ticks[2] <= stage_ticks[2] + 1;
             if (state >= ATTENTION_START && state <= ATTENTION_WAIT) stage_ticks[3] <= stage_ticks[3] + 1;
             if (state >= HEAD_READ && state <= HEAD_COMPARE) stage_ticks[4] <= stage_ticks[4] + 1;
         end
@@ -282,8 +358,28 @@ module token_step #(
                 scale_row <= 0;
                 sign_base <= 0;
                 norm_phase <= PRE_ATTN;
-                state <= EMBED_READ;
+                state <=
+`ifdef MODEL_SYSTOLIC_PREFILL
+                    use_prepared ? RESTORE_READ :
+`endif
+                    EMBED_READ;
             end
+`ifdef MODEL_SYSTOLIC_PREFILL
+            RESTORE_READ: state <= RESTORE_WRITE;
+            RESTORE_WRITE: begin
+                x[channel] <= restored_x;
+                z[channel] <= restored_z;
+                q[channel] <= restored_q;
+                channel <= channel + 1'b1;
+                if (&channel) begin
+                    matrix <= K;
+                    row <= 0;
+                    scale_row <= SW'(D);
+                    sign_base <= SAW'(D*D/8);
+                    state <= LINEAR_ROW;
+                end else state <= RESTORE_READ;
+            end
+`endif
             EMBED_READ: state <= EMBED_WRITE;
             EMBED_WRITE: begin
                 x[channel] <= embed_value;
@@ -318,7 +414,11 @@ module token_step #(
                         winner <= 0;
                         best <= -32'sd2147483648;
                         state <= HEAD_READ;
-                    end else begin
+                    end
+`ifdef MODEL_SYSTOLIC_PREFILL
+                    else if (prepare && norm_phase == PRE_ATTN) state <= FINISH;
+`endif
+                    else begin
                         matrix <= norm_phase == PRE_ATTN ? Q : UP;
                         state <= LINEAR_ROW;
                     end
@@ -331,7 +431,11 @@ module token_step #(
 `ifdef MODEL_FIXED_TILED
                 fixed_part <= 0;
 `endif
-                state <= LINEAR_ROUTE;
+                state <= factor_enabled ? FACTOR_WAIT : LINEAR_ROUTE;
+            end
+            FACTOR_WAIT: if (factor_valid) begin
+                y <= factor_y;
+                state <= LINEAR_WRITE;
             end
             LINEAR_ROUTE: if (fixed_hit) begin
 `ifdef MODEL_FIXED_TILED
@@ -430,7 +534,21 @@ module token_step #(
 
 `ifdef SIM_TRACE
     always @(posedge clk) if (!rst && trace_fd != 0) begin
-        if (state == IDLE && start && position == 0) $fdisplay(trace_fd, "request");
+        if (state == IDLE && start && position == 0
+`ifdef MODEL_SYSTOLIC_PREFILL
+            && !use_prepared
+`endif
+        ) $fdisplay(trace_fd, "request");
+`ifdef MODEL_SYSTOLIC_PREFILL
+        if (prep_input)
+            $fdisplay(trace_fd, "%0d 0 factor_0_pre %0d %0d", pos, channel, $signed(prep_scaled));
+        if (prep_first)
+            $fdisplay(trace_fd, "%0d 0 factor_0_first %0d %0d", prep_token, prep_channel, $signed(prep_acc));
+        if (prep_output) begin
+            $fdisplay(trace_fd, "%0d 0 factor_0_second %0d %0d", prep_token, prep_channel, $signed(prep_acc));
+            $fdisplay(trace_fd, "%0d 0 q %0d %0d", prep_token, prep_channel, $signed(prep_q));
+        end
+`endif
         if (state == EMBED_WRITE) $fdisplay(trace_fd, "%0d -1 embedding %0d %0d", pos,
             channel, $signed(embed_value));
         if (state == NORM_DIV_WAIT && math_done) case (norm_phase)

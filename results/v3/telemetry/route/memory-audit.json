@@ -1,0 +1,142 @@
+{
+  "all_memories": {
+    "controller.core.prompt": {
+      "size": 16,
+      "width": 8
+    },
+    "controller.core.token_engine.attn.exponential.contents": {
+      "size": 129,
+      "width": 13
+    },
+    "controller.core.token_engine.attn.scores": {
+      "size": 16,
+      "width": 14
+    },
+    "controller.core.token_engine.attn.weights": {
+      "size": 16,
+      "width": 13
+    },
+    "controller.core.token_engine.cache.g_key_bank[0].keys": {
+      "size": 1024,
+      "width": 8
+    },
+    "controller.core.token_engine.cache.values": {
+      "size": 1024,
+      "width": 8
+    },
+    "controller.core.token_engine.h": {
+      "size": 128,
+      "width": 8
+    },
+    "controller.core.token_engine.q": {
+      "size": 64,
+      "width": 8
+    },
+    "controller.core.token_engine.x": {
+      "size": 64,
+      "width": 8
+    },
+    "controller.core.token_engine.z": {
+      "size": 64,
+      "width": 8
+    },
+    "controller.receiver.payload": {
+      "size": 20,
+      "width": 8
+    }
+  },
+  "initialized_memories": {
+    "controller.core.token_engine.attn.exponential.contents": "algorithmic exp_lut.mem"
+  },
+  "learned_memories": {},
+  "physical_memory_cells": {
+    "controller.core.prompt.0.0": "RAM16SDP4",
+    "controller.core.prompt.0.1": "RAM16SDP4",
+    "controller.core.token_engine.attn.scores.0.0": "RAM16SDP4",
+    "controller.core.token_engine.attn.scores.0.1": "RAM16SDP4",
+    "controller.core.token_engine.attn.scores.0.2": "RAM16SDP4",
+    "controller.core.token_engine.attn.scores.0.3": "RAM16SDP4",
+    "controller.core.token_engine.attn.weights.0.0": "RAM16SDP4",
+    "controller.core.token_engine.attn.weights.0.1": "RAM16SDP4",
+    "controller.core.token_engine.attn.weights.0.2": "RAM16SDP4",
+    "controller.core.token_engine.attn.weights.0.3": "RAM16SDP4",
+    "controller.core.token_engine.cache.g_key_bank[0].keys.0.0": "SPX9",
+    "controller.core.token_engine.cache.values.0.0": "SPX9",
+    "controller.core.token_engine.h.0.0": "RAM16SDP4",
+    "controller.core.token_engine.h.0.1": "RAM16SDP4",
+    "controller.core.token_engine.h.0.10": "RAM16SDP4",
+    "controller.core.token_engine.h.0.11": "RAM16SDP4",
+    "controller.core.token_engine.h.0.12": "RAM16SDP4",
+    "controller.core.token_engine.h.0.13": "RAM16SDP4",
+    "controller.core.token_engine.h.0.14": "RAM16SDP4",
+    "controller.core.token_engine.h.0.15": "RAM16SDP4",
+    "controller.core.token_engine.h.0.2": "RAM16SDP4",
+    "controller.core.token_engine.h.0.3": "RAM16SDP4",
+    "controller.core.token_engine.h.0.4": "RAM16SDP4",
+    "controller.core.token_engine.h.0.5": "RAM16SDP4",
+    "controller.core.token_engine.h.0.6": "RAM16SDP4",
+    "controller.core.token_engine.h.0.7": "RAM16SDP4",
+    "controller.core.token_engine.h.0.8": "RAM16SDP4",
+    "controller.core.token_engine.h.0.9": "RAM16SDP4",
+    "controller.core.token_engine.h.1.0": "RAM16SDP4",
+    "controller.core.token_engine.h.1.1": "RAM16SDP4",
+    "controller.core.token_engine.h.1.10": "RAM16SDP4",
+    "controller.core.token_engine.h.1.11": "RAM16SDP4",
+    "controller.core.token_engine.h.1.12": "RAM16SDP4",
+    "controller.core.token_engine.h.1.13": "RAM16SDP4",
+    "controller.core.token_engine.h.1.14": "RAM16SDP4",
+    "controller.core.token_engine.h.1.15": "RAM16SDP4",
+    "controller.core.token_engine.h.1.2": "RAM16SDP4",
+    "controller.core.token_engine.h.1.3": "RAM16SDP4",
+    "controller.core.token_engine.h.1.4": "RAM16SDP4",
+    "controller.core.token_engine.h.1.5": "RAM16SDP4",
+    "controller.core.token_engine.h.1.6": "RAM16SDP4",
+    "controller.core.token_engine.h.1.7": "RAM16SDP4",
+    "controller.core.token_engine.h.1.8": "RAM16SDP4",
+    "controller.core.token_engine.h.1.9": "RAM16SDP4",
+    "controller.core.token_engine.q.0.0": "RAM16SDP4",
+    "controller.core.token_engine.q.0.1": "RAM16SDP4",
+    "controller.core.token_engine.q.0.2": "RAM16SDP4",
+    "controller.core.token_engine.q.0.3": "RAM16SDP4",
+    "controller.core.token_engine.q.0.4": "RAM16SDP4",
+    "controller.core.token_engine.q.0.5": "RAM16SDP4",
+    "controller.core.token_engine.q.0.6": "RAM16SDP4",
+    "controller.core.token_engine.q.0.7": "RAM16SDP4",
+    "controller.core.token_engine.x.0.0": "RAM16SDP4",
+    "controller.core.token_engine.x.0.1": "RAM16SDP4",
+    "controller.core.token_engine.x.0.2": "RAM16SDP4",
+    "controller.core.token_engine.x.0.3": "RAM16SDP4",
+    "controller.core.token_engine.x.0.4": "RAM16SDP4",
+    "controller.core.token_engine.x.0.5": "RAM16SDP4",
+    "controller.core.token_engine.x.0.6": "RAM16SDP4",
+    "controller.core.token_engine.x.0.7": "RAM16SDP4",
+    "controller.core.token_engine.x.1.0": "RAM16SDP4",
+    "controller.core.token_engine.x.1.1": "RAM16SDP4",
+    "controller.core.token_engine.x.1.2": "RAM16SDP4",
+    "controller.core.token_engine.x.1.3": "RAM16SDP4",
+    "controller.core.token_engine.x.1.4": "RAM16SDP4",
+    "controller.core.token_engine.x.1.5": "RAM16SDP4",
+    "controller.core.token_engine.x.1.6": "RAM16SDP4",
+    "controller.core.token_engine.x.1.7": "RAM16SDP4",
+    "controller.core.token_engine.z.0.0": "RAM16SDP4",
+    "controller.core.token_engine.z.0.1": "RAM16SDP4",
+    "controller.core.token_engine.z.0.2": "RAM16SDP4",
+    "controller.core.token_engine.z.0.3": "RAM16SDP4",
+    "controller.core.token_engine.z.0.4": "RAM16SDP4",
+    "controller.core.token_engine.z.0.5": "RAM16SDP4",
+    "controller.core.token_engine.z.0.6": "RAM16SDP4",
+    "controller.core.token_engine.z.0.7": "RAM16SDP4",
+    "controller.core.token_engine.z.1.0": "RAM16SDP4",
+    "controller.core.token_engine.z.1.1": "RAM16SDP4",
+    "controller.core.token_engine.z.1.2": "RAM16SDP4",
+    "controller.core.token_engine.z.1.3": "RAM16SDP4",
+    "controller.core.token_engine.z.1.4": "RAM16SDP4",
+    "controller.core.token_engine.z.1.5": "RAM16SDP4",
+    "controller.core.token_engine.z.1.6": "RAM16SDP4",
+    "controller.core.token_engine.z.1.7": "RAM16SDP4",
+    "controller.receiver.payload.0.0": "RAM16SDP4",
+    "controller.receiver.payload.0.1": "RAM16SDP4",
+    "controller.receiver.payload.0.2": "RAM16SDP4",
+    "controller.receiver.payload.0.3": "RAM16SDP4"
+  }
+}

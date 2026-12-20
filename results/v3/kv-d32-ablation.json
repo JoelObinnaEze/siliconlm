@@ -1,0 +1,70 @@
+{
+  "K4V4": {
+    "extrapolation": {
+      "count": 40,
+      "exact": 40,
+      "failures": []
+    },
+    "test": {
+      "count": 40,
+      "exact": 40,
+      "failures": []
+    },
+    "validation": {
+      "count": 40,
+      "exact": 40,
+      "failures": []
+    }
+  },
+  "K4V8": {
+    "extrapolation": {
+      "count": 40,
+      "exact": 40,
+      "failures": []
+    },
+    "test": {
+      "count": 40,
+      "exact": 40,
+      "failures": []
+    },
+    "validation": {
+      "count": 40,
+      "exact": 40,
+      "failures": []
+    }
+  },
+  "K8V4": {
+    "extrapolation": {
+      "count": 40,
+      "exact": 40,
+      "failures": []
+    },
+    "test": {
+      "count": 40,
+      "exact": 40,
+      "failures": []
+    },
+    "validation": {
+      "count": 40,
+      "exact": 40,
+      "failures": []
+    }
+  },
+  "K8V8": {
+    "extrapolation": {
+      "count": 40,
+      "exact": 40,
+      "failures": []
+    },
+    "test": {
+      "count": 40,
+      "exact": 40,
+      "failures": []
+    },
+    "validation": {
+      "count": 40,
+      "exact": 40,
+      "failures": []
+    }
+  }
+}

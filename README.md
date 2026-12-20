@@ -1,23 +1,62 @@
 # SiliconLM
 
-[![SiliconLM verification](https://github.com/JoelObinnaEze/siliconlm/actions/workflows/ci.yml/badge.svg?branch=v2%2Fmodel-specialization)](https://github.com/JoelObinnaEze/siliconlm/actions/workflows/ci.yml?query=branch%3Av2%2Fmodel-specialization)
+[![SiliconLM verification](https://github.com/JoelObinnaEze/siliconlm/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/JoelObinnaEze/siliconlm/actions/workflows/ci.yml?query=branch%3Amain)
 
 **SiliconLM compiles trained transformer weights into model-specialized
-hardware arithmetic.** It validates the trade-offs on a physical Tang Nano
-20K FPGA and in three routed SKY130 ASIC projection kernels.
+SystemVerilog.** The generated circuit embeds the learned parameters and
+runs autoregressive inference on a Tang Nano 20K with zero learned-parameter
+memory reads. The project validates the design on the physical FPGA and
+compares three projection kernels through SKY130 place and route, DRC and LVS.
 
-- **Model changes the circuit.** Two bitstreams returned `SCAN` and `HOLD`
-  for the same `BUS:B4>` prompt. The complete D32 model uses 8,192 fixed
-  binary coefficients and zero runtime learned-parameter memory reads.
-- **Matched FPGA evidence.** All 4,770 measured requests matched the integer
-  reference across nine architectures and settings. The augmented D32
-  checkpoint scored 40/40 on the unchanged longer-address split on the board.
-- **Routed ASIC evidence.** Runtime-sign, direct-fixed, and shared-fixed
-  kernels passed DRC and LVS on the archived GDS. The shared kernel trades
-  standard-cell area for higher extracted Fmax and lower estimated power.
+[V3 release and downloads](https://github.com/JoelObinnaEze/siliconlm/releases/tag/v3.0.0)
+· [V3 engineering report](results/v3/README.md)
+· [SKY130 results](docs/asic.md)
 
-[Research report](docs/research_report.md) · [Specialization and evidence](docs/specialization.md)
-· [Matched FPGA results](docs/design_space.md) · [V2 gate audit](docs/progress.md#v2-implementation-order)
+## What V3 demonstrates
+
+| Result | Evidence |
+| --- | --- |
+| **Fit a width-64 transformer on the Tang Nano 20K.** | The fully specialized rank-8 binary design uses **11,717 of 20,736 packed LUT4 sites**, down from 13,631 for the matched unfactored control. The measured board clock is 27 MHz. |
+| **Verify the deployed model end to end.** | Diagnostic inference scored **40/40 on each frozen split** and matched the integer reference on all 80 board requests. Both four-bit KV cache and systolic prefill builds passed the same board checks. |
+| **Measure the cost of prefill acceleration.** | Systolic prefill reduced core first-token cycles by **4.0%** for a representative request, with unchanged decode cycles. The design uses 16,759 LUT4 sites and 23 block RAMs. |
+| **Respecialize the FPGA for another task.** | A telemetry checkpoint scored **191/192 on each of two synthetic trend suites** and matched the integer reference on all 384 board requests. |
+
+### Run the telemetry demo without an FPGA
+
+The board capture shows `RISE` for readings `20 25 33 38`. The host
+encodes their consecutive changes as `T:P05P08P05>`. You can replay the same
+compiled model in Verilator. [Recorded board run](results/v3/telemetry/demo.cast)
+· [Board evaluation and traffic counters](results/v3/telemetry/board.json)
+
+With the [repository toolchain set up](#try-the-trained-model-without-hardware),
+run these commands from the repository root.
+
+```bash
+mkdir -p build/telemetry-demo
+(
+  cd results/v3/release
+  sha256sum -c siliconlm-v3-telemetry.tar.gz.sha256
+)
+tar -xzf results/v3/release/siliconlm-v3-telemetry.tar.gz -C build/telemetry-demo
+make sim-transport MODEL_DIR=build/telemetry-demo/model
+prompt=$(PYTHONPATH=src .venv/bin/python -m siliconlm.telemetry 20 25 33 38)
+PYTHONPATH=src .venv/bin/python -m siliconlm.host \
+  --simulate build/telemetry-demo/model/obj_protocol/Vsim_protocol_top \
+  generate --prompt "$prompt" --count 4 --activity
+```
+
+The reported accuracy applies to the synthetic diagnostic and telemetry
+suites. [Evaluation design and limitations](results/v3/README.md#telemetry-triage-checkpoint)
+
+## V2 model specialization and ASIC results
+
+Two model-specialized bitstreams returned `SCAN` and `HOLD` for the same `BUS:B4>`
+prompt. Across nine FPGA architectures and settings, all 4,770 measured
+requests matched the integer reference. The three SKY130 projection
+kernels passed DRC and LVS on their routed layouts.
+
+[V2 research report](docs/research_report.md) · [Matched FPGA results](docs/design_space.md)
+· [V2 gate audit](docs/progress.md#v2-implementation-order)
 
 ![The real board returns SCAN and HOLD after programming separate trained bitstreams](results/v2/respecialization.gif)
 

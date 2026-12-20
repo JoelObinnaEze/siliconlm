@@ -47,7 +47,7 @@ def model_artifact(args):
     return source, json.loads((source / "model_manifest.json").read_bytes())
 
 
-def synthesize(cwd, top, rtl, clock_hz, parameters=(), parameter_storage=None):
+def synthesize(cwd, top, rtl, clock_hz, parameters=(), parameter_storage=None, strict_storage=False):
     config = " ".join(f"-G {name}={value}" for name, value in (("CLOCK_HZ", clock_hz), *parameters))
     cmd = (f"read_slang -D SYNTHESIS -I{cwd} -I{ROOT / 'rtl/common'} -I{ROOT / 'rtl/io'} "
            f"--top {top} {config} " + " ".join(rtl))
@@ -75,6 +75,21 @@ def synthesize(cwd, top, rtl, clock_hz, parameters=(), parameter_storage=None):
         if bool(learned) != bool(parameter_storage["rom_nonbinary"]):
             raise ValueError(f"elaborated learned memories do not match manifest: {learned}")
         summary = dict(all_memories=memories, learned_memories=learned)
+        if strict_storage:
+            initialized = {}
+            for name in memories:
+                init = cells[name]["parameters"]["INIT"]
+                written = int(cells[name]["parameters"]["WR_PORTS"], 2) > 0
+                if any(bit in "01" for bit in init):
+                    if not name.endswith(".attn.exponential.contents"):
+                        raise ValueError(f"unexpected initialized memory: {name}")
+                    initialized[name] = "algorithmic exp_lut.mem"
+                elif not written:
+                    raise ValueError(f"unexpected read-only memory: {name}")
+            physical = {name: cell["type"] for name, cell in netlist["cells"].items()
+                        if cell["type"].startswith(("RAM", "ROM", "SP", "DP", "SDP"))
+                        or cell["type"] == "pROM"}
+            summary.update(initialized_memories=initialized, physical_memory_cells=physical)
         (cwd / "memory-audit.json").write_text(json.dumps(summary, indent=2, sort_keys=True) + "\n",
                                                 encoding="utf-8", newline="\n")
 
@@ -132,6 +147,7 @@ def build(args):
     parameters = ()
     micro_assets = []
     parameter_storage = None
+    strict_storage = False
     if args.micro:
         source = None
         micro_dir = args.build.resolve() / "micro-kernel"
@@ -160,10 +176,16 @@ def build(args):
         if "hardware" in manifest:
             settings["hardware"] = manifest["hardware"]
         parameter_storage = manifest.get("parameter_storage")
+        strict_storage = bool(parameter_storage and not parameter_storage["rom_nonbinary"] and
+                              ("factor_layout" in manifest or "kv_cache" in manifest
+                               or manifest.get("fixed_strategy") == "tiled2"))
         top = "tangnano20k_external" if args.backend == "external" else "tangnano20k"
         rtl = sources("rtl/compute", "rtl/memory", "rtl/model", "rtl/control",
                       "rtl/io", "rtl/board/tangnano20k")
         rtl = [name for name in rtl if not name.endswith("/storage_probe.sv")]
+        if "systolic_prefill" in manifest:
+            rtl.extend(str(ROOT / "rtl/experiment" / f"{name}.sv")
+                       for name in ("projection_bench", "projection_compare"))
         rtl.append(str(source / "fixed_tile.sv"))
         path = args.build.resolve() / "fpga" / args.profile / manifest["model_id"] / args.backend
         if args.baud != 115200:
@@ -206,7 +228,7 @@ def build(args):
     elif args.toolchain == "gowin":
         gowin_build(cwd, top, rtl, cst, args, parameters)
     else:
-        synthesize(cwd, top, rtl, clock_hz, parameters, parameter_storage)
+        synthesize(cwd, top, rtl, clock_hz, parameters, parameter_storage, strict_storage)
         if args.step in ("pnr", "bitstream", "flash"):
             route(cwd, cst, args.clock, args.seed)
         if args.step in ("bitstream", "flash"):

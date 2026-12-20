@@ -4,6 +4,17 @@ from functools import lru_cache
 import numpy as np
 
 
+def cache_codes(values, bits):
+    """Map signed Q4 integers to the cache format, using ties-away rounding."""
+    values = np.asarray(values, dtype=np.int16)
+    if bits not in (4, 8):
+        raise ValueError("cache width must be 4 or 8 bits")
+    if bits == 8:
+        return values.astype(np.int8)
+    return ((np.clip((np.abs(values) + 8) >> 4, 0, 8) * np.sign(values))
+            .clip(-8, 7).astype(np.int8))
+
+
 def round_away(values):
     return np.copysign(np.floor(np.abs(values) + 0.5), values)
 

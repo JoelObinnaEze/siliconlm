@@ -23,3 +23,22 @@ jobs:
         run: |
           source "$RUNNER_TEMP/oss-cad-suite/environment"
           make setup doctor test-full test-lanes test-hardwired lint probe
+      - name: Replay the packaged V3 models
+        run: |
+          source "$RUNNER_TEMP/oss-cad-suite/environment"
+          export PYTHONPATH=src
+          bundles=results/v3/release
+          (cd "$bundles" && sha256sum -c *.sha256)
+          for demo in 'd64-systolic BUS:A0> SCAN' 'telemetry T:P05P08P05> RISE'; do
+            read -r variant prompt expected <<< "$demo"
+            dest="build/demo-$variant"
+            mkdir -p "$dest"
+            tar -xzf "$bundles/siliconlm-v3-$variant.tar.gz" -C "$dest"
+            make sim-transport MODEL_DIR="$dest/model"
+            .venv/bin/python -m siliconlm.host \
+              --simulate "$dest/model/obj_protocol/Vsim_protocol_top" \
+              generate --prompt "$prompt" --count 4 --activity | tee "$dest/replay.log"
+            grep -Fx "$expected" "$dest/replay.log"
+            grep -F '"nonbinary_rom_reads": 0' "$dest/replay.log"
+            grep -F '"sign_rom_reads": 0' "$dest/replay.log"
+          done

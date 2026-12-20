@@ -1,0 +1,60 @@
+{
+  "seed": 42,
+  "sha256": "c4b150fc50618a69110af03d3a44a2060f97438c27a0a0229bcbd95f40c4e36d",
+  "splits": {
+    "extrapolation": {
+      "count": 192,
+      "sha256": "d143ef5118375a68725634efc646ccd0f7fbc3aa8432cb9d4030cafeb4191125",
+      "tasks": {
+        "DROP": 48,
+        "HOLD": 48,
+        "RISE": 48,
+        "TEST": 48
+      },
+      "total_lengths": {
+        "16": 192
+      }
+    },
+    "test": {
+      "count": 192,
+      "sha256": "70979233d76b859116ebf5013cbd87f041ded2b2d87823b32fcefcdc1b168595",
+      "tasks": {
+        "DROP": 48,
+        "HOLD": 48,
+        "RISE": 48,
+        "TEST": 48
+      },
+      "total_lengths": {
+        "16": 192
+      }
+    },
+    "train": {
+      "count": 768,
+      "sha256": "8d793bd1b791bf161b35f0f7a052d152c2a064716167f670ff728f1023d24276",
+      "tasks": {
+        "DROP": 192,
+        "HOLD": 192,
+        "RISE": 192,
+        "TEST": 192
+      },
+      "total_lengths": {
+        "16": 768
+      }
+    },
+    "validation": {
+      "count": 160,
+      "sha256": "e4ade14e2f039630936a1a5b51a9906c44c4aed1d6bd1cea25e83b9b76552820",
+      "tasks": {
+        "DROP": 40,
+        "HOLD": 40,
+        "RISE": 40,
+        "TEST": 40
+      },
+      "total_lengths": {
+        "16": 160
+      }
+    }
+  },
+  "task": "telemetry",
+  "version": 1
+}

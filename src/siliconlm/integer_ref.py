@@ -2,7 +2,9 @@ from math import isqrt
 
 import numpy as np
 
-from .quantization import attention_multiplier, exp_lut
+from .config import PROFILES
+from .factors import FactoredProjection
+from .quantization import attention_multiplier, cache_codes, exp_lut
 
 
 def rdiv(n: int, d: int) -> int:
@@ -50,8 +52,17 @@ def attention(q, keys, values, pos, head_dim, multiplier, table, trace=None):
 
 
 class IntegerModel:
-    def __init__(self, profile, tensors):
+    @classmethod
+    def from_manifest(cls, manifest, tensors):
+        return cls(PROFILES[manifest["architecture"]["name"]], tensors,
+                   factors=tensors.get("factors"), **manifest.get("kv_cache", {}))
+
+    def __init__(self, profile, tensors, *, factors=None, key_bits=8, value_bits=8):
         self.profile = profile
+        if key_bits not in (4, 8) or value_bits not in (4, 8):
+            raise ValueError("key and value cache widths must be 4 or 8 bits")
+        self.key_bits, self.value_bits = key_bits, value_bits
+        self.factors = {name: FactoredProjection(spec) for name, spec in (factors or {}).items()}
         self.embedding = tensors["embedding"].astype(np.int32)
         self.position = tensors["position"].astype(np.int32)
         self.norm = tensors["norm"]
@@ -72,7 +83,10 @@ class IntegerModel:
     def reset(self):
         self.pos = 0
 
-    def linear(self, layer, name, x):
+    def linear(self, layer, name, x, trace=None):
+        if name in self.factors:
+            factor_trace = None if trace is None else trace.setdefault("factors", {}).setdefault(name, {})
+            return self.factors[name](x, factor_trace)
         signs, scales = self.matrices[layer, name]
         products = (signs @ np.asarray(x, dtype=np.int32)) * scales
         result = ((np.abs(products) + 32768) >> 16) * np.sign(products)
@@ -87,18 +101,23 @@ class IntegerModel:
             trace.update(position=p, token=token, embedding=x, layers=[])
         for l in range(self.profile.layers):
             z = rmsnorm(x, self.norm[2 * l])
-            q, k, v = (self.linear(l, name, z) for name in ("q", "k", "v"))
-            self.keys[l, p] = k
-            self.values[l, p] = v
             layer = {} if trace is not None else None
-            a = attention(q, self.keys[l], self.values[l], p, self.profile.head_dim,
+            q, k, v = (self.linear(l, name, z, layer) for name in ("q", "k", "v"))
+            self.keys[l, p] = k if self.key_bits == 8 else cache_codes(k, self.key_bits)
+            self.values[l, p] = v if self.value_bits == 8 else cache_codes(v, self.value_bits)
+            keys, values = self.keys[l, :p+1], self.values[l, :p+1]
+            if self.key_bits == 4:
+                keys = keys.astype(np.int16) << 4
+            if self.value_bits == 4:
+                values = values.astype(np.int16) << 4
+            a = attention(q, keys, values, p, self.profile.head_dim,
                           self.multiplier, self.table, layer)
-            o = self.linear(l, "o", a)
+            o = self.linear(l, "o", a, layer)
             residual = [sat8(u + v) for u, v in zip(x, o, strict=True)]
             f = rmsnorm(residual, self.norm[2 * l + 1])
-            up = self.linear(l, "up", f)
+            up = self.linear(l, "up", f, layer)
             h = [max(0, y) for y in up]
-            down = self.linear(l, "down", h)
+            down = self.linear(l, "down", h, layer)
             x = [sat8(u + v) for u, v in zip(residual, down, strict=True)]
             if layer is not None:
                 layer.update(norm_attn=z, q=q, k=k, v=v, attention=a, o=o,
