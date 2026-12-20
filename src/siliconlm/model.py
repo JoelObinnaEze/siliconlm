@@ -79,13 +79,16 @@ class Transformer(nn.Module):
         position = self.activate(self.position)
         x = self.activate(embedding[tokens] + position[:tokens.shape[1]])
         for index, layer in enumerate(self.layers):
-            z = self.normalize(x, index * 2)
-            q, k, v = (layer[m](z, self.binary) for m in MATRICES[:3])
-            x = self.activate(x + layer["o"](self.attend(q, k, v), self.binary))
-            z = self.normalize(x, index * 2 + 1)
-            h = layer["up"](z, self.binary).relu()
-            x = self.activate(x + layer["down"](h, self.binary))
+            x = self.block(x, index, layer)
         return self.normalize(x, -1) @ embedding.T
+
+    def block(self, x, index, layer):
+        z = self.normalize(x, index * 2)
+        q, k, v = (layer[m](z, self.binary) for m in MATRICES[:3])
+        x = self.activate(x + layer["o"](self.attend(q, k, v), self.binary))
+        z = self.normalize(x, index * 2 + 1)
+        h = layer["up"](z, self.binary).relu()
+        return self.activate(x + layer["down"](h, self.binary))
 
     @torch.no_grad()
     def init_binary_scales(self):

@@ -1,0 +1,8 @@
+{
+  "model_id": "bff0f89a506d2e3666432387c82743540e2503dadbd627c0210fe12383ffe087",
+  "build_id": "30ddcc9fb3fea8c36d842a62dba41d6de1c25393f6dd610cc32db6171215dc75",
+  "rank": 0,
+  "scale_bits": 16,
+  "route_seed": 43,
+  "clock_mhz": 27
+}

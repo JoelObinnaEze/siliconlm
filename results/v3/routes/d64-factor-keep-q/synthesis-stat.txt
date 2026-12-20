@@ -1,0 +1,40 @@
+=== tangnano20k ===
+
+        +----------Local Count, excluding submodules.
+        |
+    12629 wires
+    25829 wire bits
+    12629 public wires
+    25829 public wire bits
+        5 ports
+        5 port bits
+    15150 cells
+     1737   ALU
+      113   DFF
+      557   DFFE
+        6   DFFR
+     1008   DFFRE
+        2   DFFS
+       38   DFFSE
+        2   DPX9B
+        1   GND
+        3   IBUF
+     1520   LUT1
+     1166   LUT2
+     1919   LUT3
+     4410   LUT4
+        6   MULT18X18
+        1   MULT9X9
+     1801   MUX2_LUT5
+      487   MUX2_LUT6
+      190   MUX2_LUT7
+       56   MUX2_LUT8
+        2   OBUF
+      122   RAM16SDP4
+        2   SPX9
+        1   VCC
+
+Warnings: 1 unique messages, 1 total
+End of script. Logfile hash: 60ca7b3fb5, time: 83.29s, user: 42.06s, system: 2.33s, MEM: 529.79 MB peak
+Yosys 0.71+140 (git sha1 0aea618d4, Release, Clang /usr/bin/clang++ 21.1.8)
+Time spent: 36% 1x abc9_exe (25 sec), 12% 14x techmap (8 sec), ...

@@ -1,0 +1,359 @@
+Info: Using uarch 'gowin' for device 'GW2AR-LV18QN88C8/I7'
+Info: constraining clock net 'clk' to 27.00 MHz
+
+Info: Cell O_sdram_clk not found
+Info: Cell O_sdram_cke not found
+Info: Cell O_sdram_cs_n not found
+Info: Cell O_sdram_cas_n not found
+Info: Cell O_sdram_ras_n not found
+Info: Cell O_sdram_wen_n not found
+Info: Cell O_sdram_dqm[0] not found
+Info: Cell O_sdram_dqm[1] not found
+Info: Cell O_sdram_dqm[2] not found
+Info: Cell O_sdram_dqm[3] not found
+Info: Cell O_sdram_addr[0] not found
+Info: Cell O_sdram_addr[1] not found
+Info: Cell O_sdram_addr[2] not found
+Info: Cell O_sdram_addr[3] not found
+Info: Cell O_sdram_addr[4] not found
+Info: Cell O_sdram_addr[5] not found
+Info: Cell O_sdram_addr[6] not found
+Info: Cell O_sdram_addr[7] not found
+Info: Cell O_sdram_addr[8] not found
+Info: Cell O_sdram_addr[9] not found
+Info: Cell O_sdram_addr[10] not found
+Info: Cell O_sdram_ba[0] not found
+Info: Cell O_sdram_ba[1] not found
+Info: Cell IO_sdram_dq[0] not found
+Info: Cell IO_sdram_dq[1] not found
+Info: Cell IO_sdram_dq[2] not found
+Info: Cell IO_sdram_dq[3] not found
+Info: Cell IO_sdram_dq[4] not found
+Info: Cell IO_sdram_dq[5] not found
+Info: Cell IO_sdram_dq[6] not found
+Info: Cell IO_sdram_dq[7] not found
+Info: Cell IO_sdram_dq[8] not found
+Info: Cell IO_sdram_dq[9] not found
+Info: Cell IO_sdram_dq[10] not found
+Info: Cell IO_sdram_dq[11] not found
+Info: Cell IO_sdram_dq[12] not found
+Info: Cell IO_sdram_dq[13] not found
+Info: Cell IO_sdram_dq[14] not found
+Info: Cell IO_sdram_dq[15] not found
+Info: Cell IO_sdram_dq[16] not found
+Info: Cell IO_sdram_dq[17] not found
+Info: Cell IO_sdram_dq[18] not found
+Info: Cell IO_sdram_dq[19] not found
+Info: Cell IO_sdram_dq[20] not found
+Info: Cell IO_sdram_dq[21] not found
+Info: Cell IO_sdram_dq[22] not found
+Info: Cell IO_sdram_dq[23] not found
+Info: Cell IO_sdram_dq[24] not found
+Info: Cell IO_sdram_dq[25] not found
+Info: Cell IO_sdram_dq[26] not found
+Info: Cell IO_sdram_dq[27] not found
+Info: Cell IO_sdram_dq[28] not found
+Info: Cell IO_sdram_dq[29] not found
+Info: Cell IO_sdram_dq[30] not found
+Info: Cell IO_sdram_dq[31] not found
+Info: Reading constraints...
+Info: Create constant nets...
+Info: Modify LUTs...
+Info: Pack IOBs...
+Info: Pack I3C IOs...
+Info: Pack MIPI IOs...
+Info: Pack diff IOBs...
+Info: Pack FFs into IO cells...
+Info: Pack IODELAY...
+Info: Pack Input Edge Monitors...
+Info: Pack IO logic...
+Info: Pack DESER16 logic...
+Info: Pack GSR...
+Info: Pack HCLK cells...
+Info: Pack DLLDLYs...
+Info: Pack wide LUTs...
+Info: Packed MUX2_LUT8:0, MUX2_LU7:0, MUX2_LUT6:10, MUX2_LUT5:364
+Info: Pack ALUs...
+Info: Pack SSRAMs...
+Info: Constrained 572 LUTFF pairs.
+Info: Pack PLL...
+Info: Pack ADC...
+Info: Pack GW JTAG...
+Info: Pack BSRAMs...
+Info: Pack DSP...
+Info: Pack INV...
+Info: Pack buffered nets...
+Info: Pack EMCU and UserFlash cells...
+Info: Pack UserFlash cells...
+Info: Pack DQCE cells...
+Info: Pack DCS cells...
+Info: Checksum: 0xc4d4b3f8
+
+Info: Device utilisation:
+Info: 	                 VCC:       1/      1   100%
+Info: 	                 IOB:       5/     66     7%
+Info: 	                LUT4:    5404/  20736    26%
+Info: 	            IOLOGICI:       0/    384     0%
+Info: 	            IOLOGICO:       0/    384     0%
+Info: 	           MUX2_LUT5:     384/  10368     3%
+Info: 	           MUX2_LUT6:      10/   5184     0%
+Info: 	           MUX2_LUT7:       0/   2592     0%
+Info: 	           MUX2_LUT8:       0/   2592     0%
+Info: 	                 ALU:    1450/  15552     9%
+Info: 	                 GND:       1/      1   100%
+Info: 	                 DFF:    2026/  15552    13%
+Info: 	           RAM16SDP4:     192/    648    29%
+Info: 	               BSRAM:      16/     46    34%
+Info: 	              ALU54D:       0/     24     0%
+Info: 	     MULTADDALU18X18:       0/     24     0%
+Info: 	        MULTALU18X18:       0/     24     0%
+Info: 	        MULTALU36X18:       0/     24     0%
+Info: 	           MULT36X36:       0/     12     0%
+Info: 	           MULT18X18:       2/     48     4%
+Info: 	             MULT9X9:       1/     96     1%
+Info: 	              PADD18:       0/     48     0%
+Info: 	               PADD9:       0/     96     0%
+Info: 	                 GSR:       1/      1   100%
+Info: 	                 OSC:       0/      1     0%
+Info: 	                rPLL:       0/      2     0%
+Info: 	             GW_JTAG:       0/      1     0%
+Info: 	                BUFG:       1/     24     4%
+Info: 	                DQCE:       0/     24     0%
+Info: 	                 DCS:       0/      8     0%
+Info: 	               DHCEN:       0/     24     0%
+Info: 	              CLKDIV:       0/      8     0%
+Info: 	             CLKDIV2:       0/     16     0%
+
+Info: Running custom HCLK placer...
+Info: Placed 0 cells based on constraints.
+Info: Creating initial analytic placement for 2610 cells, random placement wirelen = 192546.
+Info:     at initial placer iter 0, wirelen = 1983
+Info:     at initial placer iter 1, wirelen = 1503
+Info:     at initial placer iter 2, wirelen = 1275
+Info:     at initial placer iter 3, wirelen = 1370
+Info: Running main analytical placer, max placement attempts per cell = 11288376.
+Info:     at iteration #1, type ALL: wirelen solved = 1348, spread = 49658, legal = 84480; time = 0.67s
+Info:     at iteration #2, type ALL: wirelen solved = 1922, spread = 41836, legal = 73115; time = 0.36s
+Info:     at iteration #3, type ALL: wirelen solved = 2500, spread = 37385, legal = 63702; time = 0.41s
+Info:     at iteration #4, type ALL: wirelen solved = 4234, spread = 34512, legal = 63942; time = 0.48s
+Info:     at iteration #5, type ALL: wirelen solved = 5070, spread = 38496, legal = 60554; time = 0.49s
+Info:     at iteration #6, type ALL: wirelen solved = 6037, spread = 41284, legal = 64742; time = 0.51s
+Info:     at iteration #7, type ALL: wirelen solved = 7821, spread = 41395, legal = 64027; time = 0.57s
+Info:     at iteration #8, type ALL: wirelen solved = 9570, spread = 43112, legal = 59328; time = 0.88s
+Info:     at iteration #9, type ALL: wirelen solved = 10099, spread = 44839, legal = 64941; time = 0.47s
+Info:     at iteration #10, type ALL: wirelen solved = 11460, spread = 47971, legal = 62298; time = 0.51s
+Info:     at iteration #11, type ALL: wirelen solved = 12508, spread = 45992, legal = 58972; time = 0.57s
+Info:     at iteration #12, type ALL: wirelen solved = 13377, spread = 46329, legal = 57649; time = 0.71s
+Info:     at iteration #13, type ALL: wirelen solved = 14570, spread = 48139, legal = 59892; time = 0.38s
+Info:     at iteration #14, type ALL: wirelen solved = 12924, spread = 46792, legal = 58380; time = 0.40s
+Info:     at iteration #15, type ALL: wirelen solved = 15519, spread = 46036, legal = 55649; time = 0.37s
+Info:     at iteration #16, type ALL: wirelen solved = 15499, spread = 50764, legal = 58254; time = 0.32s
+Info:     at iteration #17, type ALL: wirelen solved = 15882, spread = 55254, legal = 59595; time = 0.24s
+Info:     at iteration #18, type ALL: wirelen solved = 15607, spread = 43958, legal = 54071; time = 0.35s
+Info:     at iteration #19, type ALL: wirelen solved = 17214, spread = 46114, legal = 55697; time = 0.39s
+Info:     at iteration #20, type ALL: wirelen solved = 17190, spread = 46955, legal = 55772; time = 0.29s
+Info:     at iteration #21, type ALL: wirelen solved = 18461, spread = 46985, legal = 55348; time = 0.28s
+Info:     at iteration #22, type ALL: wirelen solved = 18656, spread = 48099, legal = 56913; time = 0.27s
+Info:     at iteration #23, type ALL: wirelen solved = 18476, spread = 45524, legal = 51623; time = 0.26s
+Info:     at iteration #24, type ALL: wirelen solved = 18788, spread = 43716, legal = 54636; time = 0.33s
+Info:     at iteration #25, type ALL: wirelen solved = 20400, spread = 45751, legal = 55368; time = 0.32s
+Info:     at iteration #26, type ALL: wirelen solved = 21291, spread = 44963, legal = 53648; time = 0.32s
+Info:     at iteration #27, type ALL: wirelen solved = 21000, spread = 46060, legal = 54733; time = 0.25s
+Info:     at iteration #28, type ALL: wirelen solved = 21144, spread = 46010, legal = 52470; time = 0.18s
+Info: HeAP Placer Time: 13.27s
+Info:   of which solving equations: 1.99s
+Info:   of which spreading cells: 0.47s
+Info:   of which strict legalisation: 9.15s
+
+Info: Running simulated annealing placer for refinement.
+Info:   at iteration #1: temp = 0.000000, timing cost = 508, wirelen = 51623
+Info:   at iteration #5: temp = 0.000000, timing cost = 1079, wirelen = 37192
+Info:   at iteration #10: temp = 0.000000, timing cost = 752, wirelen = 34173
+Info:   at iteration #15: temp = 0.000000, timing cost = 570, wirelen = 33013
+Info:   at iteration #20: temp = 0.000000, timing cost = 622, wirelen = 32255
+Info:   at iteration #25: temp = 0.000000, timing cost = 587, wirelen = 31930
+Info:   at iteration #25: temp = 0.000000, timing cost = 578, wirelen = 31946
+Info: SA placement time 22.90s
+
+Info: Max frequency for clock 'projection.clk': 71.33 MHz (PASS at 27.00 MHz)
+
+Info: Slack histogram:
+Info:  legend: times are in ps
+Info:          * represents 9 endpoint(s)
+Info:          + represents [1,9) endpoint(s)
+Info: [ 23017,  23705) |*+
+Info: [ 23705,  24393) |**+
+Info: [ 24393,  25081) |*****+
+Info: [ 25081,  25769) |************+
+Info: [ 25769,  26457) |********************+
+Info: [ 26457,  27145) |*******************************+
+Info: [ 27145,  27833) |*******************************************+
+Info: [ 27833,  28521) |************************************************************
+Info: [ 28521,  29209) |**************************************+
+Info: [ 29209,  29897) |*********************+
+Info: [ 29897,  30585) |*******************+
+Info: [ 30585,  31273) |******************+
+Info: [ 31273,  31961) |***************+
+Info: [ 31961,  32649) |*****************+
+Info: [ 32649,  33337) |****************+
+Info: [ 33337,  34025) |*********************+
+Info: [ 34025,  34713) |*******************+
+Info: [ 34713,  35401) |**************+
+Info: [ 35401,  36089) |*****+
+Info: [ 36089,  36777) |*******************+
+Info: Checksum: 0x2905bd31
+Info: Routing globals...
+Info:     'projection.clk' net was routed.
+Info:     'parity_DFFRE_Q_CE_LUT4_I1_I2_MUX2_LUT5_O_S0_LUT3_I2_I0_LUT4_I1_5_F' is routed using segments.
+Info:     'parity_DFFRE_Q_CE_LUT4_I1_I2_MUX2_LUT5_O_S0_LUT3_I2_I0_LUT4_I1_1_F' is routed using segments.
+Info:     'parity_DFFRE_Q_CE_LUT4_I1_I2_MUX2_LUT5_O_S0_LUT3_I2_I0_LUT4_I1_F' is routed using segments.
+Info:     'parity_DFFRE_Q_CE_LUT4_I1_I2_MUX2_LUT5_O_S0_LUT3_I2_I0_LUT4_I1_2_F' is routed using segments.
+Info:     'parity_DFFRE_Q_CE_LUT4_I1_I2_MUX2_LUT5_O_S0_LUT3_I2_F' is routed using segments.
+Info:     'parity_DFFRE_Q_CE_LUT4_I1_I2_MUX2_LUT5_O_S0_LUT3_I2_I0_LUT4_I1_3_F' is routed using segments.
+Info:     'parity_DFFRE_Q_CE_LUT4_I1_I2_MUX2_LUT5_O_S0_LUT3_I2_2_F' is routed using segments.
+Info:     'projection.g_two_pass.input_col[2]' is routed using segments.
+Info:     'projection.g_two_pass.engine.accum[0]_DFFRE_Q_122_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT4_F_I3_LUT3_F_I2_LUT4_F_I3_LUT3_F_I2_LUT4_F_1_I1_LUT4_F_I0_LUT2_F_I0[1]' is routed using segments.
+Info:     'projection.g_two_pass.engine.accum[1]_DFFRE_Q_39_D_LUT3_F_I2[1]' is routed using segments.
+Info:     'projection.g_two_pass.intermediate.0.91_DI_LUT4_I3_F[1]' is routed using segments.
+Info:     'projection.g_two_pass.engine.accum[2]_DFFE_Q_25_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_SUM[0]' is routed using segments.
+Info:     'projection.g_two_pass.feed_col[2]' is routed using segments.
+Info:     'projection.g_two_pass.feed_col[1]' is routed using segments.
+Info:     'parity_DFFRE_Q_CE_LUT4_I1_I2_MUX2_LUT5_O_S0_LUT3_I2_I0_LUT4_I1_4_F' is routed using segments.
+Info:     'projection.g_two_pass.engine.accum[3]_DFFRE_Q_47_D_LUT3_F_I2[1]' is routed using segments.
+Info:     'projection.g_two_pass.engine.accum[3]_DFFRE_Q_D_LUT3_F_I2[1]' is routed using segments.
+Info:     'projection.g_two_pass.engine.accum[0]_DFFRE_Q_122_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT4_F_I3_LUT3_F_I2_LUT4_F_I3_LUT3_F_I2_LUT4_F_I3_LUT4_F_I2_LUT4_I2_I3_LUT4_I3_F_LUT4_F_I3[0]' is routed using segments.
+
+Info: Routing..
+Info: Setting up routing queue.
+Info: Routing 22945 arcs.
+Info:            |   (re-)routed arcs  |   delta    | remaining|       time spent     |
+Info:    IterCnt |  w/ripup   wo/ripup |  w/r  wo/r |      arcs| batch(sec) total(sec)|
+Info:       1000 |       12        987 |   12   987 |     21984|       0.58       0.58|
+Info:       2000 |       35       1964 |   23   977 |     21055|       0.41       0.99|
+Info:       3000 |       67       2932 |   32   968 |     20109|       0.38       1.37|
+Info:       4000 |      115       3884 |   48   952 |     19219|       0.40       1.77|
+Info:       5000 |      165       4834 |   50   950 |     18403|       0.40       2.18|
+Info:       6000 |      237       5762 |   72   928 |     17568|       0.48       2.65|
+Info:       7000 |      338       6661 |  101   899 |     16826|       0.47       3.13|
+Info:       8000 |      416       7583 |   78   922 |     15938|       0.49       3.62|
+Info:       9000 |      562       8437 |  146   854 |     15193|       0.50       4.12|
+Info:      10000 |      776       9223 |  214   786 |     14647|       0.79       4.91|
+Info:      11000 |     1001       9998 |  225   775 |     14060|       0.91       5.82|
+Info:      12000 |     1246      10753 |  245   755 |     13587|       0.92       6.74|
+Info:      13000 |     1509      11485 |  263   732 |     13102|       0.94       7.69|
+Info:      14000 |     1642      12186 |  133   701 |     12322|       0.62       8.31|
+Info:      15000 |     1826      12753 |  184   567 |     11625|       0.73       9.04|
+Info:      16000 |     2030      13282 |  204   529 |     11036|       0.73       9.77|
+Info:      17000 |     2206      13865 |  176   583 |     10315|       0.94      10.71|
+Info:      18000 |     2439      14477 |  233   612 |      9711|       1.00      11.71|
+Info:      19000 |     2744      15069 |  305   592 |      9312|       1.24      12.96|
+Info:      20000 |     2969      15569 |  225   500 |      8655|       1.03      13.99|
+Info:      21000 |     3214      16033 |  245   464 |      8087|       0.90      14.89|
+Info:      22000 |     3583      16633 |  369   600 |      7712|       1.40      16.29|
+Info:      23000 |     3667      17500 |   84   867 |      6841|       0.56      16.85|
+Info:      24000 |     3701      18426 |   34   926 |      5905|       0.55      17.40|
+Info:      25000 |     3785      19302 |   84   876 |      5031|       0.64      18.04|
+Info:      26000 |     3834      20214 |   49   912 |      4104|       0.67      18.71|
+Info:      27000 |     3946      21064 |  112   850 |      3292|       0.85      19.56|
+Info:      28000 |     4142      21849 |  196   785 |      2630|       1.02      20.58|
+Info:      29000 |     4408      22556 |  266   707 |      2204|       1.15      21.73|
+Info:      30000 |     4615      23312 |  207   756 |      1531|       1.22      22.96|
+Info:      31000 |     4686      24198 |   71   886 |       621|       0.81      23.76|
+Info:      31827 |     4827      24855 |  141   657 |         0|       1.00      24.76|
+Info: Routing complete.
+Info: Router1 time 24.76s
+Info: Checksum: 0x7a10da22
+
+Info: Critical path report for clock 'projection.clk' (posedge -> posedge):
+Info:       type curr  total name
+Info:   clk-to-q  0.23  0.23 Source projection.g_two_pass.engine.g_array.g_coeff[0].coefficient.address_DFFRE_Q_5.Q
+Info:    routing  0.87  1.11 Net projection.g_two_pass.engine.accum[0]_DFFRE_Q_122_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT4_F_I3_LUT3_F_I2_LUT4_F_I3_LUT3_F_I2_LUT4_F_I3_LUT3_F_I1[0] (14,8) -> (10,2)
+Info:                          Sink projection.g_two_pass.engine.g_array.g_coeff[0].coefficient.address_DFFRE_Q_2_D_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.I1
+Info:                          Defined in:
+Info:                               ../../../../rtl/experiment/projection_bench.sv:24.17
+Info:      logic  0.57  1.67 Source projection.g_two_pass.engine.g_array.g_coeff[0].coefficient.address_DFFRE_Q_2_D_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.COUT
+Info:    routing  0.00  1.67 Net projection.g_two_pass.engine.g_array.g_coeff[0].coefficient.address_DFFRE_Q_2_D_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN (10,2) -> (10,2)
+Info:                          Sink projection.g_two_pass.engine.g_array.g_coeff[0].coefficient.address_DFFRE_Q_2_D_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT.CIN
+Info:                          Defined in:
+Info:                               ../../../../rtl/experiment/projection_bench.sv:31.46-31.57
+Info:                               /home/joelo/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /home/joelo/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/cells_sim.v:1103.25-1103.29
+Info:      logic  0.47  2.14 Source projection.g_two_pass.engine.g_array.g_coeff[0].coefficient.address_DFFRE_Q_2_D_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT.SUM
+Info:    routing  0.62  2.76 Net projection.g_two_pass.engine.accum[0]_DFFRE_Q_122_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT4_F_I3_LUT3_F_I2_LUT4_F_I3_LUT3_F_I2_LUT4_F_I3_LUT4_F_I2_LUT4_I2_I3_LUT4_I3_F_LUT4_F_I2_LUT3_I1_F_LUT4_I3_F_MUX2_LUT5_I0_O_MUX2_LUT5_O_S0_LUT4_I1_F_LUT4_I3_F_MUX2_LUT5_I0_O_LUT3_F_I1_LUT4_F_I3_LUT3_I1_F_LUT4_F_I2_LUT3_I2_F_LUT3_I2_F_LUT4_I3_F_LUT4_F_I3_LUT4_F_I3_LUT3_I2_I1_LUT4_I2_I1_LUT4_I1_F_LUT4_F_I3[0] (10,2) -> (8,3)
+Info:                          Sink projection.g_two_pass.engine.g_array.g_coeff[0].coefficient.address_DFFRE_Q_2_D_ALU_SUM_CIN_ALU_COUT_SUM_LUT2_F_I0_LUT2_F.I1
+Info:                          Defined in:
+Info:                               /home/joelo/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/cells_map.v:130.20-130.21
+Info:      logic  0.57  3.33 Source projection.g_two_pass.engine.g_array.g_coeff[0].coefficient.address_DFFRE_Q_2_D_ALU_SUM_CIN_ALU_COUT_SUM_LUT2_F_I0_LUT2_F.F
+Info:    routing  0.21  3.54 Net projection.g_two_pass.engine.g_array.g_coeff[0].coefficient.address_DFFRE_Q_2_D_ALU_SUM_CIN_ALU_COUT_SUM_LUT2_F_I0[3] (8,3) -> (8,2)
+Info:                          Sink projection.g_two_pass.engine.g_array.g_coeff[0].coefficient.address_DFFRE_Q_2_D_ALU_SUM_CIN_ALU_COUT_SUM_LUT2_F_I1_LUT4_I2_I3_LUT4_I3_F_LUT4_F_I3_LUT3_F_I1_LUT3_I1_F_LUT2_I0.I1
+Info:                          Defined in:
+Info:                               /home/joelo/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/cells_map.v:130.20-130.21
+Info:      logic  0.57  4.11 Source projection.g_two_pass.engine.g_array.g_coeff[0].coefficient.address_DFFRE_Q_2_D_ALU_SUM_CIN_ALU_COUT_SUM_LUT2_F_I1_LUT4_I2_I3_LUT4_I3_F_LUT4_F_I3_LUT3_F_I1_LUT3_I1_F_LUT2_I0.F
+Info:    routing  0.54  4.65 Net projection.g_two_pass.engine.accum[0]_DFFRE_Q_122_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT4_F_I3_LUT3_F_I2_LUT4_F_I3_LUT3_F_I2_LUT4_F_1_I1_LUT4_F_I0_LUT2_F_I0[4] (8,2) -> (8,6)
+Info:                          Sink projection.g_two_pass.engine.accum[0]_DFFRE_Q_122_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT4_F_I3_LUT3_F_I2_LUT4_F_I3_LUT3_F_I2_LUT4_F_I3_LUT4_F_I2_LUT4_I2_I3_LUT4_I3_F_LUT4_F_I2_LUT3_I1_F_LUT4_I3_F_MUX2_LUT5_I0_O_MUX2_LUT5_O_S0_LUT4_I1_F_LUT4_I3_F_MUX2_LUT5_I0_O_LUT3_F_I1_LUT4_I1_I3_LUT3_F_1_I1_LUT2_F.I1
+Info:                          Defined in:
+Info:                               /home/joelo/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/cells_map.v:130.20-130.21
+Info:      logic  0.57  5.22 Source projection.g_two_pass.engine.accum[0]_DFFRE_Q_122_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT4_F_I3_LUT3_F_I2_LUT4_F_I3_LUT3_F_I2_LUT4_F_I3_LUT4_F_I2_LUT4_I2_I3_LUT4_I3_F_LUT4_F_I2_LUT3_I1_F_LUT4_I3_F_MUX2_LUT5_I0_O_MUX2_LUT5_O_S0_LUT4_I1_F_LUT4_I3_F_MUX2_LUT5_I0_O_LUT3_F_I1_LUT4_I1_I3_LUT3_F_1_I1_LUT2_F.F
+Info:    routing  0.44  5.66 Net projection.g_two_pass.engine.accum[0]_DFFRE_Q_122_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT4_F_I3_LUT3_F_I2_LUT4_F_I3_LUT3_F_I2_LUT4_F_I3_LUT4_F_I2_LUT4_I2_I3_LUT4_I3_F_LUT4_F_I2_LUT3_I1_F_LUT4_I3_F_MUX2_LUT5_I0_O_MUX2_LUT5_O_S0_LUT4_I1_F_LUT4_I3_F_MUX2_LUT5_I0_O_LUT3_F_I1_LUT4_I1_I3_LUT3_F_1_I0[1] (8,6) -> (6,7)
+Info:                          Sink projection.g_two_pass.engine.accum[0]_DFFRE_Q_122_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT4_F_I3_LUT3_F_I2_LUT4_F_I3_LUT3_F_I2_LUT4_F_I3_LUT4_F_I2_LUT4_I2_I3_LUT4_I3_F_LUT4_F_I2_LUT3_I1_F_LUT4_I3_F_MUX2_LUT5_I0_O_MUX2_LUT5_O_S0_LUT4_I1_F_LUT4_I3_F_MUX2_LUT5_I0_O_LUT3_F_I1_LUT4_I1_I3_LUT3_F_1_I1_MUX2_LUT5_S0_1.S0
+Info:                          Defined in:
+Info:                               /home/joelo/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/cells_map.v:130.20-130.21
+Info:      logic  0.27  5.93 Source projection.g_two_pass.engine.accum[0]_DFFRE_Q_122_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT4_F_I3_LUT3_F_I2_LUT4_F_I3_LUT3_F_I2_LUT4_F_I3_LUT4_F_I2_LUT4_I2_I3_LUT4_I3_F_LUT4_F_I2_LUT3_I1_F_LUT4_I3_F_MUX2_LUT5_I0_O_MUX2_LUT5_O_S0_LUT4_I1_F_LUT4_I3_F_MUX2_LUT5_I0_O_LUT3_F_I1_LUT4_I1_I3_LUT3_F_1_I1_MUX2_LUT5_S0_1.O
+Info:    routing  0.91  6.84 Net projection.g_two_pass.engine.accum[0]_DFFRE_Q_122_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT4_F_I3_LUT3_F_I2_LUT4_F_I3_LUT3_F_I2_LUT4_F_I3_LUT4_F_I2_LUT4_I2_I3_LUT4_I3_F_LUT4_F_I2_LUT3_I1_F_LUT4_I3_F_MUX2_LUT5_I0_O_MUX2_LUT5_O_S0_LUT4_I1_F_LUT4_I3_F_MUX2_LUT5_I0_O_LUT3_F_I1_LUT4_I1_I3_LUT3_F_1_I1_MUX2_LUT5_S0_1_O[3] (6,7) -> (6,7)
+Info:                          Sink projection.g_two_pass.engine.accum[0]_DFFRE_Q_122_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT4_F_I3_LUT3_F_I2_LUT4_F_I3_LUT3_F_I2_LUT4_F_I3_LUT4_F_I2_LUT4_I2_I3_LUT4_I3_F_LUT4_F_I2_LUT3_I1_F_LUT4_I3_F_MUX2_LUT5_I0_O_MUX2_LUT5_O_S0_LUT4_I1_F_LUT4_I3_F_MUX2_LUT5_I0_O_LUT3_F_I1_LUT4_I1_I3_LUT3_F_1_I1_MUX2_LUT5_S0_O_LUT3_I2_F_LUT4_I3_F_LUT3_F_I2_LUT4_F.I3
+Info:                          Defined in:
+Info:                               /home/joelo/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/cells_map.v:130.20-130.21
+Info:      logic  0.37  7.21 Source projection.g_two_pass.engine.accum[0]_DFFRE_Q_122_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT4_F_I3_LUT3_F_I2_LUT4_F_I3_LUT3_F_I2_LUT4_F_I3_LUT4_F_I2_LUT4_I2_I3_LUT4_I3_F_LUT4_F_I2_LUT3_I1_F_LUT4_I3_F_MUX2_LUT5_I0_O_MUX2_LUT5_O_S0_LUT4_I1_F_LUT4_I3_F_MUX2_LUT5_I0_O_LUT3_F_I1_LUT4_I1_I3_LUT3_F_1_I1_MUX2_LUT5_S0_O_LUT3_I2_F_LUT4_I3_F_LUT3_F_I2_LUT4_F.F
+Info:    routing  0.91  8.11 Net projection.g_two_pass.engine.accum[0]_DFFRE_Q_122_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT4_F_I3_LUT3_F_I2_LUT4_F_I3_LUT3_F_I2_LUT4_F_I3_LUT4_F_I2_LUT4_I2_I3_LUT4_I3_F_LUT4_F_I2_LUT3_I1_F_LUT4_I3_F_MUX2_LUT5_I0_O_MUX2_LUT5_O_S0_LUT4_I1_F_LUT4_I3_F_MUX2_LUT5_I0_O_LUT3_F_I1_LUT4_I1_I3_LUT3_F_1_I1_MUX2_LUT5_S0_O_LUT3_I2_F_LUT4_I3_F_LUT3_F_I2[2] (6,7) -> (7,1)
+Info:                          Sink projection.g_two_pass.engine.accum[0]_DFFRE_Q_122_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT4_F_I3_LUT3_F_I2_LUT4_F_I3_LUT3_F_I2_LUT4_F_I3_LUT4_F_I2_LUT4_I2_I3_LUT4_I3_F_LUT4_F_I2_LUT3_I1_F_LUT4_I3_F_MUX2_LUT5_I0_O_MUX2_LUT5_O_S0_LUT4_I1_F_LUT4_I3_F_MUX2_LUT5_I0_O_LUT3_F_I1_LUT4_I1_I3_LUT3_F_1_I1_MUX2_LUT5_S0_O_LUT3_I2_F_LUT4_I3_F_LUT3_F.I2
+Info:                          Defined in:
+Info:                               /home/joelo/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/cells_map.v:130.20-130.21
+Info:      logic  0.46  8.58 Source projection.g_two_pass.engine.accum[0]_DFFRE_Q_122_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT4_F_I3_LUT3_F_I2_LUT4_F_I3_LUT3_F_I2_LUT4_F_I3_LUT4_F_I2_LUT4_I2_I3_LUT4_I3_F_LUT4_F_I2_LUT3_I1_F_LUT4_I3_F_MUX2_LUT5_I0_O_MUX2_LUT5_O_S0_LUT4_I1_F_LUT4_I3_F_MUX2_LUT5_I0_O_LUT3_F_I1_LUT4_I1_I3_LUT3_F_1_I1_MUX2_LUT5_S0_O_LUT3_I2_F_LUT4_I3_F_LUT3_F.F
+Info:    routing  0.66  9.24 Net projection.g_two_pass.engine.accum[0]_DFFRE_Q_122_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT4_F_I3_LUT3_F_I2_LUT4_F_I3_LUT3_F_I2_LUT4_F_I3_LUT4_F_I2_LUT4_I2_I3_LUT4_I3_F_LUT4_F_I2_LUT3_I1_F_LUT4_I3_F_MUX2_LUT5_I0_O_MUX2_LUT5_O_S0_LUT4_I1_F_LUT4_I3_F_MUX2_LUT5_I0_O_LUT3_F_I1_LUT4_I1_I3_LUT3_F_1_I1_MUX2_LUT5_S0_O_LUT3_I2_F_LUT4_I3_F[4] (7,1) -> (12,1)
+Info:                          Sink projection.g_two_pass.engine.g_array.g_coeff[0].coefficient.address_DFFRE_Q_2_D_ALU_SUM_CIN_ALU_COUT_SUM_LUT2_F_I1_LUT4_I3_F_LUT3_I2_F_LUT4_I3_F_LUT4_I3_F_LUT4_I3_F_MUX2_LUT5_O.S0
+Info:                          Defined in:
+Info:                               /home/joelo/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/cells_map.v:130.20-130.21
+Info:      logic  0.27  9.51 Source projection.g_two_pass.engine.g_array.g_coeff[0].coefficient.address_DFFRE_Q_2_D_ALU_SUM_CIN_ALU_COUT_SUM_LUT2_F_I1_LUT4_I3_F_LUT3_I2_F_LUT4_I3_F_LUT4_I3_F_LUT4_I3_F_MUX2_LUT5_O.O
+Info:    routing  0.82  10.33 Net projection.g_two_pass.engine.g_array.g_coeff[0].coefficient.address_DFFRE_Q_2_D_ALU_SUM_CIN_ALU_COUT_SUM_LUT2_F_I1_LUT4_I3_F_LUT3_I2_F_LUT4_I3_F_LUT4_I3_F_LUT4_I3_F[0] (12,1) -> (11,5)
+Info:                          Sink projection.g_two_pass.engine.accum[0]_DFFRE_Q_92_D_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_SUM_ALU_SUM_CIN_ALU_COUT_SUM_LUT4_F.I0
+Info:                          Defined in:
+Info:                               /home/joelo/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/cells_map.v:130.20-130.21
+Info:      logic  0.55  10.88 Source projection.g_two_pass.engine.accum[0]_DFFRE_Q_92_D_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_SUM_ALU_SUM_CIN_ALU_COUT_SUM_LUT4_F.F
+Info:    routing  0.97  11.85 Net projection.g_two_pass.engine.accum[0]_DFFRE_Q_92_D_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_SUM[2] (11,5) -> (17,7)
+Info:                          Sink projection.g_two_pass.engine.accum[0]_DFFRE_Q_62_D_LUT3_F.I2
+Info:                          Defined in:
+Info:                               /home/joelo/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/cells_map.v:130.20-130.21
+Info:      logic  0.46  12.31 Source projection.g_two_pass.engine.accum[0]_DFFRE_Q_62_D_LUT3_F.F
+Info:    routing  0.00  12.31 Net projection.g_two_pass.engine.accum[0]_DFFRE_Q_62_D (17,7) -> (17,7)
+Info:                          Sink projection.g_two_pass.engine.accum[0]_DFFRE_Q_62.D
+Info:      setup  0.04  12.35 Source projection.g_two_pass.engine.accum[0]_DFFRE_Q_62.D
+Info: 5.39 ns logic, 6.96 ns routing
+
+Info: Max frequency for clock 'projection.clk': 81.00 MHz (PASS at 27.00 MHz)
+
+Info: Slack histogram:
+Info:  legend: times are in ps
+Info:          * represents 8 endpoint(s)
+Info:          + represents [1,8) endpoint(s)
+Info: [ 24691,  25282) |*****+
+Info: [ 25282,  25873) |*********+
+Info: [ 25873,  26464) |+
+Info: [ 26464,  27055) |+
+Info: [ 27055,  27646) |***+
+Info: [ 27646,  28237) |************************+
+Info: [ 28237,  28828) |*************************************************+
+Info: [ 28828,  29419) |*************************+
+Info: [ 29419,  30010) |*********************+
+Info: [ 30010,  30601) |****************************************************+
+Info: [ 30601,  31192) |**************************************************+
+Info: [ 31192,  31783) |********************+
+Info: [ 31783,  32374) |****************+
+Info: [ 32374,  32965) |**********************+
+Info: [ 32965,  33556) |***********+
+Info: [ 33556,  34147) |*********+
+Info: [ 34147,  34738) |***********************************************+
+Info: [ 34738,  35329) |************************************************************
+Info: [ 35329,  35920) |***************************************************+
+Info: [ 35920,  36511) |*******************+
+
+Info: Program finished normally.

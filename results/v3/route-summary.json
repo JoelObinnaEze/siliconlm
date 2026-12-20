@@ -1,0 +1,3643 @@
+{
+  "d64-compact-fixed": {
+    "build_id": "ec716b590f708f0139c6d961beb0c353dc219ad19e5f27f69e6e3bfe3e2d013f",
+    "fmax": {
+      "controller.clk": {
+        "achieved": 57.41846466064453,
+        "constraint": 27
+      }
+    },
+    "model_id": "c0c2b95726b825a500358ba62cb12d59543fb875a2a7eeb8940eaf315e0a50f0",
+    "named_cells": {
+      "factor_datapath": {},
+      "immutable_nonbinary": {
+        "ALU": 9,
+        "DFFE": 31,
+        "DFFRE": 10,
+        "LUT1": 1142,
+        "LUT2": 721,
+        "LUT3": 1165,
+        "LUT4": 5923,
+        "MUX2_LUT5": 2862,
+        "MUX2_LUT6": 1125,
+        "MUX2_LUT7": 522,
+        "MUX2_LUT8": 218
+      },
+      "systolic_prefill": {},
+      "tied_head": {}
+    },
+    "packed": {
+      "ALU": {
+        "available": 15552,
+        "used": 1570
+      },
+      "ALU54D": {
+        "available": 24,
+        "used": 0
+      },
+      "BSRAM": {
+        "available": 46,
+        "used": 2
+      },
+      "BUFG": {
+        "available": 24,
+        "used": 1
+      },
+      "CLKDIV": {
+        "available": 8,
+        "used": 0
+      },
+      "CLKDIV2": {
+        "available": 16,
+        "used": 0
+      },
+      "DCS": {
+        "available": 8,
+        "used": 0
+      },
+      "DFF": {
+        "available": 15552,
+        "used": 2090
+      },
+      "DHCEN": {
+        "available": 24,
+        "used": 0
+      },
+      "DQCE": {
+        "available": 24,
+        "used": 0
+      },
+      "GND": {
+        "available": 1,
+        "used": 1
+      },
+      "GSR": {
+        "available": 1,
+        "used": 1
+      },
+      "GW_JTAG": {
+        "available": 1,
+        "used": 0
+      },
+      "IOB": {
+        "available": 66,
+        "used": 5
+      },
+      "IOLOGICI": {
+        "available": 384,
+        "used": 0
+      },
+      "IOLOGICO": {
+        "available": 384,
+        "used": 0
+      },
+      "LUT4": {
+        "available": 20736,
+        "used": 13631
+      },
+      "MULT18X18": {
+        "available": 48,
+        "used": 4
+      },
+      "MULT36X36": {
+        "available": 12,
+        "used": 0
+      },
+      "MULT9X9": {
+        "available": 96,
+        "used": 1
+      },
+      "MULTADDALU18X18": {
+        "available": 24,
+        "used": 0
+      },
+      "MULTALU18X18": {
+        "available": 24,
+        "used": 0
+      },
+      "MULTALU36X18": {
+        "available": 24,
+        "used": 0
+      },
+      "MUX2_LUT5": {
+        "available": 10368,
+        "used": 3149
+      },
+      "MUX2_LUT6": {
+        "available": 5184,
+        "used": 1167
+      },
+      "MUX2_LUT7": {
+        "available": 2592,
+        "used": 533
+      },
+      "MUX2_LUT8": {
+        "available": 2592,
+        "used": 222
+      },
+      "OSC": {
+        "available": 1,
+        "used": 0
+      },
+      "PADD18": {
+        "available": 48,
+        "used": 0
+      },
+      "PADD9": {
+        "available": 96,
+        "used": 0
+      },
+      "RAM16SDP4": {
+        "available": 648,
+        "used": 86
+      },
+      "VCC": {
+        "available": 1,
+        "used": 1
+      }
+    },
+    "routed": {
+      "ALU": {
+        "available": 15552,
+        "used": 1570
+      },
+      "ALU54D": {
+        "available": 24,
+        "used": 0
+      },
+      "BSRAM": {
+        "available": 46,
+        "used": 2
+      },
+      "BUFG": {
+        "available": 24,
+        "used": 1
+      },
+      "CLKDIV": {
+        "available": 8,
+        "used": 0
+      },
+      "CLKDIV2": {
+        "available": 16,
+        "used": 0
+      },
+      "DCS": {
+        "available": 8,
+        "used": 0
+      },
+      "DFF": {
+        "available": 15552,
+        "used": 1574
+      },
+      "DHCEN": {
+        "available": 24,
+        "used": 0
+      },
+      "DQCE": {
+        "available": 24,
+        "used": 0
+      },
+      "DUMMY_CELL": {
+        "available": 0,
+        "used": 17
+      },
+      "GND": {
+        "available": 1,
+        "used": 1
+      },
+      "GSR": {
+        "available": 1,
+        "used": 1
+      },
+      "GW_JTAG": {
+        "available": 1,
+        "used": 0
+      },
+      "IOB": {
+        "available": 66,
+        "used": 5
+      },
+      "IOLOGICI": {
+        "available": 384,
+        "used": 0
+      },
+      "IOLOGICO": {
+        "available": 384,
+        "used": 0
+      },
+      "LUT4": {
+        "available": 20736,
+        "used": 12283
+      },
+      "MULT18X18": {
+        "available": 48,
+        "used": 4
+      },
+      "MULT36X36": {
+        "available": 12,
+        "used": 0
+      },
+      "MULT9X9": {
+        "available": 96,
+        "used": 1
+      },
+      "MULTADDALU18X18": {
+        "available": 24,
+        "used": 0
+      },
+      "MULTALU18X18": {
+        "available": 24,
+        "used": 0
+      },
+      "MULTALU36X18": {
+        "available": 24,
+        "used": 0
+      },
+      "MUX2_LUT5": {
+        "available": 10368,
+        "used": 3149
+      },
+      "MUX2_LUT6": {
+        "available": 5184,
+        "used": 1167
+      },
+      "MUX2_LUT7": {
+        "available": 2592,
+        "used": 533
+      },
+      "MUX2_LUT8": {
+        "available": 2592,
+        "used": 222
+      },
+      "OSC": {
+        "available": 1,
+        "used": 0
+      },
+      "PADD18": {
+        "available": 48,
+        "used": 0
+      },
+      "PADD9": {
+        "available": 96,
+        "used": 0
+      },
+      "RAM16SDP4": {
+        "available": 648,
+        "used": 86
+      },
+      "VCC": {
+        "available": 1,
+        "used": 1
+      },
+      "rPLL": {
+        "available": 2,
+        "used": 0
+      }
+    },
+    "worst_slack_ns": 19.62103669794377
+  },
+  "d64-factor-all": {
+    "build_id": "dc3293cb93888d0660999feda498734b880d60e339e2d9289fda18ce50fe5b96",
+    "factors": {
+      "down": {
+        "baseline_bits_per_weight": 1.125,
+        "effective_bits_per_weight": 0.533203125,
+        "metadata_bytes": 66,
+        "padding_bits": 0,
+        "payload_bytes": 480,
+        "rank": 8,
+        "scale_bits": 2304,
+        "sign_bits": 1536
+      },
+      "k": {
+        "baseline_bits_per_weight": 1.25,
+        "effective_bits_per_weight": 0.751953125,
+        "metadata_bytes": 65,
+        "padding_bits": 0,
+        "payload_bytes": 320,
+        "rank": 8,
+        "scale_bits": 1536,
+        "sign_bits": 1024
+      },
+      "o": {
+        "baseline_bits_per_weight": 1.25,
+        "effective_bits_per_weight": 0.751953125,
+        "metadata_bytes": 65,
+        "padding_bits": 0,
+        "payload_bytes": 320,
+        "rank": 8,
+        "scale_bits": 1536,
+        "sign_bits": 1024
+      },
+      "q": {
+        "baseline_bits_per_weight": 1.25,
+        "effective_bits_per_weight": 0.75390625,
+        "metadata_bytes": 66,
+        "padding_bits": 0,
+        "payload_bytes": 320,
+        "rank": 8,
+        "scale_bits": 1536,
+        "sign_bits": 1024
+      },
+      "up": {
+        "baseline_bits_per_weight": 1.25,
+        "effective_bits_per_weight": 0.5341796875,
+        "metadata_bytes": 67,
+        "padding_bits": 0,
+        "payload_bytes": 480,
+        "rank": 8,
+        "scale_bits": 2304,
+        "sign_bits": 1536
+      },
+      "v": {
+        "baseline_bits_per_weight": 1.25,
+        "effective_bits_per_weight": 0.75390625,
+        "metadata_bytes": 66,
+        "padding_bits": 0,
+        "payload_bytes": 320,
+        "rank": 8,
+        "scale_bits": 1536,
+        "sign_bits": 1024
+      }
+    },
+    "fmax": {
+      "controller.clk": {
+        "achieved": 56.769798278808594,
+        "constraint": 27
+      }
+    },
+    "model_id": "3a105f6e655c9db002dee1993c8cabf2108428189e3dc3c1be81a21ce982727d",
+    "named_cells": {
+      "factor_datapath": {
+        "ALU": 179,
+        "DFF": 28,
+        "DFFE": 69,
+        "DFFRE": 45,
+        "DPX9B": 2,
+        "LUT1": 2681,
+        "LUT2": 552,
+        "LUT3": 824,
+        "LUT4": 2233,
+        "MULT18X18": 2,
+        "MUX2_LUT5": 2306,
+        "MUX2_LUT6": 985,
+        "MUX2_LUT7": 440,
+        "MUX2_LUT8": 170,
+        "RAM16SDP4": 12
+      },
+      "immutable_nonbinary": {
+        "DFFE": 18,
+        "LUT1": 65,
+        "LUT2": 302,
+        "LUT3": 344,
+        "LUT4": 996,
+        "MUX2_LUT5": 176,
+        "MUX2_LUT6": 1
+      },
+      "systolic_prefill": {},
+      "tied_head": {}
+    },
+    "packed": {
+      "ALU": {
+        "available": 15552,
+        "used": 1754
+      },
+      "ALU54D": {
+        "available": 24,
+        "used": 0
+      },
+      "BSRAM": {
+        "available": 46,
+        "used": 4
+      },
+      "BUFG": {
+        "available": 24,
+        "used": 1
+      },
+      "CLKDIV": {
+        "available": 8,
+        "used": 0
+      },
+      "CLKDIV2": {
+        "available": 16,
+        "used": 0
+      },
+      "DCS": {
+        "available": 8,
+        "used": 0
+      },
+      "DFF": {
+        "available": 15552,
+        "used": 2172
+      },
+      "DHCEN": {
+        "available": 24,
+        "used": 0
+      },
+      "DQCE": {
+        "available": 24,
+        "used": 0
+      },
+      "GND": {
+        "available": 1,
+        "used": 1
+      },
+      "GSR": {
+        "available": 1,
+        "used": 1
+      },
+      "GW_JTAG": {
+        "available": 1,
+        "used": 0
+      },
+      "IOB": {
+        "available": 66,
+        "used": 5
+      },
+      "IOLOGICI": {
+        "available": 384,
+        "used": 0
+      },
+      "IOLOGICO": {
+        "available": 384,
+        "used": 0
+      },
+      "LUT4": {
+        "available": 20736,
+        "used": 12729
+      },
+      "MULT18X18": {
+        "available": 48,
+        "used": 5
+      },
+      "MULT36X36": {
+        "available": 12,
+        "used": 0
+      },
+      "MULT9X9": {
+        "available": 96,
+        "used": 1
+      },
+      "MULTADDALU18X18": {
+        "available": 24,
+        "used": 0
+      },
+      "MULTALU18X18": {
+        "available": 24,
+        "used": 0
+      },
+      "MULTALU36X18": {
+        "available": 24,
+        "used": 0
+      },
+      "MUX2_LUT5": {
+        "available": 10368,
+        "used": 2734
+      },
+      "MUX2_LUT6": {
+        "available": 5184,
+        "used": 1015
+      },
+      "MUX2_LUT7": {
+        "available": 2592,
+        "used": 448
+      },
+      "MUX2_LUT8": {
+        "available": 2592,
+        "used": 172
+      },
+      "OSC": {
+        "available": 1,
+        "used": 0
+      },
+      "PADD18": {
+        "available": 48,
+        "used": 0
+      },
+      "PADD9": {
+        "available": 96,
+        "used": 0
+      },
+      "RAM16SDP4": {
+        "available": 648,
+        "used": 82
+      },
+      "VCC": {
+        "available": 1,
+        "used": 1
+      }
+    },
+    "routed": {
+      "ALU": {
+        "available": 15552,
+        "used": 1754
+      },
+      "ALU54D": {
+        "available": 24,
+        "used": 0
+      },
+      "BSRAM": {
+        "available": 46,
+        "used": 4
+      },
+      "BUFG": {
+        "available": 24,
+        "used": 1
+      },
+      "CLKDIV": {
+        "available": 8,
+        "used": 0
+      },
+      "CLKDIV2": {
+        "available": 16,
+        "used": 0
+      },
+      "DCS": {
+        "available": 8,
+        "used": 0
+      },
+      "DFF": {
+        "available": 15552,
+        "used": 1680
+      },
+      "DHCEN": {
+        "available": 24,
+        "used": 0
+      },
+      "DQCE": {
+        "available": 24,
+        "used": 0
+      },
+      "DUMMY_CELL": {
+        "available": 0,
+        "used": 21
+      },
+      "GND": {
+        "available": 1,
+        "used": 1
+      },
+      "GSR": {
+        "available": 1,
+        "used": 1
+      },
+      "GW_JTAG": {
+        "available": 1,
+        "used": 0
+      },
+      "IOB": {
+        "available": 66,
+        "used": 5
+      },
+      "IOLOGICI": {
+        "available": 384,
+        "used": 0
+      },
+      "IOLOGICO": {
+        "available": 384,
+        "used": 0
+      },
+      "LUT4": {
+        "available": 20736,
+        "used": 11267
+      },
+      "MULT18X18": {
+        "available": 48,
+        "used": 5
+      },
+      "MULT36X36": {
+        "available": 12,
+        "used": 0
+      },
+      "MULT9X9": {
+        "available": 96,
+        "used": 1
+      },
+      "MULTADDALU18X18": {
+        "available": 24,
+        "used": 0
+      },
+      "MULTALU18X18": {
+        "available": 24,
+        "used": 0
+      },
+      "MULTALU36X18": {
+        "available": 24,
+        "used": 0
+      },
+      "MUX2_LUT5": {
+        "available": 10368,
+        "used": 2734
+      },
+      "MUX2_LUT6": {
+        "available": 5184,
+        "used": 1015
+      },
+      "MUX2_LUT7": {
+        "available": 2592,
+        "used": 448
+      },
+      "MUX2_LUT8": {
+        "available": 2592,
+        "used": 172
+      },
+      "OSC": {
+        "available": 1,
+        "used": 0
+      },
+      "PADD18": {
+        "available": 48,
+        "used": 0
+      },
+      "PADD9": {
+        "available": 96,
+        "used": 0
+      },
+      "RAM16SDP4": {
+        "available": 648,
+        "used": 82
+      },
+      "VCC": {
+        "available": 1,
+        "used": 1
+      },
+      "rPLL": {
+        "available": 2,
+        "used": 0
+      }
+    },
+    "worst_slack_ns": 19.42203697857661
+  },
+  "d64-factor-all16": {
+    "build_id": "d942a321696414ea50a82a1cd035a2e77ff252e7552e1495c8c3c0570ae2e9ef",
+    "factors": {
+      "down": {
+        "baseline_bits_per_weight": 1.125,
+        "effective_bits_per_weight": 0.626953125,
+        "metadata_bytes": 66,
+        "padding_bits": 0,
+        "payload_bytes": 576,
+        "rank": 16,
+        "scale_bits": 1536,
+        "sign_bits": 3072
+      },
+      "k": {
+        "baseline_bits_per_weight": 1.25,
+        "effective_bits_per_weight": 0.876953125,
+        "metadata_bytes": 65,
+        "padding_bits": 0,
+        "payload_bytes": 384,
+        "rank": 16,
+        "scale_bits": 1024,
+        "sign_bits": 2048
+      },
+      "o": {
+        "baseline_bits_per_weight": 1.25,
+        "effective_bits_per_weight": 0.876953125,
+        "metadata_bytes": 65,
+        "padding_bits": 0,
+        "payload_bytes": 384,
+        "rank": 16,
+        "scale_bits": 1024,
+        "sign_bits": 2048
+      },
+      "q": {
+        "baseline_bits_per_weight": 1.25,
+        "effective_bits_per_weight": 0.87890625,
+        "metadata_bytes": 66,
+        "padding_bits": 0,
+        "payload_bytes": 384,
+        "rank": 16,
+        "scale_bits": 1024,
+        "sign_bits": 2048
+      },
+      "up": {
+        "baseline_bits_per_weight": 1.25,
+        "effective_bits_per_weight": 0.6279296875,
+        "metadata_bytes": 67,
+        "padding_bits": 0,
+        "payload_bytes": 576,
+        "rank": 16,
+        "scale_bits": 1536,
+        "sign_bits": 3072
+      },
+      "v": {
+        "baseline_bits_per_weight": 1.25,
+        "effective_bits_per_weight": 0.87890625,
+        "metadata_bytes": 66,
+        "padding_bits": 0,
+        "payload_bytes": 384,
+        "rank": 16,
+        "scale_bits": 1024,
+        "sign_bits": 2048
+      }
+    },
+    "fmax": {
+      "controller.clk": {
+        "achieved": 55.8628044128418,
+        "constraint": 27
+      }
+    },
+    "model_id": "3dc579d421c3cc786a48ad7cdbcca52d9b8e45380dbe2a49199df096a28c846c",
+    "named_cells": {
+      "factor_datapath": {
+        "ALU": 174,
+        "DFF": 29,
+        "DFFE": 61,
+        "DFFRE": 45,
+        "DPX9B": 2,
+        "LUT1": 4403,
+        "LUT2": 746,
+        "LUT3": 1085,
+        "LUT4": 2980,
+        "MULT18X18": 2,
+        "MUX2_LUT5": 3789,
+        "MUX2_LUT6": 1666,
+        "MUX2_LUT7": 737,
+        "MUX2_LUT8": 247,
+        "RAM16SDP4": 12
+      },
+      "immutable_nonbinary": {
+        "DFFE": 18,
+        "LUT1": 70,
+        "LUT2": 288,
+        "LUT3": 365,
+        "LUT4": 1001,
+        "MUX2_LUT5": 166,
+        "MUX2_LUT6": 1
+      },
+      "systolic_prefill": {},
+      "tied_head": {}
+    },
+    "packed": {
+      "ALU": {
+        "available": 15552,
+        "used": 1708
+      },
+      "ALU54D": {
+        "available": 24,
+        "used": 0
+      },
+      "BSRAM": {
+        "available": 46,
+        "used": 4
+      },
+      "BUFG": {
+        "available": 24,
+        "used": 1
+      },
+      "CLKDIV": {
+        "available": 8,
+        "used": 0
+      },
+      "CLKDIV2": {
+        "available": 16,
+        "used": 0
+      },
+      "DCS": {
+        "available": 8,
+        "used": 0
+      },
+      "DFF": {
+        "available": 15552,
+        "used": 2165
+      },
+      "DHCEN": {
+        "available": 24,
+        "used": 0
+      },
+      "DQCE": {
+        "available": 24,
+        "used": 0
+      },
+      "GND": {
+        "available": 1,
+        "used": 1
+      },
+      "GSR": {
+        "available": 1,
+        "used": 1
+      },
+      "GW_JTAG": {
+        "available": 1,
+        "used": 0
+      },
+      "IOB": {
+        "available": 66,
+        "used": 5
+      },
+      "IOLOGICI": {
+        "available": 384,
+        "used": 0
+      },
+      "IOLOGICO": {
+        "available": 384,
+        "used": 0
+      },
+      "LUT4": {
+        "available": 20736,
+        "used": 15554
+      },
+      "MULT18X18": {
+        "available": 48,
+        "used": 5
+      },
+      "MULT36X36": {
+        "available": 12,
+        "used": 0
+      },
+      "MULT9X9": {
+        "available": 96,
+        "used": 1
+      },
+      "MULTADDALU18X18": {
+        "available": 24,
+        "used": 0
+      },
+      "MULTALU18X18": {
+        "available": 24,
+        "used": 0
+      },
+      "MULTALU36X18": {
+        "available": 24,
+        "used": 0
+      },
+      "MUX2_LUT5": {
+        "available": 10368,
+        "used": 4191
+      },
+      "MUX2_LUT6": {
+        "available": 5184,
+        "used": 1686
+      },
+      "MUX2_LUT7": {
+        "available": 2592,
+        "used": 743
+      },
+      "MUX2_LUT8": {
+        "available": 2592,
+        "used": 249
+      },
+      "OSC": {
+        "available": 1,
+        "used": 0
+      },
+      "PADD18": {
+        "available": 48,
+        "used": 0
+      },
+      "PADD9": {
+        "available": 96,
+        "used": 0
+      },
+      "RAM16SDP4": {
+        "available": 648,
+        "used": 82
+      },
+      "VCC": {
+        "available": 1,
+        "used": 1
+      }
+    },
+    "routed": {
+      "ALU": {
+        "available": 15552,
+        "used": 1708
+      },
+      "ALU54D": {
+        "available": 24,
+        "used": 0
+      },
+      "BSRAM": {
+        "available": 46,
+        "used": 4
+      },
+      "BUFG": {
+        "available": 24,
+        "used": 1
+      },
+      "CLKDIV": {
+        "available": 8,
+        "used": 0
+      },
+      "CLKDIV2": {
+        "available": 16,
+        "used": 0
+      },
+      "DCS": {
+        "available": 8,
+        "used": 0
+      },
+      "DFF": {
+        "available": 15552,
+        "used": 1673
+      },
+      "DHCEN": {
+        "available": 24,
+        "used": 0
+      },
+      "DQCE": {
+        "available": 24,
+        "used": 0
+      },
+      "DUMMY_CELL": {
+        "available": 0,
+        "used": 21
+      },
+      "GND": {
+        "available": 1,
+        "used": 1
+      },
+      "GSR": {
+        "available": 1,
+        "used": 1
+      },
+      "GW_JTAG": {
+        "available": 1,
+        "used": 0
+      },
+      "IOB": {
+        "available": 66,
+        "used": 5
+      },
+      "IOLOGICI": {
+        "available": 384,
+        "used": 0
+      },
+      "IOLOGICO": {
+        "available": 384,
+        "used": 0
+      },
+      "LUT4": {
+        "available": 20736,
+        "used": 14138
+      },
+      "MULT18X18": {
+        "available": 48,
+        "used": 5
+      },
+      "MULT36X36": {
+        "available": 12,
+        "used": 0
+      },
+      "MULT9X9": {
+        "available": 96,
+        "used": 1
+      },
+      "MULTADDALU18X18": {
+        "available": 24,
+        "used": 0
+      },
+      "MULTALU18X18": {
+        "available": 24,
+        "used": 0
+      },
+      "MULTALU36X18": {
+        "available": 24,
+        "used": 0
+      },
+      "MUX2_LUT5": {
+        "available": 10368,
+        "used": 4191
+      },
+      "MUX2_LUT6": {
+        "available": 5184,
+        "used": 1686
+      },
+      "MUX2_LUT7": {
+        "available": 2592,
+        "used": 743
+      },
+      "MUX2_LUT8": {
+        "available": 2592,
+        "used": 249
+      },
+      "OSC": {
+        "available": 1,
+        "used": 0
+      },
+      "PADD18": {
+        "available": 48,
+        "used": 0
+      },
+      "PADD9": {
+        "available": 96,
+        "used": 0
+      },
+      "RAM16SDP4": {
+        "available": 648,
+        "used": 82
+      },
+      "VCC": {
+        "available": 1,
+        "used": 1
+      },
+      "rPLL": {
+        "available": 2,
+        "used": 0
+      }
+    },
+    "worst_slack_ns": 19.136038143216393
+  },
+  "d64-factor-keep-q": {
+    "build_id": "b7d6171301a0d47aa1aeacad6520650da8adb1651b1b119795b1b66aa8645f62",
+    "factors": {
+      "down": {
+        "baseline_bits_per_weight": 1.125,
+        "effective_bits_per_weight": 0.4384765625,
+        "metadata_bytes": 65,
+        "padding_bits": 0,
+        "payload_bytes": 384,
+        "rank": 8,
+        "scale_bits": 1536,
+        "sign_bits": 1536
+      },
+      "k": {
+        "baseline_bits_per_weight": 1.25,
+        "effective_bits_per_weight": 0.625,
+        "metadata_bytes": 64,
+        "padding_bits": 0,
+        "payload_bytes": 256,
+        "rank": 8,
+        "scale_bits": 1024,
+        "sign_bits": 1024
+      },
+      "o": {
+        "baseline_bits_per_weight": 1.25,
+        "effective_bits_per_weight": 0.625,
+        "metadata_bytes": 64,
+        "padding_bits": 0,
+        "payload_bytes": 256,
+        "rank": 8,
+        "scale_bits": 1024,
+        "sign_bits": 1024
+      },
+      "up": {
+        "baseline_bits_per_weight": 1.25,
+        "effective_bits_per_weight": 0.4384765625,
+        "metadata_bytes": 65,
+        "padding_bits": 0,
+        "payload_bytes": 384,
+        "rank": 8,
+        "scale_bits": 1536,
+        "sign_bits": 1536
+      },
+      "v": {
+        "baseline_bits_per_weight": 1.25,
+        "effective_bits_per_weight": 0.626953125,
+        "metadata_bytes": 65,
+        "padding_bits": 0,
+        "payload_bytes": 256,
+        "rank": 8,
+        "scale_bits": 1024,
+        "sign_bits": 1024
+      }
+    },
+    "fmax": {
+      "controller.clk": {
+        "achieved": 58.9553108215332,
+        "constraint": 27
+      }
+    },
+    "model_id": "310cdf08634e37b2a92513eaaad5938cd504580173a04ea4067d1b9a99767dd7",
+    "named_cells": {
+      "factor_datapath": {
+        "ALU": 175,
+        "DFF": 27,
+        "DFFE": 61,
+        "DFFRE": 45,
+        "DPX9B": 2,
+        "LUT1": 1148,
+        "LUT2": 408,
+        "LUT3": 550,
+        "LUT4": 1615,
+        "MULT18X18": 2,
+        "MUX2_LUT5": 1201,
+        "MUX2_LUT6": 430,
+        "MUX2_LUT7": 172,
+        "MUX2_LUT8": 54,
+        "RAM16SDP4": 12
+      },
+      "immutable_nonbinary": {
+        "ALU": 9,
+        "DFFE": 18,
+        "DFFRE": 22,
+        "LUT1": 119,
+        "LUT2": 410,
+        "LUT3": 526,
+        "LUT4": 1612,
+        "MUX2_LUT5": 315,
+        "MUX2_LUT6": 19,
+        "MUX2_LUT7": 6,
+        "MUX2_LUT8": 2
+      },
+      "systolic_prefill": {},
+      "tied_head": {}
+    },
+    "packed": {
+      "ALU": {
+        "available": 15552,
+        "used": 1910
+      },
+      "ALU54D": {
+        "available": 24,
+        "used": 0
+      },
+      "BSRAM": {
+        "available": 46,
+        "used": 4
+      },
+      "BUFG": {
+        "available": 24,
+        "used": 1
+      },
+      "CLKDIV": {
+        "available": 8,
+        "used": 0
+      },
+      "CLKDIV2": {
+        "available": 16,
+        "used": 0
+      },
+      "DCS": {
+        "available": 8,
+        "used": 0
+      },
+      "DFF": {
+        "available": 15552,
+        "used": 2456
+      },
+      "DHCEN": {
+        "available": 24,
+        "used": 0
+      },
+      "DQCE": {
+        "available": 24,
+        "used": 0
+      },
+      "GND": {
+        "available": 1,
+        "used": 1
+      },
+      "GSR": {
+        "available": 1,
+        "used": 1
+      },
+      "GW_JTAG": {
+        "available": 1,
+        "used": 0
+      },
+      "IOB": {
+        "available": 66,
+        "used": 5
+      },
+      "IOLOGICI": {
+        "available": 384,
+        "used": 0
+      },
+      "IOLOGICO": {
+        "available": 384,
+        "used": 0
+      },
+      "LUT4": {
+        "available": 20736,
+        "used": 11901
+      },
+      "MULT18X18": {
+        "available": 48,
+        "used": 6
+      },
+      "MULT36X36": {
+        "available": 12,
+        "used": 0
+      },
+      "MULT9X9": {
+        "available": 96,
+        "used": 1
+      },
+      "MULTADDALU18X18": {
+        "available": 24,
+        "used": 0
+      },
+      "MULTALU18X18": {
+        "available": 24,
+        "used": 0
+      },
+      "MULTALU36X18": {
+        "available": 24,
+        "used": 0
+      },
+      "MUX2_LUT5": {
+        "available": 10368,
+        "used": 1801
+      },
+      "MUX2_LUT6": {
+        "available": 5184,
+        "used": 487
+      },
+      "MUX2_LUT7": {
+        "available": 2592,
+        "used": 190
+      },
+      "MUX2_LUT8": {
+        "available": 2592,
+        "used": 56
+      },
+      "OSC": {
+        "available": 1,
+        "used": 0
+      },
+      "PADD18": {
+        "available": 48,
+        "used": 0
+      },
+      "PADD9": {
+        "available": 96,
+        "used": 0
+      },
+      "RAM16SDP4": {
+        "available": 648,
+        "used": 122
+      },
+      "VCC": {
+        "available": 1,
+        "used": 1
+      }
+    },
+    "routed": {
+      "ALU": {
+        "available": 15552,
+        "used": 1910
+      },
+      "ALU54D": {
+        "available": 24,
+        "used": 0
+      },
+      "BSRAM": {
+        "available": 46,
+        "used": 4
+      },
+      "BUFG": {
+        "available": 24,
+        "used": 1
+      },
+      "CLKDIV": {
+        "available": 8,
+        "used": 0
+      },
+      "CLKDIV2": {
+        "available": 16,
+        "used": 0
+      },
+      "DCS": {
+        "available": 8,
+        "used": 0
+      },
+      "DFF": {
+        "available": 15552,
+        "used": 1724
+      },
+      "DHCEN": {
+        "available": 24,
+        "used": 0
+      },
+      "DQCE": {
+        "available": 24,
+        "used": 0
+      },
+      "DUMMY_CELL": {
+        "available": 0,
+        "used": 25
+      },
+      "GND": {
+        "available": 1,
+        "used": 1
+      },
+      "GSR": {
+        "available": 1,
+        "used": 1
+      },
+      "GW_JTAG": {
+        "available": 1,
+        "used": 0
+      },
+      "IOB": {
+        "available": 66,
+        "used": 5
+      },
+      "IOLOGICI": {
+        "available": 384,
+        "used": 0
+      },
+      "IOLOGICO": {
+        "available": 384,
+        "used": 0
+      },
+      "LUT4": {
+        "available": 20736,
+        "used": 10136
+      },
+      "MULT18X18": {
+        "available": 48,
+        "used": 6
+      },
+      "MULT36X36": {
+        "available": 12,
+        "used": 0
+      },
+      "MULT9X9": {
+        "available": 96,
+        "used": 1
+      },
+      "MULTADDALU18X18": {
+        "available": 24,
+        "used": 0
+      },
+      "MULTALU18X18": {
+        "available": 24,
+        "used": 0
+      },
+      "MULTALU36X18": {
+        "available": 24,
+        "used": 0
+      },
+      "MUX2_LUT5": {
+        "available": 10368,
+        "used": 1801
+      },
+      "MUX2_LUT6": {
+        "available": 5184,
+        "used": 487
+      },
+      "MUX2_LUT7": {
+        "available": 2592,
+        "used": 190
+      },
+      "MUX2_LUT8": {
+        "available": 2592,
+        "used": 56
+      },
+      "OSC": {
+        "available": 1,
+        "used": 0
+      },
+      "PADD18": {
+        "available": 48,
+        "used": 0
+      },
+      "PADD9": {
+        "available": 96,
+        "used": 0
+      },
+      "RAM16SDP4": {
+        "available": 648,
+        "used": 122
+      },
+      "VCC": {
+        "available": 1,
+        "used": 1
+      },
+      "rPLL": {
+        "available": 2,
+        "used": 0
+      }
+    },
+    "worst_slack_ns": 20.075036734347535
+  },
+  "d64-factor-pair": {
+    "build_id": "2bac4df9dd21c40eba1d10913f5a3b57b00938f8a1dcddd9302f37273c35eeb0",
+    "factors": {
+      "k": {
+        "baseline_bits_per_weight": 1.25,
+        "effective_bits_per_weight": 0.62109375,
+        "metadata_bytes": 62,
+        "padding_bits": 0,
+        "payload_bytes": 256,
+        "rank": 8,
+        "scale_bits": 1024,
+        "sign_bits": 1024
+      },
+      "q": {
+        "baseline_bits_per_weight": 1.25,
+        "effective_bits_per_weight": 0.625,
+        "metadata_bytes": 64,
+        "padding_bits": 0,
+        "payload_bytes": 256,
+        "rank": 8,
+        "scale_bits": 1024,
+        "sign_bits": 1024
+      }
+    },
+    "fmax": {
+      "controller.clk": {
+        "achieved": 58.163204193115234,
+        "constraint": 27
+      }
+    },
+    "model_id": "7b24b621e19f2c7037b691be8a371bbf1d73bd766c4da9eb91d0543cee94bda6",
+    "named_cells": {
+      "factor_datapath": {
+        "ALU": 175,
+        "DFF": 27,
+        "DFFE": 54,
+        "DFFRE": 52,
+        "DPX9B": 2,
+        "LUT1": 312,
+        "LUT2": 208,
+        "LUT3": 295,
+        "LUT4": 673,
+        "MULT18X18": 2,
+        "MUX2_LUT5": 404,
+        "MUX2_LUT6": 116,
+        "MUX2_LUT7": 46,
+        "MUX2_LUT8": 15,
+        "RAM16SDP4": 12
+      },
+      "immutable_nonbinary": {
+        "ALU": 9,
+        "DFFE": 31,
+        "DFFRE": 10,
+        "LUT1": 81,
+        "LUT2": 362,
+        "LUT3": 488,
+        "LUT4": 1294,
+        "MUX2_LUT5": 229,
+        "MUX2_LUT6": 3
+      },
+      "systolic_prefill": {},
+      "tied_head": {}
+    },
+    "packed": {
+      "ALU": {
+        "available": 15552,
+        "used": 1932
+      },
+      "ALU54D": {
+        "available": 24,
+        "used": 0
+      },
+      "BSRAM": {
+        "available": 46,
+        "used": 4
+      },
+      "BUFG": {
+        "available": 24,
+        "used": 1
+      },
+      "CLKDIV": {
+        "available": 8,
+        "used": 0
+      },
+      "CLKDIV2": {
+        "available": 16,
+        "used": 0
+      },
+      "DCS": {
+        "available": 8,
+        "used": 0
+      },
+      "DFF": {
+        "available": 15552,
+        "used": 2457
+      },
+      "DHCEN": {
+        "available": 24,
+        "used": 0
+      },
+      "DQCE": {
+        "available": 24,
+        "used": 0
+      },
+      "GND": {
+        "available": 1,
+        "used": 1
+      },
+      "GSR": {
+        "available": 1,
+        "used": 1
+      },
+      "GW_JTAG": {
+        "available": 1,
+        "used": 0
+      },
+      "IOB": {
+        "available": 66,
+        "used": 5
+      },
+      "IOLOGICI": {
+        "available": 384,
+        "used": 0
+      },
+      "IOLOGICO": {
+        "available": 384,
+        "used": 0
+      },
+      "LUT4": {
+        "available": 20736,
+        "used": 13799
+      },
+      "MULT18X18": {
+        "available": 48,
+        "used": 6
+      },
+      "MULT36X36": {
+        "available": 12,
+        "used": 0
+      },
+      "MULT9X9": {
+        "available": 96,
+        "used": 0
+      },
+      "MULTADDALU18X18": {
+        "available": 24,
+        "used": 0
+      },
+      "MULTALU18X18": {
+        "available": 24,
+        "used": 0
+      },
+      "MULTALU36X18": {
+        "available": 24,
+        "used": 0
+      },
+      "MUX2_LUT5": {
+        "available": 10368,
+        "used": 2506
+      },
+      "MUX2_LUT6": {
+        "available": 5184,
+        "used": 779
+      },
+      "MUX2_LUT7": {
+        "available": 2592,
+        "used": 348
+      },
+      "MUX2_LUT8": {
+        "available": 2592,
+        "used": 144
+      },
+      "OSC": {
+        "available": 1,
+        "used": 0
+      },
+      "PADD18": {
+        "available": 48,
+        "used": 0
+      },
+      "PADD9": {
+        "available": 96,
+        "used": 0
+      },
+      "RAM16SDP4": {
+        "available": 648,
+        "used": 122
+      },
+      "VCC": {
+        "available": 1,
+        "used": 1
+      }
+    },
+    "routed": {
+      "ALU": {
+        "available": 15552,
+        "used": 1932
+      },
+      "ALU54D": {
+        "available": 24,
+        "used": 0
+      },
+      "BSRAM": {
+        "available": 46,
+        "used": 4
+      },
+      "BUFG": {
+        "available": 24,
+        "used": 1
+      },
+      "CLKDIV": {
+        "available": 8,
+        "used": 0
+      },
+      "CLKDIV2": {
+        "available": 16,
+        "used": 0
+      },
+      "DCS": {
+        "available": 8,
+        "used": 0
+      },
+      "DFF": {
+        "available": 15552,
+        "used": 1725
+      },
+      "DHCEN": {
+        "available": 24,
+        "used": 0
+      },
+      "DQCE": {
+        "available": 24,
+        "used": 0
+      },
+      "DUMMY_CELL": {
+        "available": 0,
+        "used": 24
+      },
+      "GND": {
+        "available": 1,
+        "used": 1
+      },
+      "GSR": {
+        "available": 1,
+        "used": 1
+      },
+      "GW_JTAG": {
+        "available": 1,
+        "used": 0
+      },
+      "IOB": {
+        "available": 66,
+        "used": 5
+      },
+      "IOLOGICI": {
+        "available": 384,
+        "used": 0
+      },
+      "IOLOGICO": {
+        "available": 384,
+        "used": 0
+      },
+      "LUT4": {
+        "available": 20736,
+        "used": 11977
+      },
+      "MULT18X18": {
+        "available": 48,
+        "used": 6
+      },
+      "MULT36X36": {
+        "available": 12,
+        "used": 0
+      },
+      "MULT9X9": {
+        "available": 96,
+        "used": 0
+      },
+      "MULTADDALU18X18": {
+        "available": 24,
+        "used": 0
+      },
+      "MULTALU18X18": {
+        "available": 24,
+        "used": 0
+      },
+      "MULTALU36X18": {
+        "available": 24,
+        "used": 0
+      },
+      "MUX2_LUT5": {
+        "available": 10368,
+        "used": 2506
+      },
+      "MUX2_LUT6": {
+        "available": 5184,
+        "used": 779
+      },
+      "MUX2_LUT7": {
+        "available": 2592,
+        "used": 348
+      },
+      "MUX2_LUT8": {
+        "available": 2592,
+        "used": 144
+      },
+      "OSC": {
+        "available": 1,
+        "used": 0
+      },
+      "PADD18": {
+        "available": 48,
+        "used": 0
+      },
+      "PADD9": {
+        "available": 96,
+        "used": 0
+      },
+      "RAM16SDP4": {
+        "available": 648,
+        "used": 122
+      },
+      "VCC": {
+        "available": 1,
+        "used": 1
+      },
+      "rPLL": {
+        "available": 2,
+        "used": 0
+      }
+    },
+    "worst_slack_ns": 19.844036515955537
+  },
+  "d64-factor-q8": {
+    "build_id": "aa084f0a2b52742b64196944b46af6c1435d9c4b2c7f8f12e42c7f380e3e7806",
+    "factors": {
+      "q": {
+        "baseline_bits_per_weight": 1.25,
+        "effective_bits_per_weight": 0.748046875,
+        "metadata_bytes": 63,
+        "padding_bits": 0,
+        "payload_bytes": 320,
+        "rank": 8,
+        "scale_bits": 1536,
+        "sign_bits": 1024
+      }
+    },
+    "fmax": {
+      "controller.clk": {
+        "achieved": 57.37893295288086,
+        "constraint": 27
+      }
+    },
+    "model_id": "8dacfe442ebbbceb8324a199936d81079b5dae51350af2a43d4b6ef4fa359bb6",
+    "named_cells": {
+      "factor_datapath": {
+        "ALU": 179,
+        "DFF": 27,
+        "DFFE": 58,
+        "DFFRE": 56,
+        "DPX9B": 2,
+        "LUT1": 156,
+        "LUT2": 122,
+        "LUT3": 177,
+        "LUT4": 458,
+        "MULT18X18": 2,
+        "MUX2_LUT5": 227,
+        "MUX2_LUT6": 50,
+        "MUX2_LUT7": 14,
+        "MUX2_LUT8": 3,
+        "RAM16SDP4": 12
+      },
+      "immutable_nonbinary": {
+        "ALU": 9,
+        "DFFE": 31,
+        "DFFRE": 10,
+        "LUT1": 969,
+        "LUT2": 625,
+        "LUT3": 1181,
+        "LUT4": 5365,
+        "MUX2_LUT5": 2545,
+        "MUX2_LUT6": 992,
+        "MUX2_LUT7": 467,
+        "MUX2_LUT8": 196
+      },
+      "systolic_prefill": {},
+      "tied_head": {}
+    },
+    "packed": {
+      "ALU": {
+        "available": 15552,
+        "used": 1960
+      },
+      "ALU54D": {
+        "available": 24,
+        "used": 0
+      },
+      "BSRAM": {
+        "available": 46,
+        "used": 4
+      },
+      "BUFG": {
+        "available": 24,
+        "used": 1
+      },
+      "CLKDIV": {
+        "available": 8,
+        "used": 0
+      },
+      "CLKDIV2": {
+        "available": 16,
+        "used": 0
+      },
+      "DCS": {
+        "available": 8,
+        "used": 0
+      },
+      "DFF": {
+        "available": 15552,
+        "used": 2465
+      },
+      "DHCEN": {
+        "available": 24,
+        "used": 0
+      },
+      "DQCE": {
+        "available": 24,
+        "used": 0
+      },
+      "GND": {
+        "available": 1,
+        "used": 1
+      },
+      "GSR": {
+        "available": 1,
+        "used": 1
+      },
+      "GW_JTAG": {
+        "available": 1,
+        "used": 0
+      },
+      "IOB": {
+        "available": 66,
+        "used": 5
+      },
+      "IOLOGICI": {
+        "available": 384,
+        "used": 0
+      },
+      "IOLOGICO": {
+        "available": 384,
+        "used": 0
+      },
+      "LUT4": {
+        "available": 20736,
+        "used": 14780
+      },
+      "MULT18X18": {
+        "available": 48,
+        "used": 6
+      },
+      "MULT36X36": {
+        "available": 12,
+        "used": 0
+      },
+      "MULT9X9": {
+        "available": 96,
+        "used": 0
+      },
+      "MULTADDALU18X18": {
+        "available": 24,
+        "used": 0
+      },
+      "MULTALU18X18": {
+        "available": 24,
+        "used": 0
+      },
+      "MULTALU36X18": {
+        "available": 24,
+        "used": 0
+      },
+      "MUX2_LUT5": {
+        "available": 10368,
+        "used": 3100
+      },
+      "MUX2_LUT6": {
+        "available": 5184,
+        "used": 1087
+      },
+      "MUX2_LUT7": {
+        "available": 2592,
+        "used": 493
+      },
+      "MUX2_LUT8": {
+        "available": 2592,
+        "used": 203
+      },
+      "OSC": {
+        "available": 1,
+        "used": 0
+      },
+      "PADD18": {
+        "available": 48,
+        "used": 0
+      },
+      "PADD9": {
+        "available": 96,
+        "used": 0
+      },
+      "RAM16SDP4": {
+        "available": 648,
+        "used": 122
+      },
+      "VCC": {
+        "available": 1,
+        "used": 1
+      }
+    },
+    "routed": {
+      "ALU": {
+        "available": 15552,
+        "used": 1960
+      },
+      "ALU54D": {
+        "available": 24,
+        "used": 0
+      },
+      "BSRAM": {
+        "available": 46,
+        "used": 4
+      },
+      "BUFG": {
+        "available": 24,
+        "used": 1
+      },
+      "CLKDIV": {
+        "available": 8,
+        "used": 0
+      },
+      "CLKDIV2": {
+        "available": 16,
+        "used": 0
+      },
+      "DCS": {
+        "available": 8,
+        "used": 0
+      },
+      "DFF": {
+        "available": 15552,
+        "used": 1733
+      },
+      "DHCEN": {
+        "available": 24,
+        "used": 0
+      },
+      "DQCE": {
+        "available": 24,
+        "used": 0
+      },
+      "DUMMY_CELL": {
+        "available": 0,
+        "used": 24
+      },
+      "GND": {
+        "available": 1,
+        "used": 1
+      },
+      "GSR": {
+        "available": 1,
+        "used": 1
+      },
+      "GW_JTAG": {
+        "available": 1,
+        "used": 0
+      },
+      "IOB": {
+        "available": 66,
+        "used": 5
+      },
+      "IOLOGICI": {
+        "available": 384,
+        "used": 0
+      },
+      "IOLOGICO": {
+        "available": 384,
+        "used": 0
+      },
+      "LUT4": {
+        "available": 20736,
+        "used": 12917
+      },
+      "MULT18X18": {
+        "available": 48,
+        "used": 6
+      },
+      "MULT36X36": {
+        "available": 12,
+        "used": 0
+      },
+      "MULT9X9": {
+        "available": 96,
+        "used": 0
+      },
+      "MULTADDALU18X18": {
+        "available": 24,
+        "used": 0
+      },
+      "MULTALU18X18": {
+        "available": 24,
+        "used": 0
+      },
+      "MULTALU36X18": {
+        "available": 24,
+        "used": 0
+      },
+      "MUX2_LUT5": {
+        "available": 10368,
+        "used": 3100
+      },
+      "MUX2_LUT6": {
+        "available": 5184,
+        "used": 1087
+      },
+      "MUX2_LUT7": {
+        "available": 2592,
+        "used": 493
+      },
+      "MUX2_LUT8": {
+        "available": 2592,
+        "used": 203
+      },
+      "OSC": {
+        "available": 1,
+        "used": 0
+      },
+      "PADD18": {
+        "available": 48,
+        "used": 0
+      },
+      "PADD9": {
+        "available": 96,
+        "used": 0
+      },
+      "RAM16SDP4": {
+        "available": 648,
+        "used": 122
+      },
+      "VCC": {
+        "available": 1,
+        "used": 1
+      },
+      "rPLL": {
+        "available": 2,
+        "used": 0
+      }
+    },
+    "worst_slack_ns": 19.609037795203935
+  },
+  "d64-factor-tuned": {
+    "build_id": "8f529b80aeefdb0ab04286aaeb2e7b2c9b3ace27d6f743cb0beda4ecf49f3b51",
+    "factors": {
+      "down": {
+        "baseline_bits_per_weight": 1.125,
+        "effective_bits_per_weight": 0.4384765625,
+        "metadata_bytes": 65,
+        "padding_bits": 0,
+        "payload_bytes": 384,
+        "rank": 8,
+        "scale_bits": 1536,
+        "sign_bits": 1536
+      },
+      "k": {
+        "baseline_bits_per_weight": 1.25,
+        "effective_bits_per_weight": 0.625,
+        "metadata_bytes": 64,
+        "padding_bits": 0,
+        "payload_bytes": 256,
+        "rank": 8,
+        "scale_bits": 1024,
+        "sign_bits": 1024
+      },
+      "o": {
+        "baseline_bits_per_weight": 1.25,
+        "effective_bits_per_weight": 0.625,
+        "metadata_bytes": 64,
+        "padding_bits": 0,
+        "payload_bytes": 256,
+        "rank": 8,
+        "scale_bits": 1024,
+        "sign_bits": 1024
+      },
+      "q": {
+        "baseline_bits_per_weight": 1.25,
+        "effective_bits_per_weight": 0.625,
+        "metadata_bytes": 64,
+        "padding_bits": 0,
+        "payload_bytes": 256,
+        "rank": 8,
+        "scale_bits": 1024,
+        "sign_bits": 1024
+      },
+      "up": {
+        "baseline_bits_per_weight": 1.25,
+        "effective_bits_per_weight": 0.439453125,
+        "metadata_bytes": 66,
+        "padding_bits": 0,
+        "payload_bytes": 384,
+        "rank": 8,
+        "scale_bits": 1536,
+        "sign_bits": 1536
+      },
+      "v": {
+        "baseline_bits_per_weight": 1.25,
+        "effective_bits_per_weight": 0.626953125,
+        "metadata_bytes": 65,
+        "padding_bits": 0,
+        "payload_bytes": 256,
+        "rank": 8,
+        "scale_bits": 1024,
+        "sign_bits": 1024
+      }
+    },
+    "fmax": {
+      "controller.clk": {
+        "achieved": 55.70100021362305,
+        "constraint": 27
+      }
+    },
+    "model_id": "76b48a5620d28010e7143a1a84ece383c5fdfbaaa4d9b29b1681f3d263b63168",
+    "named_cells": {
+      "factor_datapath": {
+        "ALU": 175,
+        "DFF": 28,
+        "DFFE": 61,
+        "DFFRE": 45,
+        "DPX9B": 2,
+        "LUT1": 2124,
+        "LUT2": 465,
+        "LUT3": 691,
+        "LUT4": 1967,
+        "MULT18X18": 2,
+        "MUX2_LUT5": 1994,
+        "MUX2_LUT6": 810,
+        "MUX2_LUT7": 353,
+        "MUX2_LUT8": 134,
+        "RAM16SDP4": 12
+      },
+      "immutable_nonbinary": {
+        "DFFE": 18,
+        "LUT1": 57,
+        "LUT2": 278,
+        "LUT3": 381,
+        "LUT4": 981,
+        "MUX2_LUT5": 147,
+        "MUX2_LUT6": 1
+      },
+      "systolic_prefill": {},
+      "tied_head": {}
+    },
+    "packed": {
+      "ALU": {
+        "available": 15552,
+        "used": 1708
+      },
+      "ALU54D": {
+        "available": 24,
+        "used": 0
+      },
+      "BSRAM": {
+        "available": 46,
+        "used": 4
+      },
+      "BUFG": {
+        "available": 24,
+        "used": 1
+      },
+      "CLKDIV": {
+        "available": 8,
+        "used": 0
+      },
+      "CLKDIV2": {
+        "available": 16,
+        "used": 0
+      },
+      "DCS": {
+        "available": 8,
+        "used": 0
+      },
+      "DFF": {
+        "available": 15552,
+        "used": 2164
+      },
+      "DHCEN": {
+        "available": 24,
+        "used": 0
+      },
+      "DQCE": {
+        "available": 24,
+        "used": 0
+      },
+      "GND": {
+        "available": 1,
+        "used": 1
+      },
+      "GSR": {
+        "available": 1,
+        "used": 1
+      },
+      "GW_JTAG": {
+        "available": 1,
+        "used": 0
+      },
+      "IOB": {
+        "available": 66,
+        "used": 5
+      },
+      "IOLOGICI": {
+        "available": 384,
+        "used": 0
+      },
+      "IOLOGICO": {
+        "available": 384,
+        "used": 0
+      },
+      "LUT4": {
+        "available": 20736,
+        "used": 11717
+      },
+      "MULT18X18": {
+        "available": 48,
+        "used": 5
+      },
+      "MULT36X36": {
+        "available": 12,
+        "used": 0
+      },
+      "MULT9X9": {
+        "available": 96,
+        "used": 1
+      },
+      "MULTADDALU18X18": {
+        "available": 24,
+        "used": 0
+      },
+      "MULTALU18X18": {
+        "available": 24,
+        "used": 0
+      },
+      "MULTALU36X18": {
+        "available": 24,
+        "used": 0
+      },
+      "MUX2_LUT5": {
+        "available": 10368,
+        "used": 2423
+      },
+      "MUX2_LUT6": {
+        "available": 5184,
+        "used": 858
+      },
+      "MUX2_LUT7": {
+        "available": 2592,
+        "used": 371
+      },
+      "MUX2_LUT8": {
+        "available": 2592,
+        "used": 140
+      },
+      "OSC": {
+        "available": 1,
+        "used": 0
+      },
+      "PADD18": {
+        "available": 48,
+        "used": 0
+      },
+      "PADD9": {
+        "available": 96,
+        "used": 0
+      },
+      "RAM16SDP4": {
+        "available": 648,
+        "used": 82
+      },
+      "VCC": {
+        "available": 1,
+        "used": 1
+      }
+    },
+    "routed": {
+      "ALU": {
+        "available": 15552,
+        "used": 1708
+      },
+      "ALU54D": {
+        "available": 24,
+        "used": 0
+      },
+      "BSRAM": {
+        "available": 46,
+        "used": 4
+      },
+      "BUFG": {
+        "available": 24,
+        "used": 1
+      },
+      "CLKDIV": {
+        "available": 8,
+        "used": 0
+      },
+      "CLKDIV2": {
+        "available": 16,
+        "used": 0
+      },
+      "DCS": {
+        "available": 8,
+        "used": 0
+      },
+      "DFF": {
+        "available": 15552,
+        "used": 1672
+      },
+      "DHCEN": {
+        "available": 24,
+        "used": 0
+      },
+      "DQCE": {
+        "available": 24,
+        "used": 0
+      },
+      "DUMMY_CELL": {
+        "available": 0,
+        "used": 21
+      },
+      "GND": {
+        "available": 1,
+        "used": 1
+      },
+      "GSR": {
+        "available": 1,
+        "used": 1
+      },
+      "GW_JTAG": {
+        "available": 1,
+        "used": 0
+      },
+      "IOB": {
+        "available": 66,
+        "used": 5
+      },
+      "IOLOGICI": {
+        "available": 384,
+        "used": 0
+      },
+      "IOLOGICO": {
+        "available": 384,
+        "used": 0
+      },
+      "LUT4": {
+        "available": 20736,
+        "used": 10286
+      },
+      "MULT18X18": {
+        "available": 48,
+        "used": 5
+      },
+      "MULT36X36": {
+        "available": 12,
+        "used": 0
+      },
+      "MULT9X9": {
+        "available": 96,
+        "used": 1
+      },
+      "MULTADDALU18X18": {
+        "available": 24,
+        "used": 0
+      },
+      "MULTALU18X18": {
+        "available": 24,
+        "used": 0
+      },
+      "MULTALU36X18": {
+        "available": 24,
+        "used": 0
+      },
+      "MUX2_LUT5": {
+        "available": 10368,
+        "used": 2423
+      },
+      "MUX2_LUT6": {
+        "available": 5184,
+        "used": 858
+      },
+      "MUX2_LUT7": {
+        "available": 2592,
+        "used": 371
+      },
+      "MUX2_LUT8": {
+        "available": 2592,
+        "used": 140
+      },
+      "OSC": {
+        "available": 1,
+        "used": 0
+      },
+      "PADD18": {
+        "available": 48,
+        "used": 0
+      },
+      "PADD9": {
+        "available": 96,
+        "used": 0
+      },
+      "RAM16SDP4": {
+        "available": 648,
+        "used": 82
+      },
+      "VCC": {
+        "available": 1,
+        "used": 1
+      },
+      "rPLL": {
+        "available": 2,
+        "used": 0
+      }
+    },
+    "worst_slack_ns": 19.084038057398867
+  },
+  "d64-factor-tuned-kv4": {
+    "build_id": "ddb62bff05e1f1c0663fc8cd1d0356516b61c02ee9caba61ba53929743aacc5d",
+    "factors": {
+      "down": {
+        "baseline_bits_per_weight": 1.125,
+        "effective_bits_per_weight": 0.4384765625,
+        "metadata_bytes": 65,
+        "padding_bits": 0,
+        "payload_bytes": 384,
+        "rank": 8,
+        "scale_bits": 1536,
+        "sign_bits": 1536
+      },
+      "k": {
+        "baseline_bits_per_weight": 1.25,
+        "effective_bits_per_weight": 0.625,
+        "metadata_bytes": 64,
+        "padding_bits": 0,
+        "payload_bytes": 256,
+        "rank": 8,
+        "scale_bits": 1024,
+        "sign_bits": 1024
+      },
+      "o": {
+        "baseline_bits_per_weight": 1.25,
+        "effective_bits_per_weight": 0.625,
+        "metadata_bytes": 64,
+        "padding_bits": 0,
+        "payload_bytes": 256,
+        "rank": 8,
+        "scale_bits": 1024,
+        "sign_bits": 1024
+      },
+      "q": {
+        "baseline_bits_per_weight": 1.25,
+        "effective_bits_per_weight": 0.625,
+        "metadata_bytes": 64,
+        "padding_bits": 0,
+        "payload_bytes": 256,
+        "rank": 8,
+        "scale_bits": 1024,
+        "sign_bits": 1024
+      },
+      "up": {
+        "baseline_bits_per_weight": 1.25,
+        "effective_bits_per_weight": 0.439453125,
+        "metadata_bytes": 66,
+        "padding_bits": 0,
+        "payload_bytes": 384,
+        "rank": 8,
+        "scale_bits": 1536,
+        "sign_bits": 1536
+      },
+      "v": {
+        "baseline_bits_per_weight": 1.25,
+        "effective_bits_per_weight": 0.626953125,
+        "metadata_bytes": 65,
+        "padding_bits": 0,
+        "payload_bytes": 256,
+        "rank": 8,
+        "scale_bits": 1024,
+        "sign_bits": 1024
+      }
+    },
+    "fmax": {
+      "controller.clk": {
+        "achieved": 56.55788803100586,
+        "constraint": 27
+      }
+    },
+    "model_id": "76b48a5620d28010e7143a1a84ece383c5fdfbaaa4d9b29b1681f3d263b63168",
+    "named_cells": {
+      "factor_datapath": {
+        "ALU": 175,
+        "DFF": 28,
+        "DFFE": 61,
+        "DFFRE": 45,
+        "DPX9B": 2,
+        "LUT1": 2148,
+        "LUT2": 459,
+        "LUT3": 692,
+        "LUT4": 1960,
+        "MULT18X18": 2,
+        "MUX2_LUT5": 1968,
+        "MUX2_LUT6": 807,
+        "MUX2_LUT7": 342,
+        "MUX2_LUT8": 134,
+        "RAM16SDP4": 12
+      },
+      "immutable_nonbinary": {
+        "DFFE": 18,
+        "LUT1": 62,
+        "LUT2": 262,
+        "LUT3": 336,
+        "LUT4": 1027,
+        "MUX2_LUT5": 177,
+        "MUX2_LUT6": 8
+      },
+      "systolic_prefill": {},
+      "tied_head": {}
+    },
+    "packed": {
+      "ALU": {
+        "available": 15552,
+        "used": 1744
+      },
+      "ALU54D": {
+        "available": 24,
+        "used": 0
+      },
+      "BSRAM": {
+        "available": 46,
+        "used": 4
+      },
+      "BUFG": {
+        "available": 24,
+        "used": 1
+      },
+      "CLKDIV": {
+        "available": 8,
+        "used": 0
+      },
+      "CLKDIV2": {
+        "available": 16,
+        "used": 0
+      },
+      "DCS": {
+        "available": 8,
+        "used": 0
+      },
+      "DFF": {
+        "available": 15552,
+        "used": 2156
+      },
+      "DHCEN": {
+        "available": 24,
+        "used": 0
+      },
+      "DQCE": {
+        "available": 24,
+        "used": 0
+      },
+      "GND": {
+        "available": 1,
+        "used": 1
+      },
+      "GSR": {
+        "available": 1,
+        "used": 1
+      },
+      "GW_JTAG": {
+        "available": 1,
+        "used": 0
+      },
+      "IOB": {
+        "available": 66,
+        "used": 5
+      },
+      "IOLOGICI": {
+        "available": 384,
+        "used": 0
+      },
+      "IOLOGICO": {
+        "available": 384,
+        "used": 0
+      },
+      "LUT4": {
+        "available": 20736,
+        "used": 11587
+      },
+      "MULT18X18": {
+        "available": 48,
+        "used": 5
+      },
+      "MULT36X36": {
+        "available": 12,
+        "used": 0
+      },
+      "MULT9X9": {
+        "available": 96,
+        "used": 1
+      },
+      "MULTADDALU18X18": {
+        "available": 24,
+        "used": 0
+      },
+      "MULTALU18X18": {
+        "available": 24,
+        "used": 0
+      },
+      "MULTALU36X18": {
+        "available": 24,
+        "used": 0
+      },
+      "MUX2_LUT5": {
+        "available": 10368,
+        "used": 2368
+      },
+      "MUX2_LUT6": {
+        "available": 5184,
+        "used": 835
+      },
+      "MUX2_LUT7": {
+        "available": 2592,
+        "used": 348
+      },
+      "MUX2_LUT8": {
+        "available": 2592,
+        "used": 136
+      },
+      "OSC": {
+        "available": 1,
+        "used": 0
+      },
+      "PADD18": {
+        "available": 48,
+        "used": 0
+      },
+      "PADD9": {
+        "available": 96,
+        "used": 0
+      },
+      "RAM16SDP4": {
+        "available": 648,
+        "used": 82
+      },
+      "VCC": {
+        "available": 1,
+        "used": 1
+      }
+    },
+    "routed": {
+      "ALU": {
+        "available": 15552,
+        "used": 1744
+      },
+      "ALU54D": {
+        "available": 24,
+        "used": 0
+      },
+      "BSRAM": {
+        "available": 46,
+        "used": 4
+      },
+      "BUFG": {
+        "available": 24,
+        "used": 1
+      },
+      "CLKDIV": {
+        "available": 8,
+        "used": 0
+      },
+      "CLKDIV2": {
+        "available": 16,
+        "used": 0
+      },
+      "DCS": {
+        "available": 8,
+        "used": 0
+      },
+      "DFF": {
+        "available": 15552,
+        "used": 1664
+      },
+      "DHCEN": {
+        "available": 24,
+        "used": 0
+      },
+      "DQCE": {
+        "available": 24,
+        "used": 0
+      },
+      "DUMMY_CELL": {
+        "available": 0,
+        "used": 21
+      },
+      "GND": {
+        "available": 1,
+        "used": 1
+      },
+      "GSR": {
+        "available": 1,
+        "used": 1
+      },
+      "GW_JTAG": {
+        "available": 1,
+        "used": 0
+      },
+      "IOB": {
+        "available": 66,
+        "used": 5
+      },
+      "IOLOGICI": {
+        "available": 384,
+        "used": 0
+      },
+      "IOLOGICO": {
+        "available": 384,
+        "used": 0
+      },
+      "LUT4": {
+        "available": 20736,
+        "used": 10155
+      },
+      "MULT18X18": {
+        "available": 48,
+        "used": 5
+      },
+      "MULT36X36": {
+        "available": 12,
+        "used": 0
+      },
+      "MULT9X9": {
+        "available": 96,
+        "used": 1
+      },
+      "MULTADDALU18X18": {
+        "available": 24,
+        "used": 0
+      },
+      "MULTALU18X18": {
+        "available": 24,
+        "used": 0
+      },
+      "MULTALU36X18": {
+        "available": 24,
+        "used": 0
+      },
+      "MUX2_LUT5": {
+        "available": 10368,
+        "used": 2368
+      },
+      "MUX2_LUT6": {
+        "available": 5184,
+        "used": 835
+      },
+      "MUX2_LUT7": {
+        "available": 2592,
+        "used": 348
+      },
+      "MUX2_LUT8": {
+        "available": 2592,
+        "used": 136
+      },
+      "OSC": {
+        "available": 1,
+        "used": 0
+      },
+      "PADD18": {
+        "available": 48,
+        "used": 0
+      },
+      "PADD9": {
+        "available": 96,
+        "used": 0
+      },
+      "RAM16SDP4": {
+        "available": 648,
+        "used": 82
+      },
+      "VCC": {
+        "available": 1,
+        "used": 1
+      },
+      "rPLL": {
+        "available": 2,
+        "used": 0
+      }
+    },
+    "worst_slack_ns": 19.35603736017878
+  },
+  "d64-systolic": {
+    "build_id": "fd4bcecdf5dc3ce60b3e6098d8a67d0f3881d3c7607a6185018779ed9df3db23",
+    "factors": {
+      "down": {
+        "baseline_bits_per_weight": 1.125,
+        "effective_bits_per_weight": 0.4384765625,
+        "metadata_bytes": 65,
+        "padding_bits": 0,
+        "payload_bytes": 384,
+        "rank": 8,
+        "scale_bits": 1536,
+        "sign_bits": 1536
+      },
+      "k": {
+        "baseline_bits_per_weight": 1.25,
+        "effective_bits_per_weight": 0.625,
+        "metadata_bytes": 64,
+        "padding_bits": 0,
+        "payload_bytes": 256,
+        "rank": 8,
+        "scale_bits": 1024,
+        "sign_bits": 1024
+      },
+      "o": {
+        "baseline_bits_per_weight": 1.25,
+        "effective_bits_per_weight": 0.625,
+        "metadata_bytes": 64,
+        "padding_bits": 0,
+        "payload_bytes": 256,
+        "rank": 8,
+        "scale_bits": 1024,
+        "sign_bits": 1024
+      },
+      "q": {
+        "baseline_bits_per_weight": 1.25,
+        "effective_bits_per_weight": 0.625,
+        "metadata_bytes": 64,
+        "padding_bits": 0,
+        "payload_bytes": 256,
+        "rank": 8,
+        "scale_bits": 1024,
+        "sign_bits": 1024
+      },
+      "up": {
+        "baseline_bits_per_weight": 1.25,
+        "effective_bits_per_weight": 0.439453125,
+        "metadata_bytes": 66,
+        "padding_bits": 0,
+        "payload_bytes": 384,
+        "rank": 8,
+        "scale_bits": 1536,
+        "sign_bits": 1536
+      },
+      "v": {
+        "baseline_bits_per_weight": 1.25,
+        "effective_bits_per_weight": 0.626953125,
+        "metadata_bytes": 65,
+        "padding_bits": 0,
+        "payload_bytes": 256,
+        "rank": 8,
+        "scale_bits": 1024,
+        "sign_bits": 1024
+      }
+    },
+    "fmax": {
+      "controller.clk": {
+        "achieved": 53.33333206176758,
+        "constraint": 27
+      }
+    },
+    "model_id": "76b48a5620d28010e7143a1a84ece383c5fdfbaaa4d9b29b1681f3d263b63168",
+    "named_cells": {
+      "factor_datapath": {
+        "ALU": 175,
+        "DFF": 28,
+        "DFFE": 60,
+        "DFFRE": 45,
+        "DFFSE": 1,
+        "DPX9B": 2,
+        "LUT1": 415,
+        "LUT2": 227,
+        "LUT3": 215,
+        "LUT4": 652,
+        "MULT18X18": 2,
+        "MUX2_LUT5": 394,
+        "MUX2_LUT6": 118,
+        "MUX2_LUT7": 49,
+        "MUX2_LUT8": 20,
+        "RAM16SDP4": 12
+      },
+      "immutable_nonbinary": {
+        "DFFE": 18,
+        "LUT1": 63,
+        "LUT2": 257,
+        "LUT3": 375,
+        "LUT4": 992,
+        "MUX2_LUT5": 170
+      },
+      "systolic_prefill": {
+        "ALU": 1158,
+        "DFF": 11,
+        "DFFE": 345,
+        "DFFR": 1,
+        "DFFRE": 502,
+        "DFFSE": 1,
+        "LUT1": 82,
+        "LUT2": 171,
+        "LUT3": 987,
+        "LUT4": 1070,
+        "MULT18X18": 2,
+        "MULT9X9": 1,
+        "MUX2_LUT5": 388,
+        "MUX2_LUT6": 7,
+        "RAM16SDP4": 192,
+        "SDPX9B": 16
+      },
+      "tied_head": {}
+    },
+    "packed": {
+      "ALU": {
+        "available": 15552,
+        "used": 3170
+      },
+      "ALU54D": {
+        "available": 24,
+        "used": 0
+      },
+      "BSRAM": {
+        "available": 46,
+        "used": 23
+      },
+      "BUFG": {
+        "available": 24,
+        "used": 1
+      },
+      "CLKDIV": {
+        "available": 8,
+        "used": 0
+      },
+      "CLKDIV2": {
+        "available": 16,
+        "used": 0
+      },
+      "DCS": {
+        "available": 8,
+        "used": 0
+      },
+      "DFF": {
+        "available": 15552,
+        "used": 4207
+      },
+      "DHCEN": {
+        "available": 24,
+        "used": 0
+      },
+      "DQCE": {
+        "available": 24,
+        "used": 0
+      },
+      "GND": {
+        "available": 1,
+        "used": 1
+      },
+      "GSR": {
+        "available": 1,
+        "used": 1
+      },
+      "GW_JTAG": {
+        "available": 1,
+        "used": 0
+      },
+      "IOB": {
+        "available": 66,
+        "used": 5
+      },
+      "IOLOGICI": {
+        "available": 384,
+        "used": 0
+      },
+      "IOLOGICO": {
+        "available": 384,
+        "used": 0
+      },
+      "LUT4": {
+        "available": 20736,
+        "used": 16759
+      },
+      "MULT18X18": {
+        "available": 48,
+        "used": 7
+      },
+      "MULT36X36": {
+        "available": 12,
+        "used": 0
+      },
+      "MULT9X9": {
+        "available": 96,
+        "used": 2
+      },
+      "MULTADDALU18X18": {
+        "available": 24,
+        "used": 0
+      },
+      "MULTALU18X18": {
+        "available": 24,
+        "used": 0
+      },
+      "MULTALU36X18": {
+        "available": 24,
+        "used": 0
+      },
+      "MUX2_LUT5": {
+        "available": 10368,
+        "used": 2543
+      },
+      "MUX2_LUT6": {
+        "available": 5184,
+        "used": 705
+      },
+      "MUX2_LUT7": {
+        "available": 2592,
+        "used": 295
+      },
+      "MUX2_LUT8": {
+        "available": 2592,
+        "used": 115
+      },
+      "OSC": {
+        "available": 1,
+        "used": 0
+      },
+      "PADD18": {
+        "available": 48,
+        "used": 0
+      },
+      "PADD9": {
+        "available": 96,
+        "used": 0
+      },
+      "RAM16SDP4": {
+        "available": 648,
+        "used": 274
+      },
+      "VCC": {
+        "available": 1,
+        "used": 1
+      }
+    },
+    "routed": {
+      "ALU": {
+        "available": 15552,
+        "used": 3170
+      },
+      "ALU54D": {
+        "available": 24,
+        "used": 0
+      },
+      "BSRAM": {
+        "available": 46,
+        "used": 23
+      },
+      "BUFG": {
+        "available": 24,
+        "used": 1
+      },
+      "CLKDIV": {
+        "available": 8,
+        "used": 0
+      },
+      "CLKDIV2": {
+        "available": 16,
+        "used": 0
+      },
+      "DCS": {
+        "available": 8,
+        "used": 0
+      },
+      "DFF": {
+        "available": 15552,
+        "used": 2563
+      },
+      "DHCEN": {
+        "available": 24,
+        "used": 0
+      },
+      "DQCE": {
+        "available": 24,
+        "used": 0
+      },
+      "DUMMY_CELL": {
+        "available": 0,
+        "used": 30
+      },
+      "GND": {
+        "available": 1,
+        "used": 1
+      },
+      "GSR": {
+        "available": 1,
+        "used": 1
+      },
+      "GW_JTAG": {
+        "available": 1,
+        "used": 0
+      },
+      "IOB": {
+        "available": 66,
+        "used": 5
+      },
+      "IOLOGICI": {
+        "available": 384,
+        "used": 0
+      },
+      "IOLOGICO": {
+        "available": 384,
+        "used": 0
+      },
+      "LUT4": {
+        "available": 20736,
+        "used": 13417
+      },
+      "MULT18X18": {
+        "available": 48,
+        "used": 7
+      },
+      "MULT36X36": {
+        "available": 12,
+        "used": 0
+      },
+      "MULT9X9": {
+        "available": 96,
+        "used": 2
+      },
+      "MULTADDALU18X18": {
+        "available": 24,
+        "used": 0
+      },
+      "MULTALU18X18": {
+        "available": 24,
+        "used": 0
+      },
+      "MULTALU36X18": {
+        "available": 24,
+        "used": 0
+      },
+      "MUX2_LUT5": {
+        "available": 10368,
+        "used": 2543
+      },
+      "MUX2_LUT6": {
+        "available": 5184,
+        "used": 705
+      },
+      "MUX2_LUT7": {
+        "available": 2592,
+        "used": 295
+      },
+      "MUX2_LUT8": {
+        "available": 2592,
+        "used": 115
+      },
+      "OSC": {
+        "available": 1,
+        "used": 0
+      },
+      "PADD18": {
+        "available": 48,
+        "used": 0
+      },
+      "PADD9": {
+        "available": 96,
+        "used": 0
+      },
+      "RAM16SDP4": {
+        "available": 648,
+        "used": 274
+      },
+      "VCC": {
+        "available": 1,
+        "used": 1
+      },
+      "rPLL": {
+        "available": 2,
+        "used": 0
+      }
+    },
+    "worst_slack_ns": 18.28703659000219
+  },
+  "kv4-d32": {
+    "build_id": "8482b81f70bab02a4c90da3c82ded487d8f78ae2682756d1070e5c02c8bdda18",
+    "fmax": {
+      "controller.clk": {
+        "achieved": 57.960933685302734,
+        "constraint": 27
+      }
+    },
+    "model_id": "de28be29aa0a9ab0593fc7542be0c2cc484be8a521c033c0dfb32d47c782ce2d",
+    "named_cells": {
+      "factor_datapath": {},
+      "immutable_nonbinary": {
+        "ALU": 8,
+        "DFFE": 33,
+        "DFFRE": 9,
+        "LUT1": 585,
+        "LUT2": 487,
+        "LUT3": 656,
+        "LUT4": 1948,
+        "MUX2_LUT5": 682,
+        "MUX2_LUT6": 125,
+        "MUX2_LUT7": 43,
+        "MUX2_LUT8": 17
+      },
+      "systolic_prefill": {},
+      "tied_head": {}
+    },
+    "packed": {
+      "ALU": {
+        "available": 15552,
+        "used": 1742
+      },
+      "ALU54D": {
+        "available": 24,
+        "used": 0
+      },
+      "BSRAM": {
+        "available": 46,
+        "used": 2
+      },
+      "BUFG": {
+        "available": 24,
+        "used": 1
+      },
+      "CLKDIV": {
+        "available": 8,
+        "used": 0
+      },
+      "CLKDIV2": {
+        "available": 16,
+        "used": 0
+      },
+      "DCS": {
+        "available": 8,
+        "used": 0
+      },
+      "DFF": {
+        "available": 15552,
+        "used": 2003
+      },
+      "DHCEN": {
+        "available": 24,
+        "used": 0
+      },
+      "DQCE": {
+        "available": 24,
+        "used": 0
+      },
+      "GND": {
+        "available": 1,
+        "used": 1
+      },
+      "GSR": {
+        "available": 1,
+        "used": 1
+      },
+      "GW_JTAG": {
+        "available": 1,
+        "used": 0
+      },
+      "IOB": {
+        "available": 66,
+        "used": 5
+      },
+      "IOLOGICI": {
+        "available": 384,
+        "used": 0
+      },
+      "IOLOGICO": {
+        "available": 384,
+        "used": 0
+      },
+      "LUT4": {
+        "available": 20736,
+        "used": 9052
+      },
+      "MULT18X18": {
+        "available": 48,
+        "used": 4
+      },
+      "MULT36X36": {
+        "available": 12,
+        "used": 0
+      },
+      "MULT9X9": {
+        "available": 96,
+        "used": 1
+      },
+      "MULTADDALU18X18": {
+        "available": 24,
+        "used": 0
+      },
+      "MULTALU18X18": {
+        "available": 24,
+        "used": 0
+      },
+      "MULTALU36X18": {
+        "available": 24,
+        "used": 0
+      },
+      "MUX2_LUT5": {
+        "available": 10368,
+        "used": 1240
+      },
+      "MUX2_LUT6": {
+        "available": 5184,
+        "used": 301
+      },
+      "MUX2_LUT7": {
+        "available": 2592,
+        "used": 117
+      },
+      "MUX2_LUT8": {
+        "available": 2592,
+        "used": 42
+      },
+      "OSC": {
+        "available": 1,
+        "used": 0
+      },
+      "PADD18": {
+        "available": 48,
+        "used": 0
+      },
+      "PADD9": {
+        "available": 96,
+        "used": 0
+      },
+      "RAM16SDP4": {
+        "available": 648,
+        "used": 74
+      },
+      "VCC": {
+        "available": 1,
+        "used": 1
+      }
+    },
+    "routed": {
+      "ALU": {
+        "available": 15552,
+        "used": 1742
+      },
+      "ALU54D": {
+        "available": 24,
+        "used": 0
+      },
+      "BSRAM": {
+        "available": 46,
+        "used": 2
+      },
+      "BUFG": {
+        "available": 24,
+        "used": 1
+      },
+      "CLKDIV": {
+        "available": 8,
+        "used": 0
+      },
+      "CLKDIV2": {
+        "available": 16,
+        "used": 0
+      },
+      "DCS": {
+        "available": 8,
+        "used": 0
+      },
+      "DFF": {
+        "available": 15552,
+        "used": 1559
+      },
+      "DHCEN": {
+        "available": 24,
+        "used": 0
+      },
+      "DQCE": {
+        "available": 24,
+        "used": 0
+      },
+      "DUMMY_CELL": {
+        "available": 0,
+        "used": 17
+      },
+      "GND": {
+        "available": 1,
+        "used": 1
+      },
+      "GSR": {
+        "available": 1,
+        "used": 1
+      },
+      "GW_JTAG": {
+        "available": 1,
+        "used": 0
+      },
+      "IOB": {
+        "available": 66,
+        "used": 5
+      },
+      "IOLOGICI": {
+        "available": 384,
+        "used": 0
+      },
+      "IOLOGICO": {
+        "available": 384,
+        "used": 0
+      },
+      "LUT4": {
+        "available": 20736,
+        "used": 7568
+      },
+      "MULT18X18": {
+        "available": 48,
+        "used": 4
+      },
+      "MULT36X36": {
+        "available": 12,
+        "used": 0
+      },
+      "MULT9X9": {
+        "available": 96,
+        "used": 1
+      },
+      "MULTADDALU18X18": {
+        "available": 24,
+        "used": 0
+      },
+      "MULTALU18X18": {
+        "available": 24,
+        "used": 0
+      },
+      "MULTALU36X18": {
+        "available": 24,
+        "used": 0
+      },
+      "MUX2_LUT5": {
+        "available": 10368,
+        "used": 1240
+      },
+      "MUX2_LUT6": {
+        "available": 5184,
+        "used": 301
+      },
+      "MUX2_LUT7": {
+        "available": 2592,
+        "used": 117
+      },
+      "MUX2_LUT8": {
+        "available": 2592,
+        "used": 42
+      },
+      "OSC": {
+        "available": 1,
+        "used": 0
+      },
+      "PADD18": {
+        "available": 48,
+        "used": 0
+      },
+      "PADD9": {
+        "available": 96,
+        "used": 0
+      },
+      "RAM16SDP4": {
+        "available": 648,
+        "used": 74
+      },
+      "VCC": {
+        "available": 1,
+        "used": 1
+      },
+      "rPLL": {
+        "available": 2,
+        "used": 0
+      }
+    },
+    "worst_slack_ns": 19.784036845054764
+  },
+  "pinned-v2": {
+    "build_id": "30ddcc9fb3fea8c36d842a62dba41d6de1c25393f6dd610cc32db6171215dc75",
+    "model_id": "bff0f89a506d2e3666432387c82743540e2503dadbd627c0210fe12383ffe087",
+    "named_cells": {
+      "factor_datapath": {},
+      "immutable_nonbinary": {
+        "ALU": 9,
+        "DFFE": 31,
+        "DFFRE": 10,
+        "LUT1": 212,
+        "LUT2": 457,
+        "LUT3": 570,
+        "LUT4": 1432,
+        "MUX2_LUT5": 314,
+        "MUX2_LUT6": 44,
+        "MUX2_LUT7": 20,
+        "MUX2_LUT8": 9
+      },
+      "systolic_prefill": {},
+      "tied_head": {}
+    },
+    "packed": {
+      "ALU": {
+        "available": 15552,
+        "used": 1732
+      },
+      "ALU54D": {
+        "available": 24,
+        "used": 0
+      },
+      "BSRAM": {
+        "available": 46,
+        "used": 2
+      },
+      "BUFG": {
+        "available": 24,
+        "used": 1
+      },
+      "CLKDIV": {
+        "available": 8,
+        "used": 0
+      },
+      "CLKDIV2": {
+        "available": 16,
+        "used": 0
+      },
+      "DCS": {
+        "available": 8,
+        "used": 0
+      },
+      "DFF": {
+        "available": 15552,
+        "used": 2376
+      },
+      "DHCEN": {
+        "available": 24,
+        "used": 0
+      },
+      "DQCE": {
+        "available": 24,
+        "used": 0
+      },
+      "GND": {
+        "available": 1,
+        "used": 1
+      },
+      "GSR": {
+        "available": 1,
+        "used": 1
+      },
+      "GW_JTAG": {
+        "available": 1,
+        "used": 0
+      },
+      "IOB": {
+        "available": 66,
+        "used": 5
+      },
+      "IOLOGICI": {
+        "available": 384,
+        "used": 0
+      },
+      "IOLOGICO": {
+        "available": 384,
+        "used": 0
+      },
+      "LUT4": {
+        "available": 20736,
+        "used": 23146
+      },
+      "MULT18X18": {
+        "available": 48,
+        "used": 4
+      },
+      "MULT36X36": {
+        "available": 12,
+        "used": 0
+      },
+      "MULT9X9": {
+        "available": 96,
+        "used": 1
+      },
+      "MULTADDALU18X18": {
+        "available": 24,
+        "used": 0
+      },
+      "MULTALU18X18": {
+        "available": 24,
+        "used": 0
+      },
+      "MULTALU36X18": {
+        "available": 24,
+        "used": 0
+      },
+      "MUX2_LUT5": {
+        "available": 10368,
+        "used": 5855
+      },
+      "MUX2_LUT6": {
+        "available": 5184,
+        "used": 2121
+      },
+      "MUX2_LUT7": {
+        "available": 2592,
+        "used": 892
+      },
+      "MUX2_LUT8": {
+        "available": 2592,
+        "used": 297
+      },
+      "OSC": {
+        "available": 1,
+        "used": 0
+      },
+      "PADD18": {
+        "available": 48,
+        "used": 0
+      },
+      "PADD9": {
+        "available": 96,
+        "used": 0
+      },
+      "RAM16SDP4": {
+        "available": 648,
+        "used": 134
+      },
+      "VCC": {
+        "available": 1,
+        "used": 1
+      }
+    }
+  }
+}

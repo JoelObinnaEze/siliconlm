@@ -1,0 +1,399 @@
+Info: Using uarch 'gowin' for device 'GW2AR-LV18QN88C8/I7'
+Info: constraining clock net 'clk' to 27.00 MHz
+
+Info: Cell O_sdram_clk not found
+Info: Cell O_sdram_cke not found
+Info: Cell O_sdram_cs_n not found
+Info: Cell O_sdram_cas_n not found
+Info: Cell O_sdram_ras_n not found
+Info: Cell O_sdram_wen_n not found
+Info: Cell O_sdram_dqm[0] not found
+Info: Cell O_sdram_dqm[1] not found
+Info: Cell O_sdram_dqm[2] not found
+Info: Cell O_sdram_dqm[3] not found
+Info: Cell O_sdram_addr[0] not found
+Info: Cell O_sdram_addr[1] not found
+Info: Cell O_sdram_addr[2] not found
+Info: Cell O_sdram_addr[3] not found
+Info: Cell O_sdram_addr[4] not found
+Info: Cell O_sdram_addr[5] not found
+Info: Cell O_sdram_addr[6] not found
+Info: Cell O_sdram_addr[7] not found
+Info: Cell O_sdram_addr[8] not found
+Info: Cell O_sdram_addr[9] not found
+Info: Cell O_sdram_addr[10] not found
+Info: Cell O_sdram_ba[0] not found
+Info: Cell O_sdram_ba[1] not found
+Info: Cell IO_sdram_dq[0] not found
+Info: Cell IO_sdram_dq[1] not found
+Info: Cell IO_sdram_dq[2] not found
+Info: Cell IO_sdram_dq[3] not found
+Info: Cell IO_sdram_dq[4] not found
+Info: Cell IO_sdram_dq[5] not found
+Info: Cell IO_sdram_dq[6] not found
+Info: Cell IO_sdram_dq[7] not found
+Info: Cell IO_sdram_dq[8] not found
+Info: Cell IO_sdram_dq[9] not found
+Info: Cell IO_sdram_dq[10] not found
+Info: Cell IO_sdram_dq[11] not found
+Info: Cell IO_sdram_dq[12] not found
+Info: Cell IO_sdram_dq[13] not found
+Info: Cell IO_sdram_dq[14] not found
+Info: Cell IO_sdram_dq[15] not found
+Info: Cell IO_sdram_dq[16] not found
+Info: Cell IO_sdram_dq[17] not found
+Info: Cell IO_sdram_dq[18] not found
+Info: Cell IO_sdram_dq[19] not found
+Info: Cell IO_sdram_dq[20] not found
+Info: Cell IO_sdram_dq[21] not found
+Info: Cell IO_sdram_dq[22] not found
+Info: Cell IO_sdram_dq[23] not found
+Info: Cell IO_sdram_dq[24] not found
+Info: Cell IO_sdram_dq[25] not found
+Info: Cell IO_sdram_dq[26] not found
+Info: Cell IO_sdram_dq[27] not found
+Info: Cell IO_sdram_dq[28] not found
+Info: Cell IO_sdram_dq[29] not found
+Info: Cell IO_sdram_dq[30] not found
+Info: Cell IO_sdram_dq[31] not found
+Info: Reading constraints...
+Info: Create constant nets...
+Info: Modify LUTs...
+Info: Pack IOBs...
+Info: Pack I3C IOs...
+Info: Pack MIPI IOs...
+Info: Pack diff IOBs...
+Info: Pack FFs into IO cells...
+Info: Pack IODELAY...
+Info: Pack Input Edge Monitors...
+Info: Pack IO logic...
+Info: Pack DESER16 logic...
+Info: Pack GSR...
+Info: Pack HCLK cells...
+Info: Pack DLLDLYs...
+Info: Pack wide LUTs...
+Info: Packed MUX2_LUT8:56, MUX2_LU7:28, MUX2_LUT6:68, MUX2_LUT5:221
+Info: Pack ALUs...
+Info: Pack SSRAMs...
+Info: Constrained 21 LUTFF pairs.
+Info: Pack PLL...
+Info: Pack ADC...
+Info: Pack GW JTAG...
+Info: Pack BSRAMs...
+Info: Pack DSP...
+Info: Pack INV...
+Info: Pack buffered nets...
+Info: Pack EMCU and UserFlash cells...
+Info: Pack UserFlash cells...
+Info: Pack DQCE cells...
+Info: Pack DCS cells...
+Info: Checksum: 0xf2be1cb3
+
+Info: Device utilisation:
+Info: 	                 VCC:       1/      1   100%
+Info: 	                 IOB:       5/     66     7%
+Info: 	                LUT4:    3551/  20736    17%
+Info: 	            IOLOGICI:       0/    384     0%
+Info: 	            IOLOGICO:       0/    384     0%
+Info: 	           MUX2_LUT5:     917/  10368     8%
+Info: 	           MUX2_LUT6:     348/   5184     6%
+Info: 	           MUX2_LUT7:     140/   2592     5%
+Info: 	           MUX2_LUT8:      56/   2592     2%
+Info: 	                 ALU:     438/  15552     2%
+Info: 	                 GND:       1/      1   100%
+Info: 	                 DFF:     413/  15552     2%
+Info: 	           RAM16SDP4:      60/    648     9%
+Info: 	               BSRAM:      16/     46    34%
+Info: 	              ALU54D:       0/     24     0%
+Info: 	     MULTADDALU18X18:       0/     24     0%
+Info: 	        MULTALU18X18:       0/     24     0%
+Info: 	        MULTALU36X18:       0/     24     0%
+Info: 	           MULT36X36:       0/     12     0%
+Info: 	           MULT18X18:       1/     48     2%
+Info: 	             MULT9X9:       0/     96     0%
+Info: 	              PADD18:       0/     48     0%
+Info: 	               PADD9:       0/     96     0%
+Info: 	                 GSR:       1/      1   100%
+Info: 	                 OSC:       0/      1     0%
+Info: 	                rPLL:       0/      2     0%
+Info: 	             GW_JTAG:       0/      1     0%
+Info: 	                BUFG:       1/     24     4%
+Info: 	                DQCE:       0/     24     0%
+Info: 	                 DCS:       0/      8     0%
+Info: 	               DHCEN:       0/     24     0%
+Info: 	              CLKDIV:       0/      8     0%
+Info: 	             CLKDIV2:       0/     16     0%
+
+Info: Running custom HCLK placer...
+Info: Placed 0 cells based on constraints.
+Info: Creating initial analytic placement for 1319 cells, random placement wirelen = 83366.
+Info:     at initial placer iter 0, wirelen = 907
+Info:     at initial placer iter 1, wirelen = 766
+Info:     at initial placer iter 2, wirelen = 792
+Info:     at initial placer iter 3, wirelen = 757
+Info: Running main analytical placer, max placement attempts per cell = 4429776.
+Info:     at iteration #1, type ALL: wirelen solved = 731, spread = 15430, legal = 31358; time = 0.32s
+Info:     at iteration #2, type ALL: wirelen solved = 1091, spread = 13115, legal = 28025; time = 0.14s
+Info:     at iteration #3, type ALL: wirelen solved = 1298, spread = 12806, legal = 28249; time = 0.21s
+Info:     at iteration #4, type ALL: wirelen solved = 1931, spread = 13431, legal = 29482; time = 0.19s
+Info:     at iteration #5, type ALL: wirelen solved = 2248, spread = 13971, legal = 28148; time = 0.20s
+Info:     at iteration #6, type ALL: wirelen solved = 2417, spread = 14361, legal = 29992; time = 0.21s
+Info:     at iteration #7, type ALL: wirelen solved = 2940, spread = 14664, legal = 28912; time = 0.21s
+Info: HeAP Placer Time: 0.48s
+Info:   of which solving equations: -0.99s
+Info:   of which spreading cells: 0.07s
+Info:   of which strict legalisation: 1.00s
+
+Info: Running simulated annealing placer for refinement.
+Info:   at iteration #1: temp = 0.000000, timing cost = 1272, wirelen = 28025
+Info:   at iteration #5: temp = 0.000000, timing cost = 921, wirelen = 16835
+Info:   at iteration #10: temp = 0.000000, timing cost = 771, wirelen = 14938
+Info:   at iteration #15: temp = 0.000000, timing cost = 757, wirelen = 13905
+Info:   at iteration #20: temp = 0.000000, timing cost = 683, wirelen = 13474
+Info:   at iteration #25: temp = 0.000000, timing cost = 677, wirelen = 13255
+Info:   at iteration #29: temp = 0.000000, timing cost = 696, wirelen = 13196
+Info: SA placement time 18.79s
+
+Info: Max frequency for clock 'projection.clk': 46.88 MHz (PASS at 27.00 MHz)
+
+Info: Slack histogram:
+Info:  legend: times are in ps
+Info:          * represents 1 endpoint(s)
+Info:          + represents [1,1) endpoint(s)
+Info: [ 15708,  16762) |*******+
+Info: [ 16762,  17816) |*******+
+Info: [ 17816,  18870) |*+
+Info: [ 18870,  19924) |********+
+Info: [ 19924,  20978) |***+
+Info: [ 20978,  22032) |
+Info: [ 22032,  23086) |*+
+Info: [ 23086,  24140) |
+Info: [ 24140,  25194) |
+Info: [ 25194,  26248) |+
+Info: [ 26248,  27302) |*+
+Info: [ 27302,  28356) |***+
+Info: [ 28356,  29410) |************+
+Info: [ 29410,  30464) |******************+
+Info: [ 30464,  31518) |**************************************+
+Info: [ 31518,  32572) |****************************************************+
+Info: [ 32572,  33626) |*********************************************+
+Info: [ 33626,  34680) |**********************************************************+
+Info: [ 34680,  35734) |********************************************+
+Info: [ 35734,  36788) |************************************************************
+Info: Checksum: 0xc2c625a4
+Info: Routing globals...
+Info:     'projection.clk' net was routed.
+Info:     'projection.g_single.engine.load_col[4]' is routed using segments.
+Info:     'input_shift[1]' is routed using segments.
+Info:     'input_shift[3]' is routed using segments.
+Info:     'projection.g_single.engine.g_bank[3].g_feature[3].samples.0.0_CEB' is routed using segments.
+Info:     'projection.g_single.engine.g_parallel.tiled.part[5]' is routed using segments.
+Info:     'projection.g_single.engine.g_parallel.tiled.part[6]' is routed using segments.
+Info:     'projection.g_single.engine.accum.0.8_DI_LUT4_F_I3_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_I1_LUT2_F_I0[2]' is routed using segments.
+Info:     'projection.g_single.engine.accum.0.8_DI_LUT4_F_I3_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_I1_LUT2_F_I0[0]' is routed using segments.
+Info:     'projection.g_single.engine.accum.0.8_WRE' is routed using segments.
+Info:     'projection.g_single.engine.accum.0.44_WRE' is routed using segments.
+Info:     'parity_LUT4_I0_F_LUT2_F_I1[0]' is routed using segments.
+Info:     'input_shift[5]' is routed using segments.
+Info:     'projection.g_single.engine.accum.0.8_DI_LUT4_F_I3_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_I1_LUT2_F_I0[1]' is routed using segments.
+Info:     'projection.g_single.engine.accum.0.8_DI_LUT4_F_I3_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_I1_LUT2_F_I0[3]' is routed using segments.
+
+Info: Routing..
+Info: Setting up routing queue.
+Info: Routing 13850 arcs.
+Info:            |   (re-)routed arcs  |   delta    | remaining|       time spent     |
+Info:    IterCnt |  w/ripup   wo/ripup |  w/r  wo/r |      arcs| batch(sec) total(sec)|
+Info:       1000 |       48        951 |   48   951 |     12924|       0.93       0.93|
+Info:       2000 |      167       1832 |  119   881 |     12134|       1.00       1.93|
+Info:       3000 |      308       2691 |  141   859 |     11439|       0.90       2.83|
+Info:       4000 |      506       3493 |  198   802 |     10783|       1.11       3.94|
+Info:       5000 |      754       4245 |  248   752 |     10359|       1.15       5.09|
+Info:       6000 |     1019       4980 |  265   735 |      9989|       1.35       6.44|
+Info:       7000 |     1322       5677 |  303   697 |      9774|       1.31       7.75|
+Info:       8000 |     1644       6355 |  322   678 |      9572|      -0.38       7.38|
+Info:       9000 |     1915       7084 |  271   729 |      9181|       1.09       8.46|
+Info:      10000 |     2245       7754 |  330   670 |      8901|       1.37       9.84|
+Info:      11000 |     2554       8445 |  309   691 |      8514|       1.16      10.99|
+Info:      12000 |     2932       9067 |  378   622 |      8247|       1.36      12.36|
+Info:      13000 |     3309       9690 |  377   623 |      8090|       1.52      13.87|
+Info:      14000 |     3722      10277 |  413   587 |      8014|       1.68      15.55|
+Info:      15000 |     4111      10888 |  389   611 |      7846|       1.27      16.81|
+Info:      16000 |     4447      11552 |  336   664 |      7599|       1.32      18.14|
+Info:      17000 |     4649      11985 |  202   433 |      7020|       0.83      18.97|
+Info:      18000 |     4789      12217 |  140   232 |      6282|       0.40      19.37|
+Info:      19000 |     4840      12365 |   51   148 |      5356|       0.24      19.61|
+Info:      20000 |     5117      12701 |  277   336 |      4819|       0.87      20.48|
+Info:      21000 |     5213      13456 |   96   755 |      3998|       0.89      21.37|
+Info:      22000 |     5216      14213 |    3   757 |      3001|       0.47      21.84|
+Info:      23000 |     5219      14949 |    3   736 |      2004|       0.62      22.46|
+Info:      24000 |     5232      15713 |   13   764 |      1024|       0.72      23.18|
+Info:      25000 |     5244      16465 |   12   752 |        42|       0.83      24.01|
+Info:      25041 |     5244      16497 |    0    32 |         0|       0.06      24.07|
+Info: Routing complete.
+Info: Router1 time 24.07s
+Info: Checksum: 0x03c1a450
+
+Info: Critical path report for clock 'projection.clk' (posedge -> posedge):
+Info:       type curr  total name
+Info:   clk-to-q  2.26  2.26 Source projection.g_single.engine.g_bank[0].g_feature[3].samples.0.0.DOB2
+Info:    routing  0.66  2.92 Net projection.g_single.engine.bank_data[122] (19,9) -> (22,10)
+Info:                          Sink projection.g_single.engine.accum.0.8_DI_LUT4_F_I3_ALU_SUM_COUT_ALU_CIN_I1_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I0_ALU_SUM_I0_LUT1_F_I0_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_I1_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_I1_MUX2_LUT5_O_S0_LUT3_F.I1
+Info:                          Defined in:
+Info:                               ../../../../rtl/experiment/projection_bench.sv:32.24
+Info:      logic  0.57  3.49 Source projection.g_single.engine.accum.0.8_DI_LUT4_F_I3_ALU_SUM_COUT_ALU_CIN_I1_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I0_ALU_SUM_I0_LUT1_F_I0_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_I1_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_I1_MUX2_LUT5_O_S0_LUT3_F.F
+Info:    routing  0.81  4.30 Net projection.g_single.engine.accum.0.8_DI_LUT4_F_I3_ALU_SUM_COUT_ALU_CIN_I1_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I0_ALU_SUM_I0_LUT1_F_I0_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_I1_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_I1_MUX2_LUT5_O_S0[4] (22,10) -> (27,10)
+Info:                          Sink projection.g_single.engine.accum.0.8_DI_LUT4_F_I3_ALU_SUM_COUT_ALU_CIN_I1_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I0_ALU_SUM_I0_LUT1_F_I0_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_I1_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_I1_MUX2_LUT5_O.S0
+Info:                          Defined in:
+Info:                               /home/joelo/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/cells_map.v:130.20-130.21
+Info:      logic  0.27  4.57 Source projection.g_single.engine.accum.0.8_DI_LUT4_F_I3_ALU_SUM_COUT_ALU_CIN_I1_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I0_ALU_SUM_I0_LUT1_F_I0_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_I1_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_I1_MUX2_LUT5_O.O
+Info:    routing  1.36  5.94 Net projection.g_single.engine.accum.0.8_DI_LUT4_F_I3_ALU_SUM_COUT_ALU_CIN_I1_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I0_ALU_SUM_I0_LUT1_F_I0_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_I1_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_I1 (27,10) -> (40,12)
+Info:                          Sink projection.g_single.engine.accum.0.8_DI_LUT4_F_I3_ALU_SUM_COUT_ALU_CIN_I1_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I0_ALU_SUM_I0_LUT1_F_I0_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_I1_ALU_SUM_CIN_ALU_COUT_I1_ALU_I1_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.I1
+Info:      logic  0.57  6.51 Source projection.g_single.engine.accum.0.8_DI_LUT4_F_I3_ALU_SUM_COUT_ALU_CIN_I1_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I0_ALU_SUM_I0_LUT1_F_I0_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_I1_ALU_SUM_CIN_ALU_COUT_I1_ALU_I1_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.COUT
+Info:    routing  0.00  6.51 Net projection.g_single.engine.accum.0.8_DI_LUT4_F_I3_ALU_SUM_COUT_ALU_CIN_I1_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I0_ALU_SUM_I0_LUT1_F_I0_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_I1_ALU_SUM_CIN_ALU_COUT_I1_ALU_I1_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN (40,12) -> (40,12)
+Info:                          Sink projection.g_single.engine.accum.0.8_DI_LUT4_F_I3_ALU_SUM_COUT_ALU_CIN_I1_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I0_ALU_SUM_I0_LUT1_F_I0_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_I1_ALU_SUM_CIN_ALU_COUT_I1_ALU_I1_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.CIN
+Info:                          Defined in:
+Info:                               ../projection_constants.sv:10.34-10.63
+Info:                               /home/joelo/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /home/joelo/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/cells_sim.v:1103.25-1103.29
+Info:      logic  0.04  6.54 Source projection.g_single.engine.accum.0.8_DI_LUT4_F_I3_ALU_SUM_COUT_ALU_CIN_I1_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I0_ALU_SUM_I0_LUT1_F_I0_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_I1_ALU_SUM_CIN_ALU_COUT_I1_ALU_I1_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.COUT
+Info:    routing  0.00  6.54 Net projection.g_single.engine.accum.0.8_DI_LUT4_F_I3_ALU_SUM_COUT_ALU_CIN_I1_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I0_ALU_SUM_I0_LUT1_F_I0_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_I1_ALU_SUM_CIN_ALU_COUT_I1_ALU_I1_CIN_ALU_COUT_CIN_ALU_COUT_CIN (40,12) -> (40,12)
+Info:                          Sink projection.g_single.engine.accum.0.8_DI_LUT4_F_I3_ALU_SUM_COUT_ALU_CIN_I1_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I0_ALU_SUM_I0_LUT1_F_I0_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_I1_ALU_SUM_CIN_ALU_COUT_I1_ALU_I1_CIN_ALU_COUT_CIN_ALU_COUT.CIN
+Info:                          Defined in:
+Info:                               ../projection_constants.sv:10.34-10.63
+Info:                               /home/joelo/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /home/joelo/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/cells_sim.v:1103.25-1103.29
+Info:      logic  0.04  6.57 Source projection.g_single.engine.accum.0.8_DI_LUT4_F_I3_ALU_SUM_COUT_ALU_CIN_I1_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I0_ALU_SUM_I0_LUT1_F_I0_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_I1_ALU_SUM_CIN_ALU_COUT_I1_ALU_I1_CIN_ALU_COUT_CIN_ALU_COUT.COUT
+Info:    routing  0.00  6.57 Net projection.g_single.engine.accum.0.8_DI_LUT4_F_I3_ALU_SUM_COUT_ALU_CIN_I1_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I0_ALU_SUM_I0_LUT1_F_I0_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_I1_ALU_SUM_CIN_ALU_COUT_I1_ALU_I1_CIN_ALU_COUT_CIN (40,12) -> (41,12)
+Info:                          Sink projection.g_single.engine.accum.0.8_DI_LUT4_F_I3_ALU_SUM_COUT_ALU_CIN_I1_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I0_ALU_SUM_I0_LUT1_F_I0_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_I1_ALU_SUM_CIN_ALU_COUT_I1_ALU_I1_CIN_ALU_COUT.CIN
+Info:                          Defined in:
+Info:                               ../projection_constants.sv:10.34-10.63
+Info:                               /home/joelo/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /home/joelo/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/cells_sim.v:1103.25-1103.29
+Info:      logic  0.47  7.04 Source projection.g_single.engine.accum.0.8_DI_LUT4_F_I3_ALU_SUM_COUT_ALU_CIN_I1_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I0_ALU_SUM_I0_LUT1_F_I0_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_I1_ALU_SUM_CIN_ALU_COUT_I1_ALU_I1_CIN_ALU_COUT.SUM
+Info:    routing  0.94  7.98 Net projection.g_single.engine.accum.0.8_DI_LUT4_F_I3_ALU_SUM_COUT_ALU_CIN_I1_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I0_ALU_SUM_I0_LUT1_F_I0_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_I1_ALU_SUM_CIN_ALU_COUT_I1_ALU_I1_CIN_ALU_COUT_SUM (41,12) -> (41,6)
+Info:                          Sink projection.g_single.engine.accum.0.8_DI_LUT4_F_I3_ALU_SUM_COUT_ALU_CIN_I1_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I0_ALU_SUM_COUT_ALU_CIN_SUM_MUX2_LUT5_O_I1_LUT4_F_I0_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.I1
+Info:      logic  0.57  8.55 Source projection.g_single.engine.accum.0.8_DI_LUT4_F_I3_ALU_SUM_COUT_ALU_CIN_I1_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I0_ALU_SUM_COUT_ALU_CIN_SUM_MUX2_LUT5_O_I1_LUT4_F_I0_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.COUT
+Info:    routing  0.00  8.55 Net projection.g_single.engine.accum.0.8_DI_LUT4_F_I3_ALU_SUM_COUT_ALU_CIN_I1_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I0_ALU_SUM_COUT_ALU_CIN_SUM_MUX2_LUT5_O_I1_LUT4_F_I0_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN (41,6) -> (41,6)
+Info:                          Sink projection.g_single.engine.accum.0.8_DI_LUT4_F_I3_ALU_SUM_COUT_ALU_CIN_I1_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I0_ALU_SUM_COUT_ALU_CIN_SUM_MUX2_LUT5_O_I1_LUT4_F_I0_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.CIN
+Info:                          Defined in:
+Info:                               ../projection_constants.sv:11.35-11.64
+Info:                               /home/joelo/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /home/joelo/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/cells_sim.v:1103.25-1103.29
+Info:      logic  0.04  8.58 Source projection.g_single.engine.accum.0.8_DI_LUT4_F_I3_ALU_SUM_COUT_ALU_CIN_I1_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I0_ALU_SUM_COUT_ALU_CIN_SUM_MUX2_LUT5_O_I1_LUT4_F_I0_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.COUT
+Info:    routing  0.00  8.58 Net projection.g_single.engine.accum.0.8_DI_LUT4_F_I3_ALU_SUM_COUT_ALU_CIN_I1_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I0_ALU_SUM_COUT_ALU_CIN_SUM_MUX2_LUT5_O_I1_LUT4_F_I0_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN (41,6) -> (41,6)
+Info:                          Sink projection.g_single.engine.accum.0.8_DI_LUT4_F_I3_ALU_SUM_COUT_ALU_CIN_I1_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I0_ALU_SUM_COUT_ALU_CIN_SUM_MUX2_LUT5_O_I1_LUT4_F_I0_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT.CIN
+Info:                          Defined in:
+Info:                               ../projection_constants.sv:11.35-11.64
+Info:                               /home/joelo/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /home/joelo/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/cells_sim.v:1103.25-1103.29
+Info:      logic  0.04  8.62 Source projection.g_single.engine.accum.0.8_DI_LUT4_F_I3_ALU_SUM_COUT_ALU_CIN_I1_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I0_ALU_SUM_COUT_ALU_CIN_SUM_MUX2_LUT5_O_I1_LUT4_F_I0_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT.COUT
+Info:    routing  0.00  8.62 Net projection.g_single.engine.accum.0.8_DI_LUT4_F_I3_ALU_SUM_COUT_ALU_CIN_I1_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I0_ALU_SUM_COUT_ALU_CIN_SUM_MUX2_LUT5_O_I1_LUT4_F_I0_ALU_SUM_CIN_ALU_COUT_CIN (41,6) -> (41,6)
+Info:                          Sink projection.g_single.engine.accum.0.8_DI_LUT4_F_I3_ALU_SUM_COUT_ALU_CIN_I1_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I0_ALU_SUM_COUT_ALU_CIN_SUM_MUX2_LUT5_O_I1_LUT4_F_I0_ALU_SUM_CIN_ALU_COUT.CIN
+Info:                          Defined in:
+Info:                               ../projection_constants.sv:11.35-11.64
+Info:                               /home/joelo/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /home/joelo/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/cells_sim.v:1103.25-1103.29
+Info:      logic  0.47  9.09 Source projection.g_single.engine.accum.0.8_DI_LUT4_F_I3_ALU_SUM_COUT_ALU_CIN_I1_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I0_ALU_SUM_COUT_ALU_CIN_SUM_MUX2_LUT5_O_I1_LUT4_F_I0_ALU_SUM_CIN_ALU_COUT.SUM
+Info:    routing  0.67  9.76 Net projection.g_single.engine.accum.0.8_DI_LUT4_F_I3_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I0_MUX2_LUT5_O_I1_LUT4_F_I1[1] (41,6) -> (40,3)
+Info:                          Sink projection.g_single.engine.accum.0.8_DI_LUT4_F_I3_ALU_SUM_COUT_ALU_CIN_I1_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I0_ALU_SUM_CIN_ALU_COUT_SUM_ALU_SUM_COUT_ALU_CIN_SUM_ALU_SUM_CIN_ALU_COUT_SUM_LUT2_F_I1_ALU_SUM_I0_LUT1_F.I0
+Info:                          Defined in:
+Info:                               /home/joelo/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/cells_map.v:130.20-130.21
+Info:      logic  0.55  10.31 Source projection.g_single.engine.accum.0.8_DI_LUT4_F_I3_ALU_SUM_COUT_ALU_CIN_I1_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I0_ALU_SUM_CIN_ALU_COUT_SUM_ALU_SUM_COUT_ALU_CIN_SUM_ALU_SUM_CIN_ALU_COUT_SUM_LUT2_F_I1_ALU_SUM_I0_LUT1_F.F
+Info:    routing  0.57  10.88 Net projection.g_single.engine.accum.0.8_DI_LUT4_F_I3_ALU_SUM_COUT_ALU_CIN_I1_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I0_ALU_SUM_CIN_ALU_COUT_SUM_ALU_SUM_COUT_ALU_CIN_SUM_ALU_SUM_CIN_ALU_COUT_SUM_LUT2_F_I1_ALU_SUM_I0 (40,3) -> (37,3)
+Info:                          Sink projection.g_single.engine.accum.0.8_DI_LUT4_F_I3_ALU_SUM_COUT_ALU_CIN_I1_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I0_ALU_SUM_CIN_ALU_COUT_SUM_ALU_SUM_COUT_ALU_CIN_SUM_ALU_SUM_CIN_ALU_COUT_SUM_LUT2_F_I1_ALU_SUM.I0
+Info:      logic  0.55  11.43 Source projection.g_single.engine.accum.0.8_DI_LUT4_F_I3_ALU_SUM_COUT_ALU_CIN_I1_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I0_ALU_SUM_CIN_ALU_COUT_SUM_ALU_SUM_COUT_ALU_CIN_SUM_ALU_SUM_CIN_ALU_COUT_SUM_LUT2_F_I1_ALU_SUM.COUT
+Info:    routing  0.00  11.43 Net projection.g_single.engine.accum.0.8_DI_LUT4_F_I3_ALU_SUM_COUT_ALU_CIN_I1_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I0_ALU_SUM_CIN_ALU_COUT_SUM_ALU_SUM_COUT_ALU_CIN_SUM_ALU_SUM_CIN_ALU_COUT_SUM_LUT2_F_I1_ALU_SUM_COUT (37,3) -> (37,3)
+Info:                          Sink projection.g_single.engine.accum.0.8_DI_LUT4_F_I3_ALU_SUM_COUT_ALU_CIN_I1_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I0_ALU_SUM_CIN_ALU_COUT_SUM_ALU_SUM_COUT_ALU_CIN_SUM_ALU_SUM_CIN_ALU_COUT_SUM_LUT2_F_I1_ALU_SUM_COUT_ALU_CIN.CIN
+Info:                          Defined in:
+Info:                               /home/joelo/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /home/joelo/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/cells_sim.v:1103.25-1103.29
+Info:      logic  0.47  11.89 Source projection.g_single.engine.accum.0.8_DI_LUT4_F_I3_ALU_SUM_COUT_ALU_CIN_I1_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I0_ALU_SUM_CIN_ALU_COUT_SUM_ALU_SUM_COUT_ALU_CIN_SUM_ALU_SUM_CIN_ALU_COUT_SUM_LUT2_F_I1_ALU_SUM_COUT_ALU_CIN.SUM
+Info:    routing  0.42  12.32 Net projection.g_single.engine.accum.0.8_DI_LUT4_F_I3_ALU_SUM_COUT_ALU_CIN_I1_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I0_ALU_SUM_CIN_ALU_COUT_SUM_ALU_SUM_COUT_ALU_CIN_SUM_ALU_SUM_CIN_ALU_COUT_SUM_LUT2_F_I1_ALU_SUM_COUT_ALU_CIN_SUM[1] (37,3) -> (38,2)
+Info:                          Sink projection.g_single.engine.accum.0.8_DI_LUT4_F_I3_ALU_SUM_COUT_ALU_CIN_I1_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I0_ALU_SUM_CIN_ALU_COUT_SUM_ALU_SUM_COUT_ALU_CIN_SUM_ALU_SUM_CIN_ALU_COUT_SUM_ALU_SUM_COUT_ALU_CIN_SUM_LUT2_F.I1
+Info:                          Defined in:
+Info:                               /home/joelo/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/cells_map.v:130.20-130.21
+Info:      logic  0.57  12.89 Source projection.g_single.engine.accum.0.8_DI_LUT4_F_I3_ALU_SUM_COUT_ALU_CIN_I1_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I0_ALU_SUM_CIN_ALU_COUT_SUM_ALU_SUM_COUT_ALU_CIN_SUM_ALU_SUM_CIN_ALU_COUT_SUM_ALU_SUM_COUT_ALU_CIN_SUM_LUT2_F.F
+Info:    routing  0.43  13.31 Net projection.g_single.engine.accum.0.8_DI_LUT4_F_I3_ALU_SUM_COUT_ALU_CIN_I1_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I0_ALU_SUM_CIN_ALU_COUT_SUM_ALU_SUM_COUT_ALU_CIN_SUM_ALU_SUM_CIN_ALU_COUT_SUM_ALU_SUM_COUT_ALU_CIN_SUM[4] (38,2) -> (40,2)
+Info:                          Sink projection.g_single.engine.accum.0.8_DI_LUT4_F_I3_ALU_SUM_COUT_ALU_CIN_I1_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I0_ALU_SUM_COUT_ALU_CIN_SUM_MUX2_LUT6_O_I0_MUX2_LUT5_O.S0
+Info:                          Defined in:
+Info:                               /home/joelo/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/cells_map.v:130.20-130.21
+Info:      logic  0.27  13.58 Source projection.g_single.engine.accum.0.8_DI_LUT4_F_I3_ALU_SUM_COUT_ALU_CIN_I1_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I0_ALU_SUM_COUT_ALU_CIN_SUM_MUX2_LUT6_O_I0_MUX2_LUT5_O.O
+Info:    routing  0.00  13.58 Net projection.g_single.engine.accum.0.8_DI_LUT4_F_I3_ALU_SUM_COUT_ALU_CIN_I1_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I0_ALU_SUM_COUT_ALU_CIN_SUM_MUX2_LUT6_O_I0 (40,2) -> (40,2)
+Info:                          Sink projection.g_single.engine.accum.0.8_DI_LUT4_F_I3_ALU_SUM_COUT_ALU_CIN_I1_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I0_ALU_SUM_COUT_ALU_CIN_SUM_MUX2_LUT6_O.I0
+Info:                          Defined in:
+Info:                               /home/joelo/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/cells_map.v:157.9-157.11
+Info:      logic  0.10  13.69 Source projection.g_single.engine.accum.0.8_DI_LUT4_F_I3_ALU_SUM_COUT_ALU_CIN_I1_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I0_ALU_SUM_COUT_ALU_CIN_SUM_MUX2_LUT6_O.O
+Info:    routing  1.12  14.81 Net projection.g_single.engine.accum.0.8_DI_LUT4_F_I3_ALU_SUM_COUT_ALU_CIN_I1_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I1_MUX2_LUT5_O_I1_LUT4_F_I0[7] (40,2) -> (47,7)
+Info:                          Sink projection.g_single.engine.accum.0.8_DI_LUT4_F_I3_ALU_SUM_COUT_ALU_CIN_I1_MUX2_LUT8_O.S0
+Info:                          Defined in:
+Info:                               /home/joelo/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/cells_map.v:130.20-130.21
+Info:      logic  0.27  15.07 Source projection.g_single.engine.accum.0.8_DI_LUT4_F_I3_ALU_SUM_COUT_ALU_CIN_I1_MUX2_LUT8_O.O
+Info:    routing  0.85  15.92 Net projection.g_single.engine.accum.0.8_DI_LUT4_F_I3_ALU_SUM_COUT_ALU_CIN_I1 (47,7) -> (45,11)
+Info:                          Sink projection.g_single.engine.accum.0.8_DI_LUT4_F_I3_ALU_SUM_COUT_ALU_CIN.I1
+Info:      logic  0.57  16.49 Source projection.g_single.engine.accum.0.8_DI_LUT4_F_I3_ALU_SUM_COUT_ALU_CIN.COUT
+Info:    routing  0.00  16.49 Net projection.g_single.engine.accum.0.8_DI_LUT4_F_I3_ALU_SUM_COUT_ALU_CIN_COUT (45,11) -> (45,11)
+Info:                          Sink projection.g_single.engine.accum.0.8_DI_LUT4_F_I3_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN.CIN
+Info:                          Defined in:
+Info:                               ../../../../rtl/experiment/projection_bench.sv:94.58-94.92
+Info:                               /home/joelo/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /home/joelo/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/cells_sim.v:1103.25-1103.29
+Info:      logic  0.04  16.53 Source projection.g_single.engine.accum.0.8_DI_LUT4_F_I3_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN.COUT
+Info:    routing  0.00  16.53 Net projection.g_single.engine.accum.0.8_DI_LUT4_F_I3_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT (45,11) -> (46,11)
+Info:                          Sink projection.g_single.engine.accum.0.8_DI_LUT4_F_I3_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN.CIN
+Info:                          Defined in:
+Info:                               ../../../../rtl/experiment/projection_bench.sv:94.58-94.92
+Info:                               /home/joelo/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /home/joelo/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/cells_sim.v:1103.25-1103.29
+Info:      logic  0.04  16.56 Source projection.g_single.engine.accum.0.8_DI_LUT4_F_I3_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN.COUT
+Info:    routing  0.00  16.56 Net projection.g_single.engine.accum.0.8_DI_LUT4_F_I3_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT (46,11) -> (46,11)
+Info:                          Sink projection.g_single.engine.accum.0.8_DI_LUT4_F_I3_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN.CIN
+Info:                          Defined in:
+Info:                               ../../../../rtl/experiment/projection_bench.sv:94.58-94.92
+Info:                               /home/joelo/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /home/joelo/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/cells_sim.v:1103.25-1103.29
+Info:      logic  0.04  16.60 Source projection.g_single.engine.accum.0.8_DI_LUT4_F_I3_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN.COUT
+Info:    routing  0.00  16.60 Net projection.g_single.engine.accum.0.8_DI_LUT4_F_I3_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT (46,11) -> (46,11)
+Info:                          Sink projection.g_single.engine.accum.0.8_DI_LUT4_F_I3_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN.CIN
+Info:                          Defined in:
+Info:                               ../../../../rtl/experiment/projection_bench.sv:94.58-94.92
+Info:                               /home/joelo/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /home/joelo/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/cells_sim.v:1103.25-1103.29
+Info:      logic  0.47  17.07 Source projection.g_single.engine.accum.0.8_DI_LUT4_F_I3_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN.SUM
+Info:    routing  0.94  18.01 Net projection.g_single.engine.accum.0.8_DI_LUT4_F_I3_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_SUM[3] (46,11) -> (50,6)
+Info:                          Sink projection.g_single.engine.accum.0.28_DI_LUT4_F.I3
+Info:                          Defined in:
+Info:                               /home/joelo/.local/share/siliconlm-tools/oss-cad-suite/lib/../share/yosys/gowin/cells_map.v:130.20-130.21
+Info:      logic  0.37  18.38 Source projection.g_single.engine.accum.0.28_DI_LUT4_F.F
+Info:    routing  0.40  18.77 Net projection.g_single.engine.accum.0.28_DI (50,6) -> (50,4)
+Info:                          Sink projection.g_single.engine.accum.0.28.DI[0]
+Info:      setup  0.03  18.81 Source projection.g_single.engine.accum.0.28.DI[0]
+Info: 9.64 ns logic, 9.17 ns routing
+
+Info: Max frequency for clock 'projection.clk': 53.17 MHz (PASS at 27.00 MHz)
+
+Info: Slack histogram:
+Info:  legend: times are in ps
+Info:          * represents 5 endpoint(s)
+Info:          + represents [1,5) endpoint(s)
+Info: [ 18228,  19147) |*****+
+Info: [ 19147,  20066) |*****+
+Info: [ 20066,  20985) |+
+Info: [ 20985,  21904) |
+Info: [ 21904,  22823) |
+Info: [ 22823,  23742) |
+Info: [ 23742,  24661) |
+Info: [ 24661,  25580) |+
+Info: [ 25580,  26499) |+
+Info: [ 26499,  27418) |*+
+Info: [ 27418,  28337) |+
+Info: [ 28337,  29256) |*+
+Info: [ 29256,  30175) |+
+Info: [ 30175,  31094) |*+
+Info: [ 31094,  32013) |*****+
+Info: [ 32013,  32932) |*******+
+Info: [ 32932,  33851) |***********+
+Info: [ 33851,  34770) |********************+
+Info: [ 34770,  35689) |************************************************************
+Info: [ 35689,  36608) |*******************+
+
+Info: Program finished normally.

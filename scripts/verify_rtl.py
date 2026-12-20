@@ -11,7 +11,7 @@ from siliconlm.compiler.export import BACKENDS, compile_model, fixture, load_art
 from siliconlm.compiler.fixed_codegen import FIXED_STRATEGIES
 from siliconlm.compiler.fixed_codegen import fixed_tile
 from siliconlm.compiler.packing import mem_text, pack
-from siliconlm.config import PROFILES
+from siliconlm.config import MATRICES, PROFILES
 from siliconlm.host.protocol import ACTIVITY_COUNTERS, COUNTERS
 from siliconlm.integer_ref import IntegerModel, binary_dot, rdiv
 
@@ -130,7 +130,11 @@ def trace_map(steps, context):
             add(-1, "winner", [step["winner"]])
         for layer, fields in enumerate(step["layers"]):
             for stage, values in fields.items():
-                if stage != "heads":
+                if stage == "factors":
+                    for matrix, stages in values.items():
+                        for part, data in stages.items():
+                            add(layer, f"factor_{MATRICES.index(matrix)}_{part}", data)
+                elif stage != "heads":
                     add(layer, stage, values)
             for head, fields in enumerate(fields["heads"]):
                 add(layer, "score", fields["scores"], head * context)
@@ -162,7 +166,8 @@ def check_traces(path, expected, profile, model_id):
 
 
 def core(build, seed, profile, backend, checkpoint, full=False, artifact=None, edge=False,
-         binary_lanes=8, dense_lanes=1, fixed_strategy="direct", constant_parameters=False, activity_trace=False):
+         binary_lanes=8, dense_lanes=1, fixed_strategy="direct", constant_parameters=False, activity_trace=False,
+         workloads=()):
     provenance = {"kind": "test-fixture", "seed": seed}
     tensors = fixture(profile, seed) if checkpoint is None else load_checkpoint(checkpoint, profile)
     if edge:
@@ -185,7 +190,7 @@ def core(build, seed, profile, backend, checkpoint, full=False, artifact=None, e
     manifest, tensors = load_artifacts(cwd)
     if manifest["backend"] != backend or manifest["architecture"]["name"] != profile.name:
         raise ValueError("artifact does not match requested core")
-    engine = IntegerModel(profile, tensors)
+    engine = IntegerModel.from_manifest(manifest, tensors)
     rng = random.Random(seed)
     prompt = bytes((0, 65 % profile.vocab, profile.vocab - 1))
     cases = [(prompt, 3), (prompt[1:2], 1), (prompt, 3)]
@@ -193,6 +198,10 @@ def core(build, seed, profile, backend, checkpoint, full=False, artifact=None, e
         long_prompt = bytes(token % profile.vocab for token in rng.randbytes(profile.context - 1))
         short_prompt = bytes(token % profile.vocab for token in rng.randbytes(profile.context - 4))
         cases += [(long_prompt, 1), (prompt[-1:], profile.context - 1), (short_prompt, 4), (prompt, 3)]
+    for path in workloads:
+        for line in path.read_bytes().splitlines():
+            workload = json.loads(line)
+            cases.append((bytes.fromhex(workload["prompt_hex"]), workload["generate_len"]))
     traces = []
     with (cwd / "core_vectors.txt").open("w", encoding="utf-8") as file:
         for prompt, count in cases:
@@ -202,6 +211,9 @@ def core(build, seed, profile, backend, checkpoint, full=False, artifact=None, e
             file.write(f"{len(prompt)} {count} " + " ".join(f"{b:02x}" for b in prompt + expected) + "\n")
     rtl = [name for name in sources("rtl/compute", "rtl/memory", "rtl/model", "rtl/control")
            if not name.endswith("/storage_probe.sv")]
+    if "systolic_prefill" in manifest:
+        rtl.extend(str(ROOT / "rtl/experiment" / f"{name}.sv")
+                   for name in ("projection_bench", "projection_compare"))
     rtl += [str(cwd / "fixed_tile.sv"), str(ROOT / "tests/rtl/core_tb.sv")]
     rtl += [str(ROOT / name) for name in ("sim/sdram_model.sv", "tests/rtl/external_fixture.sv")]
     binary = verilate(cwd, "core_tb", rtl, "-DSIM_TRACE")
@@ -243,6 +255,7 @@ def main():
     parser.add_argument("--fixed-strategy", choices=FIXED_STRATEGIES, default="direct")
     parser.add_argument("--constant-parameters", action="store_true")
     parser.add_argument("--activity-trace", action="store_true", help="Save the full request waveform as a VCD")
+    parser.add_argument("--workloads", type=Path, action="append", default=[])
     args = parser.parse_args()
     if args.edge and (args.checkpoint or args.model_dir):
         parser.error("edge numerics use a generated fixture")
@@ -268,7 +281,7 @@ def main():
             core(build, args.seed, PROFILES[args.profile], backend, args.checkpoint, args.full,
                  artifact, args.edge, args.binary_lanes, args.dense_lanes,
                  args.fixed_strategy if backend == "hardwired" else "direct",
-                 args.constant_parameters and backend == "hardwired", args.activity_trace)
+                 args.constant_parameters and backend == "hardwired", args.activity_trace, args.workloads)
 
 
 if __name__ == "__main__":

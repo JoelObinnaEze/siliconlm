@@ -19,6 +19,12 @@ hardware arithmetic.** It validates the trade-offs on a physical Tang Nano
 [Research report](docs/research_report.md) · [Specialization and evidence](docs/specialization.md)
 · [Matched FPGA results](docs/design_space.md) · [V2 gate audit](docs/progress.md#v2-implementation-order)
 
+**V3 fits a fully specialized D64 transformer on the Tang Nano 20K.**
+The NanoQuant-adapted rank-8 model scored 40/40 on each frozen diagnostic
+split and matched its integer reference on all 80 board requests. The
+same weights also passed with independent four-bit key and value storage.
+[V3 results and reproduction commands](results/v3/README.md)
+
 ![The real board returns SCAN and HOLD after programming separate trained bitstreams](results/v2/respecialization.gif)
 
 [V2 release bundles](https://github.com/JoelObinnaEze/siliconlm/releases/tag/v2.0.0)
