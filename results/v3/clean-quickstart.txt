@@ -1,0 +1,44 @@
+Local clean clone at 822fcce
+siliconlm-v3-checkpoints.tar.gz: OK
+siliconlm-v3-d64-factor-tuned-kv4.tar.gz: OK
+siliconlm-v3-d64-factor-tuned.tar.gz: OK
+siliconlm-v3-d64-systolic.tar.gz: OK
+all-tuned-q8.json: OK
+d64-s42/binary.pt: OK
+d64-s42/float.pt: OK
+d64-s43/binary.pt: OK
+d64-s43/float.pt: OK
+data/extrapolation.jsonl: OK
+data/metadata.json: OK
+data/test.jsonl: OK
+data/train.jsonl: OK
+data/validation.jsonl: OK
+v2-d64/binary.pt: OK
+data/v2-normal/validation.jsonl: OK
+data/v2-normal/test.jsonl: OK
+data/v2-normal/extrapolation.jsonl: OK
+build/v3/data/train.jsonl: OK
+hardwired64 hardwired model 76b48a5620d28010 build fd4bcecdf5dc3ce6
+SCAN
+  "nonbinary_rom_reads": 0,
+42 passed in 2.55s
+Recompiled the parallel, four-bit KV and systolic model payloads byte for byte from the extracted checkpoints.
+
+Telemetry archives tested with the clean clone's code
+siliconlm-v3-telemetry-checkpoints.tar.gz: OK
+siliconlm-v3-telemetry.tar.gz: OK
+LICENSE: OK
+checkpoints-s43/binary.pt: OK
+checkpoints-s43/float.pt: OK
+checkpoints/binary.pt: OK
+checkpoints/float.pt: OK
+data/extrapolation.jsonl: OK
+data/metadata.json: OK
+data/test.jsonl: OK
+data/train.jsonl: OK
+data/validation.jsonl: OK
+hardwired64 hardwired model 7da73434fea0d5e3 build 63135c8ce761049b
+RISE
+  "nonbinary_rom_reads": 0,
+The telemetry compiler reproduced all archived model payloads byte for byte.
+Clean clone regression exit 0: make doctor test-full test-lanes test-hardwired lint probe

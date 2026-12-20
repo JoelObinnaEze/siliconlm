@@ -1,0 +1,3481 @@
+{
+  "build_id": "63135c8ce761049b86f53e70a99c41b65cb325cedad13cf56e305e583d2053d2",
+  "dataset": {
+    "extrapolation": "d143ef5118375a68725634efc646ccd0f7fbc3aa8432cb9d4030cafeb4191125",
+    "test": "70979233d76b859116ebf5013cbd87f041ded2b2d87823b32fcefcdc1b168595"
+  },
+  "kv_cache": {
+    "key_bits": 8,
+    "value_bits": 8
+  },
+  "model_id": "7da73434fea0d5e3b42c39b610287fb1de06139c410bed85109bb558889c7055",
+  "requests": [
+    {
+      "count": 4,
+      "expected": "HOLD",
+      "matched": true,
+      "output": "HOLD",
+      "prompt": "T:P02N01P03>",
+      "prompt_hex": "181e1500021300011500031f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "RISE",
+      "matched": true,
+      "output": "RISE",
+      "prompt": "T:P30P17P05>",
+      "prompt_hex": "181e1503001501071500051f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "HOLD",
+      "matched": true,
+      "output": "HOLD",
+      "prompt": "T:P02N03P03>",
+      "prompt_hex": "181e1500021300031500031f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "HOLD",
+      "matched": true,
+      "output": "HOLD",
+      "prompt": "T:N03P00P00>",
+      "prompt_hex": "181e1300031500001500001f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "HOLD",
+      "matched": true,
+      "output": "HOLD",
+      "prompt": "T:P00P02N03>",
+      "prompt_hex": "181e1500001500021300031f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "HOLD",
+      "matched": true,
+      "output": "HOLD",
+      "prompt": "T:P00P02N01>",
+      "prompt_hex": "181e1500001500021300011f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "HOLD",
+      "matched": true,
+      "output": "HOLD",
+      "prompt": "T:N02N01P04>",
+      "prompt_hex": "181e1300021300011500041f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "HOLD",
+      "matched": true,
+      "output": "HOLD",
+      "prompt": "T:N04P01P00>",
+      "prompt_hex": "181e1300041500011500001f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "DROP",
+      "matched": true,
+      "output": "DROP",
+      "prompt": "T:N12N06N07>",
+      "prompt_hex": "181e1301021300061300071f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "DROP",
+      "matched": true,
+      "output": "DROP",
+      "prompt": "T:N14N28N08>",
+      "prompt_hex": "181e1301041302081300081f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "RISE",
+      "matched": true,
+      "output": "RISE",
+      "prompt": "T:P16P05P14>",
+      "prompt_hex": "181e1501061500051501041f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "RISE",
+      "matched": true,
+      "output": "RISE",
+      "prompt": "T:P11P16P22>",
+      "prompt_hex": "181e1501011501061502021f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "DROP",
+      "matched": true,
+      "output": "DROP",
+      "prompt": "T:N18N16N23>",
+      "prompt_hex": "181e1301081301061302031f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "T:P09N06N03>",
+      "prompt_hex": "181e1500091300061300031f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "RISE",
+      "matched": true,
+      "output": "RISE",
+      "prompt": "T:P16P06P09>",
+      "prompt_hex": "181e1501061500061500091f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "RISE",
+      "matched": true,
+      "output": "RISE",
+      "prompt": "T:P10P22P22>",
+      "prompt_hex": "181e1501001502021502021f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "HOLD",
+      "matched": true,
+      "output": "HOLD",
+      "prompt": "T:P01P03N04>",
+      "prompt_hex": "181e1500011500031300041f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "DROP",
+      "matched": true,
+      "output": "DROP",
+      "prompt": "T:N06N11N07>",
+      "prompt_hex": "181e1300061301011300071f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "HOLD",
+      "matched": true,
+      "output": "HOLD",
+      "prompt": "T:P02N03N01>",
+      "prompt_hex": "181e1500021300031300011f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "DROP",
+      "matched": true,
+      "output": "DROP",
+      "prompt": "T:N14N17N09>",
+      "prompt_hex": "181e1301041301071300091f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "T:N04P03P35>",
+      "prompt_hex": "181e1300041500031503051f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "DROP",
+      "matched": true,
+      "output": "DROP",
+      "prompt": "T:N22N14N10>",
+      "prompt_hex": "181e1302021301041301001f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "T:P12N02N17>",
+      "prompt_hex": "181e1501021300021301071f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "T:P20N36P18>",
+      "prompt_hex": "181e1502001303061501081f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "RISE",
+      "matched": true,
+      "output": "RISE",
+      "prompt": "T:P05P06P06>",
+      "prompt_hex": "181e1500051500061500061f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "HOLD",
+      "matched": true,
+      "output": "HOLD",
+      "prompt": "T:P00P02P02>",
+      "prompt_hex": "181e1500001500021500021f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "RISE",
+      "matched": true,
+      "output": "RISE",
+      "prompt": "T:P21P16P11>",
+      "prompt_hex": "181e1502011501061501011f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "DROP",
+      "matched": true,
+      "output": "DROP",
+      "prompt": "T:N16N07N09>",
+      "prompt_hex": "181e1301061300071300091f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "DROP",
+      "matched": true,
+      "output": "DROP",
+      "prompt": "T:N13N12N17>",
+      "prompt_hex": "181e1301031301021301071f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "RISE",
+      "matched": true,
+      "output": "RISE",
+      "prompt": "T:P14P08P23>",
+      "prompt_hex": "181e1501041500081502031f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "T:P40P03N27>",
+      "prompt_hex": "181e1504001500031302071f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "DROP",
+      "matched": true,
+      "output": "DROP",
+      "prompt": "T:N15N06N12>",
+      "prompt_hex": "181e1301051300061301021f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "RISE",
+      "matched": true,
+      "output": "RISE",
+      "prompt": "T:P07P23P19>",
+      "prompt_hex": "181e1500071502031501091f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "HOLD",
+      "matched": true,
+      "output": "HOLD",
+      "prompt": "T:N01N03P03>",
+      "prompt_hex": "181e1300011300031500031f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "RISE",
+      "matched": true,
+      "output": "RISE",
+      "prompt": "T:P19P10P08>",
+      "prompt_hex": "181e1501091501001500081f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "DROP",
+      "matched": true,
+      "output": "DROP",
+      "prompt": "T:N10N06N07>",
+      "prompt_hex": "181e1301001300061300071f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "DROP",
+      "matched": true,
+      "output": "DROP",
+      "prompt": "T:N22N13N05>",
+      "prompt_hex": "181e1302021301031300051f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "T:P35N35P31>",
+      "prompt_hex": "181e1503051303051503011f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "T:P28N10N16>",
+      "prompt_hex": "181e1502081301001301061f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "HOLD",
+      "matched": true,
+      "output": "HOLD",
+      "prompt": "T:P00N01P04>",
+      "prompt_hex": "181e1500001300011500041f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "T:N09N37P16>",
+      "prompt_hex": "181e1300091303071501061f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "T:N06P22P05>",
+      "prompt_hex": "181e1300061502021500051f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "HOLD",
+      "matched": true,
+      "output": "HOLD",
+      "prompt": "T:N04P02N01>",
+      "prompt_hex": "181e1300041500021300011f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "T:N45P09P17>",
+      "prompt_hex": "181e1304051500091501071f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "HOLD",
+      "matched": true,
+      "output": "HOLD",
+      "prompt": "T:P03N02P02>",
+      "prompt_hex": "181e1500031300021500021f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "RISE",
+      "matched": true,
+      "output": "RISE",
+      "prompt": "T:P09P18P10>",
+      "prompt_hex": "181e1500091501081501001f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "RISE",
+      "matched": true,
+      "output": "RISE",
+      "prompt": "T:P14P32P09>",
+      "prompt_hex": "181e1501041503021500091f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "DROP",
+      "matched": true,
+      "output": "DROP",
+      "prompt": "T:N22N16N07>",
+      "prompt_hex": "181e1302021301061300071f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "DROP",
+      "matched": true,
+      "output": "DROP",
+      "prompt": "T:N12N27N18>",
+      "prompt_hex": "181e1301021302071301081f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "T:N24P22N06>",
+      "prompt_hex": "181e1302041502021300061f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "DROP",
+      "matched": true,
+      "output": "DROP",
+      "prompt": "T:N09N12N18>",
+      "prompt_hex": "181e1300091301021301081f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "HOLD",
+      "matched": true,
+      "output": "HOLD",
+      "prompt": "T:P00P04N02>",
+      "prompt_hex": "181e1500001500041300021f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "DROP",
+      "matched": true,
+      "output": "DROP",
+      "prompt": "T:N05N12N05>",
+      "prompt_hex": "181e1300051301021300051f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "DROP",
+      "matched": true,
+      "output": "DROP",
+      "prompt": "T:N16N29N05>",
+      "prompt_hex": "181e1301061302091300051f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "RISE",
+      "matched": true,
+      "output": "RISE",
+      "prompt": "T:P10P11P16>",
+      "prompt_hex": "181e1501001501011501061f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "RISE",
+      "matched": true,
+      "output": "RISE",
+      "prompt": "T:P07P26P15>",
+      "prompt_hex": "181e1500071502061501051f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "T:N13P45P02>",
+      "prompt_hex": "181e1301031504051500021f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "HOLD",
+      "matched": true,
+      "output": "HOLD",
+      "prompt": "T:N04P01P01>",
+      "prompt_hex": "181e1300041500011500011f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "DROP",
+      "matched": true,
+      "output": "DROP",
+      "prompt": "T:N07N08N17>",
+      "prompt_hex": "181e1300071300081301071f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "RISE",
+      "matched": true,
+      "output": "RISE",
+      "prompt": "T:P27P05P10>",
+      "prompt_hex": "181e1502071500051501001f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "RISE",
+      "matched": true,
+      "output": "RISE",
+      "prompt": "T:P07P23P25>",
+      "prompt_hex": "181e1500071502031502051f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "DROP",
+      "matched": true,
+      "output": "DROP",
+      "prompt": "T:N18N08N05>",
+      "prompt_hex": "181e1301081300081300051f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "HOLD",
+      "matched": true,
+      "output": "HOLD",
+      "prompt": "T:N02P03N02>",
+      "prompt_hex": "181e1300021500031300021f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "T:N02N47P24>",
+      "prompt_hex": "181e1300021304071502041f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "RISE",
+      "matched": true,
+      "output": "RISE",
+      "prompt": "T:P05P07P22>",
+      "prompt_hex": "181e1500051500071502021f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "T:N12P25P18>",
+      "prompt_hex": "181e1301021502051501081f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "T:N35P28N07>",
+      "prompt_hex": "181e1303051502081300071f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "HOLD",
+      "matched": true,
+      "output": "HOLD",
+      "prompt": "T:P04N04P01>",
+      "prompt_hex": "181e1500041300041500011f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "HOLD",
+      "matched": true,
+      "output": "HOLD",
+      "prompt": "T:P04N03N01>",
+      "prompt_hex": "181e1500041300031300011f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "RISE",
+      "matched": true,
+      "output": "RISE",
+      "prompt": "T:P22P05P07>",
+      "prompt_hex": "181e1502021500051500071f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "T:N39P35N28>",
+      "prompt_hex": "181e1303091503051302081f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "T:N20P13N12>",
+      "prompt_hex": "181e1302001501031301021f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "RISE",
+      "matched": true,
+      "output": "RISE",
+      "prompt": "T:P23P06P10>",
+      "prompt_hex": "181e1502031500061501001f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "T:P20N31P34>",
+      "prompt_hex": "181e1502001303011503041f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "RISE",
+      "matched": true,
+      "output": "RISE",
+      "prompt": "T:P11P23P18>",
+      "prompt_hex": "181e1501011502031501081f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "DROP",
+      "matched": true,
+      "output": "DROP",
+      "prompt": "T:N17N13N15>",
+      "prompt_hex": "181e1301071301031301051f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "DROP",
+      "matched": true,
+      "output": "DROP",
+      "prompt": "T:N15N05N18>",
+      "prompt_hex": "181e1301051300051301081f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "T:N25N07P23>",
+      "prompt_hex": "181e1302051300071502031f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "T:P40N03N37>",
+      "prompt_hex": "181e1504001300031303071f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "RISE",
+      "matched": true,
+      "output": "RISE",
+      "prompt": "T:P19P07P10>",
+      "prompt_hex": "181e1501091500071501001f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "RISE",
+      "matched": true,
+      "output": "RISE",
+      "prompt": "T:P13P14P06>",
+      "prompt_hex": "181e1501031501041500061f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "HOLD",
+      "matched": true,
+      "output": "HOLD",
+      "prompt": "T:P03N01P00>",
+      "prompt_hex": "181e1500031300011500001f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "DROP",
+      "matched": true,
+      "output": "DROP",
+      "prompt": "T:N23N05N09>",
+      "prompt_hex": "181e1302031300051300091f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "DROP",
+      "matched": true,
+      "output": "DROP",
+      "prompt": "T:N18N06N21>",
+      "prompt_hex": "181e1301081300061302011f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "T:N10P00P36>",
+      "prompt_hex": "181e1301001500001503061f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "RISE",
+      "matched": true,
+      "output": "RISE",
+      "prompt": "T:P07P35P09>",
+      "prompt_hex": "181e1500071503051500091f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "RISE",
+      "matched": true,
+      "output": "RISE",
+      "prompt": "T:P10P06P11>",
+      "prompt_hex": "181e1501001500061501011f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "DROP",
+      "matched": true,
+      "output": "DROP",
+      "prompt": "T:N10N07N18>",
+      "prompt_hex": "181e1301001300071301081f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "RISE",
+      "matched": true,
+      "output": "RISE",
+      "prompt": "T:P05P21P27>",
+      "prompt_hex": "181e1500051502011502071f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "HOLD",
+      "matched": true,
+      "output": "HOLD",
+      "prompt": "T:P01P00P01>",
+      "prompt_hex": "181e1500011500001500011f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "DROP",
+      "matched": true,
+      "output": "DROP",
+      "prompt": "T:N09N05N12>",
+      "prompt_hex": "181e1300091300051301021f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "RISE",
+      "matched": true,
+      "output": "RISE",
+      "prompt": "T:P09P34P07>",
+      "prompt_hex": "181e1500091503041500071f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "T:P13N03P15>",
+      "prompt_hex": "181e1501031300031501051f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "HOLD",
+      "matched": true,
+      "output": "HOLD",
+      "prompt": "T:N02N02P03>",
+      "prompt_hex": "181e1300021300021500031f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "DROP",
+      "matched": true,
+      "output": "DROP",
+      "prompt": "T:N05N19N10>",
+      "prompt_hex": "181e1300051301091301001f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "RISE",
+      "matched": true,
+      "output": "RISE",
+      "prompt": "T:P08P13P11>",
+      "prompt_hex": "181e1500081501031501011f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "HOLD",
+      "matched": true,
+      "output": "HOLD",
+      "prompt": "T:P02N01P02>",
+      "prompt_hex": "181e1500021300011500021f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "RISE",
+      "matched": true,
+      "output": "RISE",
+      "prompt": "T:P16P07P16>",
+      "prompt_hex": "181e1501061500071501061f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "RISE",
+      "matched": true,
+      "output": "RISE",
+      "prompt": "T:P06P23P05>",
+      "prompt_hex": "181e1500061502031500051f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "HOLD",
+      "matched": true,
+      "output": "HOLD",
+      "prompt": "T:N01N01N02>",
+      "prompt_hex": "181e1300011300011300021f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "T:P01P08N34>",
+      "prompt_hex": "181e1500011500081303041f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "DROP",
+      "matched": true,
+      "output": "DROP",
+      "prompt": "T:N06N17N15>",
+      "prompt_hex": "181e1300061301071301051f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "HOLD",
+      "matched": true,
+      "output": "HOLD",
+      "prompt": "T:P02N04P01>",
+      "prompt_hex": "181e1500021300041500011f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "HOLD",
+      "matched": true,
+      "output": "HOLD",
+      "prompt": "T:N01P03N03>",
+      "prompt_hex": "181e1300011500031300031f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "HOLD",
+      "matched": true,
+      "output": "HOLD",
+      "prompt": "T:P03N04P00>",
+      "prompt_hex": "181e1500031300041500001f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "DROP",
+      "matched": true,
+      "output": "DROP",
+      "prompt": "T:N13N05N09>",
+      "prompt_hex": "181e1301031300051300091f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "T:P34N14N11>",
+      "prompt_hex": "181e1503041301041301011f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "DROP",
+      "matched": true,
+      "output": "DROP",
+      "prompt": "T:N08N18N18>",
+      "prompt_hex": "181e1300081301081301081f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "DROP",
+      "matched": true,
+      "output": "DROP",
+      "prompt": "T:N05N10N33>",
+      "prompt_hex": "181e1300051301001303031f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "RISE",
+      "matched": true,
+      "output": "RISE",
+      "prompt": "T:P09P11P19>",
+      "prompt_hex": "181e1500091501011501091f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "RISE",
+      "matched": true,
+      "output": "RISE",
+      "prompt": "T:P17P06P15>",
+      "prompt_hex": "181e1501071500061501051f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "RISE",
+      "matched": true,
+      "output": "RISE",
+      "prompt": "T:P10P12P32>",
+      "prompt_hex": "181e1501001501021503021f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "T:P09N27P32>",
+      "prompt_hex": "181e1500091302071503021f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "HOLD",
+      "matched": true,
+      "output": "HOLD",
+      "prompt": "T:N01P01N02>",
+      "prompt_hex": "181e1300011500011300021f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "HOLD",
+      "matched": true,
+      "output": "HOLD",
+      "prompt": "T:P03N04P01>",
+      "prompt_hex": "181e1500031300041500011f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": false,
+      "output": "DROP",
+      "prompt": "T:N05N01N22>",
+      "prompt_hex": "181e1300051300011302021f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "DROP",
+      "matched": true,
+      "output": "DROP",
+      "prompt": "T:N10N16N25>",
+      "prompt_hex": "181e1301001301061302051f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "T:P00N26P19>",
+      "prompt_hex": "181e1500001302061501091f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "RISE",
+      "matched": true,
+      "output": "RISE",
+      "prompt": "T:P30P10P13>",
+      "prompt_hex": "181e1503001501001501031f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "DROP",
+      "matched": true,
+      "output": "DROP",
+      "prompt": "T:N16N23N06>",
+      "prompt_hex": "181e1301061302031300061f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "HOLD",
+      "matched": true,
+      "output": "HOLD",
+      "prompt": "T:P00N02P02>",
+      "prompt_hex": "181e1500001300021500021f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "DROP",
+      "matched": true,
+      "output": "DROP",
+      "prompt": "T:N12N11N29>",
+      "prompt_hex": "181e1301021301011302091f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "RISE",
+      "matched": true,
+      "output": "RISE",
+      "prompt": "T:P14P06P31>",
+      "prompt_hex": "181e1501041500061503011f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "DROP",
+      "matched": true,
+      "output": "DROP",
+      "prompt": "T:N14N27N09>",
+      "prompt_hex": "181e1301041302071300091f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "RISE",
+      "matched": true,
+      "output": "RISE",
+      "prompt": "T:P07P11P05>",
+      "prompt_hex": "181e1500071501011500051f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "DROP",
+      "matched": true,
+      "output": "DROP",
+      "prompt": "T:N14N16N06>",
+      "prompt_hex": "181e1301041301061300061f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "DROP",
+      "matched": true,
+      "output": "DROP",
+      "prompt": "T:N08N15N09>",
+      "prompt_hex": "181e1300081301051300091f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "T:N40P01N01>",
+      "prompt_hex": "181e1304001500011300011f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "DROP",
+      "matched": true,
+      "output": "DROP",
+      "prompt": "T:N07N14N27>",
+      "prompt_hex": "181e1300071301041302071f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "DROP",
+      "matched": true,
+      "output": "DROP",
+      "prompt": "T:N27N07N08>",
+      "prompt_hex": "181e1302071300071300081f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "T:N43N04P20>",
+      "prompt_hex": "181e1304031300041502001f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "T:N26P18N26>",
+      "prompt_hex": "181e1302061501081302061f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "T:P11N47P27>",
+      "prompt_hex": "181e1501011304071502071f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "T:N37N13P36>",
+      "prompt_hex": "181e1303071301031503061f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "HOLD",
+      "matched": true,
+      "output": "HOLD",
+      "prompt": "T:P00N02N02>",
+      "prompt_hex": "181e1500001300021300021f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "HOLD",
+      "matched": true,
+      "output": "HOLD",
+      "prompt": "T:N04P01P03>",
+      "prompt_hex": "181e1300041500011500031f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "T:P07N17P05>",
+      "prompt_hex": "181e1500071301071500051f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "RISE",
+      "matched": true,
+      "output": "RISE",
+      "prompt": "T:P09P15P23>",
+      "prompt_hex": "181e1500091501051502031f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "T:N11N34P33>",
+      "prompt_hex": "181e1301011303041503031f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "RISE",
+      "matched": true,
+      "output": "RISE",
+      "prompt": "T:P05P13P35>",
+      "prompt_hex": "181e1500051501031503051f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "HOLD",
+      "matched": true,
+      "output": "HOLD",
+      "prompt": "T:N02P02P02>",
+      "prompt_hex": "181e1300021500021500021f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "HOLD",
+      "matched": true,
+      "output": "HOLD",
+      "prompt": "T:N03P02N02>",
+      "prompt_hex": "181e1300031500021300021f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "T:N26P29N33>",
+      "prompt_hex": "181e1302061502091303031f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "HOLD",
+      "matched": true,
+      "output": "HOLD",
+      "prompt": "T:N01N03P02>",
+      "prompt_hex": "181e1300011300031500021f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "T:N10P04N10>",
+      "prompt_hex": "181e1301001500041301001f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "HOLD",
+      "matched": true,
+      "output": "HOLD",
+      "prompt": "T:P04N03P00>",
+      "prompt_hex": "181e1500041300031500001f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "RISE",
+      "matched": true,
+      "output": "RISE",
+      "prompt": "T:P24P10P08>",
+      "prompt_hex": "181e1502041501001500081f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "T:N46P05N15>",
+      "prompt_hex": "181e1304061500051301051f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "RISE",
+      "matched": true,
+      "output": "RISE",
+      "prompt": "T:P15P05P21>",
+      "prompt_hex": "181e1501051500051502011f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "T:N20P33N14>",
+      "prompt_hex": "181e1302001503031301041f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "RISE",
+      "matched": true,
+      "output": "RISE",
+      "prompt": "T:P09P25P06>",
+      "prompt_hex": "181e1500091502051500061f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "DROP",
+      "matched": true,
+      "output": "DROP",
+      "prompt": "T:N23N07N06>",
+      "prompt_hex": "181e1302031300071300061f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "HOLD",
+      "matched": true,
+      "output": "HOLD",
+      "prompt": "T:P04N02P01>",
+      "prompt_hex": "181e1500041300021500011f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "T:P28P15N27>",
+      "prompt_hex": "181e1502081501051302071f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "RISE",
+      "matched": true,
+      "output": "RISE",
+      "prompt": "T:P10P07P08>",
+      "prompt_hex": "181e1501001500071500081f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "HOLD",
+      "matched": true,
+      "output": "HOLD",
+      "prompt": "T:P00N04P02>",
+      "prompt_hex": "181e1500001300041500021f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "RISE",
+      "matched": true,
+      "output": "RISE",
+      "prompt": "T:P07P23P05>",
+      "prompt_hex": "181e1500071502031500051f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "RISE",
+      "matched": true,
+      "output": "RISE",
+      "prompt": "T:P09P30P10>",
+      "prompt_hex": "181e1500091503001501001f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "HOLD",
+      "matched": true,
+      "output": "HOLD",
+      "prompt": "T:P03N02N02>",
+      "prompt_hex": "181e1500031300021300021f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "T:N11P02P35>",
+      "prompt_hex": "181e1301011500021503051f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "RISE",
+      "matched": true,
+      "output": "RISE",
+      "prompt": "T:P05P07P13>",
+      "prompt_hex": "181e1500051500071501031f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "T:P29N26P35>",
+      "prompt_hex": "181e1502091302061503051f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "DROP",
+      "matched": true,
+      "output": "DROP",
+      "prompt": "T:N08N05N11>",
+      "prompt_hex": "181e1300081300051301011f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "HOLD",
+      "matched": true,
+      "output": "HOLD",
+      "prompt": "T:P01P00P02>",
+      "prompt_hex": "181e1500011500001500021f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "HOLD",
+      "matched": true,
+      "output": "HOLD",
+      "prompt": "T:P04P00N02>",
+      "prompt_hex": "181e1500041500001300021f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "DROP",
+      "matched": true,
+      "output": "DROP",
+      "prompt": "T:N09N08N13>",
+      "prompt_hex": "181e1300091300081301031f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "T:P02N08P03>",
+      "prompt_hex": "181e1500021300081500031f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "DROP",
+      "matched": true,
+      "output": "DROP",
+      "prompt": "T:N18N08N09>",
+      "prompt_hex": "181e1301081300081300091f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "HOLD",
+      "matched": true,
+      "output": "HOLD",
+      "prompt": "T:N02N02P00>",
+      "prompt_hex": "181e1300021300021500001f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "T:N12P00N14>",
+      "prompt_hex": "181e1301021500001301041f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "T:N30P31P06>",
+      "prompt_hex": "181e1303001503011500061f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "T:N07P02P01>",
+      "prompt_hex": "181e1300071500021500011f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "HOLD",
+      "matched": true,
+      "output": "HOLD",
+      "prompt": "T:N03P03N04>",
+      "prompt_hex": "181e1300031500031300041f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "HOLD",
+      "matched": true,
+      "output": "HOLD",
+      "prompt": "T:P00P00P04>",
+      "prompt_hex": "181e1500001500001500041f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "DROP",
+      "matched": true,
+      "output": "DROP",
+      "prompt": "T:N09N06N05>",
+      "prompt_hex": "181e1300091300061300051f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "RISE",
+      "matched": true,
+      "output": "RISE",
+      "prompt": "T:P13P07P06>",
+      "prompt_hex": "181e1501031500071500061f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "HOLD",
+      "matched": true,
+      "output": "HOLD",
+      "prompt": "T:P00N02P04>",
+      "prompt_hex": "181e1500001300021500041f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "T:N37P06N02>",
+      "prompt_hex": "181e1303071500061300021f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "DROP",
+      "matched": true,
+      "output": "DROP",
+      "prompt": "T:N18N07N19>",
+      "prompt_hex": "181e1301081300071301091f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "DROP",
+      "matched": true,
+      "output": "DROP",
+      "prompt": "T:N17N08N08>",
+      "prompt_hex": "181e1301071300081300081f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "HOLD",
+      "matched": true,
+      "output": "HOLD",
+      "prompt": "T:P00N03N01>",
+      "prompt_hex": "181e1500001300031300011f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "RISE",
+      "matched": true,
+      "output": "RISE",
+      "prompt": "T:P28P06P05>",
+      "prompt_hex": "181e1502081500061500051f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "RISE",
+      "matched": true,
+      "output": "RISE",
+      "prompt": "T:P10P16P17>",
+      "prompt_hex": "181e1501001501061501071f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "DROP",
+      "matched": true,
+      "output": "DROP",
+      "prompt": "T:N18N13N23>",
+      "prompt_hex": "181e1301081301031302031f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "DROP",
+      "matched": true,
+      "output": "DROP",
+      "prompt": "T:N12N08N11>",
+      "prompt_hex": "181e1301021300081301011f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "HOLD",
+      "matched": true,
+      "output": "HOLD",
+      "prompt": "T:P04N04P04>",
+      "prompt_hex": "181e1500041300041500041f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "T:N01P19N19>",
+      "prompt_hex": "181e1300011501091301091f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "DROP",
+      "matched": true,
+      "output": "DROP",
+      "prompt": "T:N06N18N08>",
+      "prompt_hex": "181e1300061301081300081f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "HOLD",
+      "matched": true,
+      "output": "HOLD",
+      "prompt": "T:N01P00P00>",
+      "prompt_hex": "181e1300011500001500001f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "RISE",
+      "matched": true,
+      "output": "RISE",
+      "prompt": "T:P09P31P05>",
+      "prompt_hex": "181e1500091503011500051f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "T:P28N45P39>",
+      "prompt_hex": "181e1502081304051503091f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "DROP",
+      "matched": true,
+      "output": "DROP",
+      "prompt": "T:N05N10N13>",
+      "prompt_hex": "181e1300051301001301031f",
+      "split": "test"
+    },
+    {
+      "count": 4,
+      "expected": "HOLD",
+      "matched": true,
+      "output": "HOLD",
+      "prompt": "T:N04P03P01>",
+      "prompt_hex": "181e1300041500031500011f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "DROP",
+      "matched": true,
+      "output": "DROP",
+      "prompt": "T:N07N10N08>",
+      "prompt_hex": "181e1300071301001300081f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "RISE",
+      "matched": true,
+      "output": "RISE",
+      "prompt": "T:P10P09P05>",
+      "prompt_hex": "181e1501001500091500051f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "T:N08P10P09>",
+      "prompt_hex": "181e1300081501001500091f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "DROP",
+      "matched": true,
+      "output": "DROP",
+      "prompt": "T:N14N06N05>",
+      "prompt_hex": "181e1301041300061300051f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "DROP",
+      "matched": true,
+      "output": "DROP",
+      "prompt": "T:N07N06N08>",
+      "prompt_hex": "181e1300071300061300081f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "HOLD",
+      "matched": true,
+      "output": "HOLD",
+      "prompt": "T:P03N04P03>",
+      "prompt_hex": "181e1500031300041500031f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "RISE",
+      "matched": true,
+      "output": "RISE",
+      "prompt": "T:P11P05P10>",
+      "prompt_hex": "181e1501011500051501001f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "T:N16P11P12>",
+      "prompt_hex": "181e1301061501011501021f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "T:P06P04N12>",
+      "prompt_hex": "181e1500061500041301021f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "RISE",
+      "matched": true,
+      "output": "RISE",
+      "prompt": "T:P06P05P13>",
+      "prompt_hex": "181e1500061500051501031f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "HOLD",
+      "matched": true,
+      "output": "HOLD",
+      "prompt": "T:P01P00N01>",
+      "prompt_hex": "181e1500011500001300011f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "RISE",
+      "matched": true,
+      "output": "RISE",
+      "prompt": "T:P09P10P06>",
+      "prompt_hex": "181e1500091501001500061f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "HOLD",
+      "matched": true,
+      "output": "HOLD",
+      "prompt": "T:N03P04N03>",
+      "prompt_hex": "181e1300031500041300031f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "RISE",
+      "matched": true,
+      "output": "RISE",
+      "prompt": "T:P06P08P08>",
+      "prompt_hex": "181e1500061500081500081f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "DROP",
+      "matched": true,
+      "output": "DROP",
+      "prompt": "T:N10N06N05>",
+      "prompt_hex": "181e1301001300061300051f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "T:N01P22N23>",
+      "prompt_hex": "181e1300011502021302031f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "T:P15N01P07>",
+      "prompt_hex": "181e1501051300011500071f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "DROP",
+      "matched": true,
+      "output": "DROP",
+      "prompt": "T:N07N13N07>",
+      "prompt_hex": "181e1300071301031300071f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "DROP",
+      "matched": true,
+      "output": "DROP",
+      "prompt": "T:N05N13N05>",
+      "prompt_hex": "181e1300051301031300051f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "RISE",
+      "matched": true,
+      "output": "RISE",
+      "prompt": "T:P08P07P07>",
+      "prompt_hex": "181e1500081500071500071f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "DROP",
+      "matched": true,
+      "output": "DROP",
+      "prompt": "T:N10N10N08>",
+      "prompt_hex": "181e1301001301001300081f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "DROP",
+      "matched": true,
+      "output": "DROP",
+      "prompt": "T:N05N11N08>",
+      "prompt_hex": "181e1300051301011300081f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "T:N02P18P07>",
+      "prompt_hex": "181e1300021501081500071f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "HOLD",
+      "matched": true,
+      "output": "HOLD",
+      "prompt": "T:N03N01P01>",
+      "prompt_hex": "181e1300031300011500011f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "DROP",
+      "matched": true,
+      "output": "DROP",
+      "prompt": "T:N11N06N07>",
+      "prompt_hex": "181e1301011300061300071f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "T:P07P13N16>",
+      "prompt_hex": "181e1500071501031301061f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "RISE",
+      "matched": true,
+      "output": "RISE",
+      "prompt": "T:P07P07P05>",
+      "prompt_hex": "181e1500071500071500051f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "RISE",
+      "matched": true,
+      "output": "RISE",
+      "prompt": "T:P08P07P14>",
+      "prompt_hex": "181e1500081500071501041f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "T:P19P05N08>",
+      "prompt_hex": "181e1501091500051300081f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "HOLD",
+      "matched": true,
+      "output": "HOLD",
+      "prompt": "T:N02P03P01>",
+      "prompt_hex": "181e1300021500031500011f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "RISE",
+      "matched": true,
+      "output": "RISE",
+      "prompt": "T:P15P07P05>",
+      "prompt_hex": "181e1501051500071500051f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "T:P21P03N28>",
+      "prompt_hex": "181e1502011500031302081f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "T:P18N08P10>",
+      "prompt_hex": "181e1501081300081501001f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "T:P10P18N17>",
+      "prompt_hex": "181e1501001501081301071f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "HOLD",
+      "matched": true,
+      "output": "HOLD",
+      "prompt": "T:P00P00N02>",
+      "prompt_hex": "181e1500001500001300021f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "RISE",
+      "matched": true,
+      "output": "RISE",
+      "prompt": "T:P07P05P14>",
+      "prompt_hex": "181e1500071500051501041f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "DROP",
+      "matched": true,
+      "output": "DROP",
+      "prompt": "T:N11N06N10>",
+      "prompt_hex": "181e1301011300061301001f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "T:N06P05N23>",
+      "prompt_hex": "181e1300061500051302031f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "RISE",
+      "matched": true,
+      "output": "RISE",
+      "prompt": "T:P13P06P06>",
+      "prompt_hex": "181e1501031500061500061f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "T:N14P20N11>",
+      "prompt_hex": "181e1301041502001301011f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "HOLD",
+      "matched": true,
+      "output": "HOLD",
+      "prompt": "T:P00P01N02>",
+      "prompt_hex": "181e1500001500011300021f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "T:P09N21P23>",
+      "prompt_hex": "181e1500091302011502031f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "DROP",
+      "matched": true,
+      "output": "DROP",
+      "prompt": "T:N05N10N08>",
+      "prompt_hex": "181e1300051301001300081f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "DROP",
+      "matched": true,
+      "output": "DROP",
+      "prompt": "T:N13N06N07>",
+      "prompt_hex": "181e1301031300061300071f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "HOLD",
+      "matched": true,
+      "output": "HOLD",
+      "prompt": "T:P00P02N04>",
+      "prompt_hex": "181e1500001500021300041f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "HOLD",
+      "matched": true,
+      "output": "HOLD",
+      "prompt": "T:N02P03N01>",
+      "prompt_hex": "181e1300021500031300011f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "HOLD",
+      "matched": true,
+      "output": "HOLD",
+      "prompt": "T:N01P00P04>",
+      "prompt_hex": "181e1300011500001500041f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "RISE",
+      "matched": true,
+      "output": "RISE",
+      "prompt": "T:P07P12P05>",
+      "prompt_hex": "181e1500071501021500051f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "RISE",
+      "matched": true,
+      "output": "RISE",
+      "prompt": "T:P06P06P11>",
+      "prompt_hex": "181e1500061500061501011f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "HOLD",
+      "matched": true,
+      "output": "HOLD",
+      "prompt": "T:P02N02P03>",
+      "prompt_hex": "181e1500021300021500031f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "HOLD",
+      "matched": true,
+      "output": "HOLD",
+      "prompt": "T:P04P00P00>",
+      "prompt_hex": "181e1500041500001500001f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "T:N02N11P10>",
+      "prompt_hex": "181e1300021301011501001f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "T:N04P06N10>",
+      "prompt_hex": "181e1300041500061301001f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "DROP",
+      "matched": true,
+      "output": "DROP",
+      "prompt": "T:N11N07N05>",
+      "prompt_hex": "181e1301011300071300051f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "RISE",
+      "matched": true,
+      "output": "RISE",
+      "prompt": "T:P06P05P07>",
+      "prompt_hex": "181e1500061500051500071f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "HOLD",
+      "matched": true,
+      "output": "HOLD",
+      "prompt": "T:N02P04N02>",
+      "prompt_hex": "181e1300021500041300021f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "RISE",
+      "matched": true,
+      "output": "RISE",
+      "prompt": "T:P06P10P08>",
+      "prompt_hex": "181e1500061501001500081f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "T:N20P07N05>",
+      "prompt_hex": "181e1302001500071300051f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "T:N03P00N09>",
+      "prompt_hex": "181e1300031500001300091f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "RISE",
+      "matched": true,
+      "output": "RISE",
+      "prompt": "T:P07P12P07>",
+      "prompt_hex": "181e1500071501021500071f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "HOLD",
+      "matched": true,
+      "output": "HOLD",
+      "prompt": "T:P04N01P01>",
+      "prompt_hex": "181e1500041300011500011f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "T:N20N03P00>",
+      "prompt_hex": "181e1302001300031500001f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "RISE",
+      "matched": true,
+      "output": "RISE",
+      "prompt": "T:P06P09P05>",
+      "prompt_hex": "181e1500061500091500051f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "HOLD",
+      "matched": true,
+      "output": "HOLD",
+      "prompt": "T:P03N01N01>",
+      "prompt_hex": "181e1500031300011300011f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "DROP",
+      "matched": true,
+      "output": "DROP",
+      "prompt": "T:N09N05N10>",
+      "prompt_hex": "181e1300091300051301001f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "RISE",
+      "matched": true,
+      "output": "RISE",
+      "prompt": "T:P06P14P09>",
+      "prompt_hex": "181e1500061501041500091f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "T:P01N08P25>",
+      "prompt_hex": "181e1500011300081502051f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "HOLD",
+      "matched": true,
+      "output": "HOLD",
+      "prompt": "T:N02P02P01>",
+      "prompt_hex": "181e1300021500021500011f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "DROP",
+      "matched": true,
+      "output": "DROP",
+      "prompt": "T:N07N15N06>",
+      "prompt_hex": "181e1300071301051300061f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "T:P19N05N02>",
+      "prompt_hex": "181e1501091300051300021f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "T:P06N10P08>",
+      "prompt_hex": "181e1500061301001500081f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "DROP",
+      "matched": true,
+      "output": "DROP",
+      "prompt": "T:N07N09N05>",
+      "prompt_hex": "181e1300071300091300051f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "DROP",
+      "matched": true,
+      "output": "DROP",
+      "prompt": "T:N05N07N08>",
+      "prompt_hex": "181e1300051300071300081f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "HOLD",
+      "matched": true,
+      "output": "HOLD",
+      "prompt": "T:P00P03N02>",
+      "prompt_hex": "181e1500001500031300021f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "DROP",
+      "matched": true,
+      "output": "DROP",
+      "prompt": "T:N08N11N06>",
+      "prompt_hex": "181e1300081301011300061f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "DROP",
+      "matched": true,
+      "output": "DROP",
+      "prompt": "T:N07N13N08>",
+      "prompt_hex": "181e1300071301031300081f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "HOLD",
+      "matched": true,
+      "output": "HOLD",
+      "prompt": "T:P00N04P04>",
+      "prompt_hex": "181e1500001300041500041f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "DROP",
+      "matched": true,
+      "output": "DROP",
+      "prompt": "T:N09N06N06>",
+      "prompt_hex": "181e1300091300061300061f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "T:N14P19N15>",
+      "prompt_hex": "181e1301041501091301051f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "DROP",
+      "matched": true,
+      "output": "DROP",
+      "prompt": "T:N05N11N10>",
+      "prompt_hex": "181e1300051301011301001f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "HOLD",
+      "matched": true,
+      "output": "HOLD",
+      "prompt": "T:P00P03P00>",
+      "prompt_hex": "181e1500001500031500001f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "DROP",
+      "matched": true,
+      "output": "DROP",
+      "prompt": "T:N14N07N05>",
+      "prompt_hex": "181e1301041300071300051f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "DROP",
+      "matched": true,
+      "output": "DROP",
+      "prompt": "T:N12N05N05>",
+      "prompt_hex": "181e1301021300051300051f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "T:N11N12P11>",
+      "prompt_hex": "181e1301011301021501011f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "DROP",
+      "matched": true,
+      "output": "DROP",
+      "prompt": "T:N10N05N05>",
+      "prompt_hex": "181e1301001300051300051f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "T:N03P27N15>",
+      "prompt_hex": "181e1300031502071301051f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "DROP",
+      "matched": true,
+      "output": "DROP",
+      "prompt": "T:N09N15N05>",
+      "prompt_hex": "181e1300091301051300051f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "DROP",
+      "matched": true,
+      "output": "DROP",
+      "prompt": "T:N10N06N06>",
+      "prompt_hex": "181e1301001300061300061f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "T:N15P08P04>",
+      "prompt_hex": "181e1301051500081500041f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "HOLD",
+      "matched": true,
+      "output": "HOLD",
+      "prompt": "T:N03N01P00>",
+      "prompt_hex": "181e1300031300011500001f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "RISE",
+      "matched": true,
+      "output": "RISE",
+      "prompt": "T:P05P06P05>",
+      "prompt_hex": "181e1500051500061500051f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "HOLD",
+      "matched": true,
+      "output": "HOLD",
+      "prompt": "T:P01N01P04>",
+      "prompt_hex": "181e1500011300011500041f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "RISE",
+      "matched": true,
+      "output": "RISE",
+      "prompt": "T:P06P10P06>",
+      "prompt_hex": "181e1500061501001500061f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "T:P14N12P19>",
+      "prompt_hex": "181e1501041301021501091f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": false,
+      "output": "DROP",
+      "prompt": "T:N12N06N01>",
+      "prompt_hex": "181e1301021300061300011f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "T:P10N15P14>",
+      "prompt_hex": "181e1501001301051501041f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "RISE",
+      "matched": true,
+      "output": "RISE",
+      "prompt": "T:P10P05P08>",
+      "prompt_hex": "181e1501001500051500081f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "RISE",
+      "matched": true,
+      "output": "RISE",
+      "prompt": "T:P06P10P10>",
+      "prompt_hex": "181e1500061501001501001f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "DROP",
+      "matched": true,
+      "output": "DROP",
+      "prompt": "T:N06N08N05>",
+      "prompt_hex": "181e1300061300081300051f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "T:N01N09P07>",
+      "prompt_hex": "181e1300011300091500071f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "HOLD",
+      "matched": true,
+      "output": "HOLD",
+      "prompt": "T:P01P03P00>",
+      "prompt_hex": "181e1500011500031500001f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "DROP",
+      "matched": true,
+      "output": "DROP",
+      "prompt": "T:N06N08N12>",
+      "prompt_hex": "181e1300061300081301021f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "T:P17N15P18>",
+      "prompt_hex": "181e1501071301051501081f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "RISE",
+      "matched": true,
+      "output": "RISE",
+      "prompt": "T:P10P07P05>",
+      "prompt_hex": "181e1501001500071500051f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "HOLD",
+      "matched": true,
+      "output": "HOLD",
+      "prompt": "T:P00P04N03>",
+      "prompt_hex": "181e1500001500041300031f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "HOLD",
+      "matched": true,
+      "output": "HOLD",
+      "prompt": "T:N02P02P00>",
+      "prompt_hex": "181e1300021500021500001f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "DROP",
+      "matched": true,
+      "output": "DROP",
+      "prompt": "T:N07N05N07>",
+      "prompt_hex": "181e1300071300051300071f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "HOLD",
+      "matched": true,
+      "output": "HOLD",
+      "prompt": "T:N03P01N01>",
+      "prompt_hex": "181e1300031500011300011f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "DROP",
+      "matched": true,
+      "output": "DROP",
+      "prompt": "T:N06N12N05>",
+      "prompt_hex": "181e1300061301021300051f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "HOLD",
+      "matched": true,
+      "output": "HOLD",
+      "prompt": "T:P00N04P00>",
+      "prompt_hex": "181e1500001300041500001f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "DROP",
+      "matched": true,
+      "output": "DROP",
+      "prompt": "T:N11N06N05>",
+      "prompt_hex": "181e1301011300061300051f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "DROP",
+      "matched": true,
+      "output": "DROP",
+      "prompt": "T:N05N08N05>",
+      "prompt_hex": "181e1300051300081300051f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "RISE",
+      "matched": true,
+      "output": "RISE",
+      "prompt": "T:P08P05P06>",
+      "prompt_hex": "181e1500081500051500061f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "RISE",
+      "matched": true,
+      "output": "RISE",
+      "prompt": "T:P08P08P07>",
+      "prompt_hex": "181e1500081500081500071f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "RISE",
+      "matched": true,
+      "output": "RISE",
+      "prompt": "T:P14P07P05>",
+      "prompt_hex": "181e1501041500071500051f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "RISE",
+      "matched": true,
+      "output": "RISE",
+      "prompt": "T:P10P06P06>",
+      "prompt_hex": "181e1501001500061500061f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "HOLD",
+      "matched": true,
+      "output": "HOLD",
+      "prompt": "T:P02P01N04>",
+      "prompt_hex": "181e1500021500011300041f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "T:P05N09P09>",
+      "prompt_hex": "181e1500051300091500091f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "T:N12P09N01>",
+      "prompt_hex": "181e1301021500091300011f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "HOLD",
+      "matched": true,
+      "output": "HOLD",
+      "prompt": "T:P00P04N01>",
+      "prompt_hex": "181e1500001500041300011f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "HOLD",
+      "matched": true,
+      "output": "HOLD",
+      "prompt": "T:N01P02N01>",
+      "prompt_hex": "181e1300011500021300011f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "RISE",
+      "matched": true,
+      "output": "RISE",
+      "prompt": "T:P08P07P08>",
+      "prompt_hex": "181e1500081500071500081f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "T:P15N04N07>",
+      "prompt_hex": "181e1501051300041300071f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "HOLD",
+      "matched": true,
+      "output": "HOLD",
+      "prompt": "T:P01N02N01>",
+      "prompt_hex": "181e1500011300021300011f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "DROP",
+      "matched": true,
+      "output": "DROP",
+      "prompt": "T:N06N05N11>",
+      "prompt_hex": "181e1300061300051301011f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "T:P02P10N21>",
+      "prompt_hex": "181e1500021501001302011f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "RISE",
+      "matched": true,
+      "output": "RISE",
+      "prompt": "T:P06P06P07>",
+      "prompt_hex": "181e1500061500061500071f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "DROP",
+      "matched": true,
+      "output": "DROP",
+      "prompt": "T:N07N05N13>",
+      "prompt_hex": "181e1300071300051301031f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "RISE",
+      "matched": true,
+      "output": "RISE",
+      "prompt": "T:P08P16P05>",
+      "prompt_hex": "181e1500081501061500051f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "HOLD",
+      "matched": true,
+      "output": "HOLD",
+      "prompt": "T:P00P02P00>",
+      "prompt_hex": "181e1500001500021500001f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "T:N08P11N11>",
+      "prompt_hex": "181e1300081501011301011f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "T:P05N19P20>",
+      "prompt_hex": "181e1500051301091502001f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "HOLD",
+      "matched": true,
+      "output": "HOLD",
+      "prompt": "T:P03P01N02>",
+      "prompt_hex": "181e1500031500011300021f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "RISE",
+      "matched": true,
+      "output": "RISE",
+      "prompt": "T:P06P13P08>",
+      "prompt_hex": "181e1500061501031500081f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "RISE",
+      "matched": true,
+      "output": "RISE",
+      "prompt": "T:P07P05P08>",
+      "prompt_hex": "181e1500071500051500081f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "DROP",
+      "matched": true,
+      "output": "DROP",
+      "prompt": "T:N06N07N05>",
+      "prompt_hex": "181e1300061300071300051f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "DROP",
+      "matched": true,
+      "output": "DROP",
+      "prompt": "T:N09N09N05>",
+      "prompt_hex": "181e1300091300091300051f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "DROP",
+      "matched": true,
+      "output": "DROP",
+      "prompt": "T:N05N08N11>",
+      "prompt_hex": "181e1300051300081301011f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "DROP",
+      "matched": true,
+      "output": "DROP",
+      "prompt": "T:N06N05N09>",
+      "prompt_hex": "181e1300061300051300091f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "RISE",
+      "matched": true,
+      "output": "RISE",
+      "prompt": "T:P08P05P10>",
+      "prompt_hex": "181e1500081500051501001f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "RISE",
+      "matched": true,
+      "output": "RISE",
+      "prompt": "T:P07P09P06>",
+      "prompt_hex": "181e1500071500091500061f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "DROP",
+      "matched": true,
+      "output": "DROP",
+      "prompt": "T:N09N05N08>",
+      "prompt_hex": "181e1300091300051300081f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "T:N20P09N04>",
+      "prompt_hex": "181e1302001500091300041f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "DROP",
+      "matched": true,
+      "output": "DROP",
+      "prompt": "T:N05N05N05>",
+      "prompt_hex": "181e1300051300051300051f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "DROP",
+      "matched": true,
+      "output": "DROP",
+      "prompt": "T:N05N10N10>",
+      "prompt_hex": "181e1300051301001301001f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "RISE",
+      "matched": true,
+      "output": "RISE",
+      "prompt": "T:P09P06P06>",
+      "prompt_hex": "181e1500091500061500061f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "RISE",
+      "matched": true,
+      "output": "RISE",
+      "prompt": "T:P05P05P17>",
+      "prompt_hex": "181e1500051500051501071f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "HOLD",
+      "matched": true,
+      "output": "HOLD",
+      "prompt": "T:N02P01N03>",
+      "prompt_hex": "181e1300021500011300031f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "HOLD",
+      "matched": true,
+      "output": "HOLD",
+      "prompt": "T:N03P01P00>",
+      "prompt_hex": "181e1300031500011500001f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "RISE",
+      "matched": true,
+      "output": "RISE",
+      "prompt": "T:P05P08P12>",
+      "prompt_hex": "181e1500051500081501021f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "RISE",
+      "matched": true,
+      "output": "RISE",
+      "prompt": "T:P06P06P06>",
+      "prompt_hex": "181e1500061500061500061f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "RISE",
+      "matched": true,
+      "output": "RISE",
+      "prompt": "T:P12P09P08>",
+      "prompt_hex": "181e1501021500091500081f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "RISE",
+      "matched": true,
+      "output": "RISE",
+      "prompt": "T:P06P05P09>",
+      "prompt_hex": "181e1500061500051500091f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "HOLD",
+      "matched": true,
+      "output": "HOLD",
+      "prompt": "T:P03P00P01>",
+      "prompt_hex": "181e1500031500001500011f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "T:N09P27N11>",
+      "prompt_hex": "181e1300091502071301011f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "T:P00P20N15>",
+      "prompt_hex": "181e1500001502001301051f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "HOLD",
+      "matched": true,
+      "output": "HOLD",
+      "prompt": "T:N01N02P01>",
+      "prompt_hex": "181e1300011300021500011f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "HOLD",
+      "matched": true,
+      "output": "HOLD",
+      "prompt": "T:P01N03P04>",
+      "prompt_hex": "181e1500011300031500041f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "RISE",
+      "matched": true,
+      "output": "RISE",
+      "prompt": "T:P16P05P05>",
+      "prompt_hex": "181e1501061500051500051f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "T:P01N21N03>",
+      "prompt_hex": "181e1500011302011300031f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "HOLD",
+      "matched": true,
+      "output": "HOLD",
+      "prompt": "T:P01N02P02>",
+      "prompt_hex": "181e1500011300021500021f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "DROP",
+      "matched": true,
+      "output": "DROP",
+      "prompt": "T:N07N11N09>",
+      "prompt_hex": "181e1300071301011300091f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "RISE",
+      "matched": true,
+      "output": "RISE",
+      "prompt": "T:P08P05P05>",
+      "prompt_hex": "181e1500081500051500051f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "HOLD",
+      "matched": true,
+      "output": "HOLD",
+      "prompt": "T:N01N01P03>",
+      "prompt_hex": "181e1300011300011500031f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "DROP",
+      "matched": true,
+      "output": "DROP",
+      "prompt": "T:N07N12N09>",
+      "prompt_hex": "181e1300071301021300091f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "HOLD",
+      "matched": true,
+      "output": "HOLD",
+      "prompt": "T:N01P04N04>",
+      "prompt_hex": "181e1300011500041300041f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "DROP",
+      "matched": true,
+      "output": "DROP",
+      "prompt": "T:N09N07N07>",
+      "prompt_hex": "181e1300091300071300071f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "HOLD",
+      "matched": true,
+      "output": "HOLD",
+      "prompt": "T:N01P03N01>",
+      "prompt_hex": "181e1300011500031300011f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "T:N01P26N03>",
+      "prompt_hex": "181e1300011502061300031f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "HOLD",
+      "matched": true,
+      "output": "HOLD",
+      "prompt": "T:P01N04P00>",
+      "prompt_hex": "181e1500011300041500001f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "DROP",
+      "matched": true,
+      "output": "DROP",
+      "prompt": "T:N08N06N14>",
+      "prompt_hex": "181e1300081300061301041f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "RISE",
+      "matched": true,
+      "output": "RISE",
+      "prompt": "T:P15P05P08>",
+      "prompt_hex": "181e1501051500051500081f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "T:N05P04N05>",
+      "prompt_hex": "181e1300051500041300051f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "T:P18N17N06>",
+      "prompt_hex": "181e1501081301071300061f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "HOLD",
+      "matched": true,
+      "output": "HOLD",
+      "prompt": "T:N01P00N01>",
+      "prompt_hex": "181e1300011500001300011f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "T:P00N18P13>",
+      "prompt_hex": "181e1500001301081501031f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "RISE",
+      "matched": true,
+      "output": "RISE",
+      "prompt": "T:P06P17P06>",
+      "prompt_hex": "181e1500061501071500061f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "DROP",
+      "matched": true,
+      "output": "DROP",
+      "prompt": "T:N06N06N05>",
+      "prompt_hex": "181e1300061300061300051f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "HOLD",
+      "matched": true,
+      "output": "HOLD",
+      "prompt": "T:N01P01P01>",
+      "prompt_hex": "181e1300011500011500011f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "DROP",
+      "matched": true,
+      "output": "DROP",
+      "prompt": "T:N08N12N05>",
+      "prompt_hex": "181e1300081301021300051f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "HOLD",
+      "matched": true,
+      "output": "HOLD",
+      "prompt": "T:P02P01P00>",
+      "prompt_hex": "181e1500021500011500001f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "T:N14P19N21>",
+      "prompt_hex": "181e1301041501091302011f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "T:N22N01P03>",
+      "prompt_hex": "181e1302021300011500031f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "DROP",
+      "matched": true,
+      "output": "DROP",
+      "prompt": "T:N09N11N06>",
+      "prompt_hex": "181e1300091301011300061f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "HOLD",
+      "matched": true,
+      "output": "HOLD",
+      "prompt": "T:N02N01P01>",
+      "prompt_hex": "181e1300021300011500011f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "RISE",
+      "matched": true,
+      "output": "RISE",
+      "prompt": "T:P05P08P05>",
+      "prompt_hex": "181e1500051500081500051f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "RISE",
+      "matched": true,
+      "output": "RISE",
+      "prompt": "T:P11P07P09>",
+      "prompt_hex": "181e1501011500071500091f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "RISE",
+      "matched": true,
+      "output": "RISE",
+      "prompt": "T:P05P09P06>",
+      "prompt_hex": "181e1500051500091500061f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "RISE",
+      "matched": true,
+      "output": "RISE",
+      "prompt": "T:P08P07P05>",
+      "prompt_hex": "181e1500081500071500051f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "TEST",
+      "matched": true,
+      "output": "TEST",
+      "prompt": "T:P06N09N04>",
+      "prompt_hex": "181e1500061300091300041f",
+      "split": "extrapolation"
+    },
+    {
+      "count": 4,
+      "expected": "HOLD",
+      "matched": true,
+      "output": "HOLD",
+      "prompt": "T:P01N03P00>",
+      "prompt_hex": "181e1500011300031500001f",
+      "split": "extrapolation"
+    }
+  ],
+  "scores": {
+    "extrapolation": {
+      "count": 192,
+      "matches": 191
+    },
+    "test": {
+      "count": 192,
+      "matches": 191
+    }
+  },
+  "source": "integer"
+}
